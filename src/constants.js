@@ -1,0 +1,8 @@
+export const DISCORD_URL = 'https://discord.gg/33h8jPuuS'
+export const LINKEDIN = {
+  kumar: 'https://www.linkedin.com/in/kumar-baibhav-075a91245/',
+  anand: 'https://www.linkedin.com/in/anand-dubey-33a972257/',
+  aashish: 'https://www.linkedin.com/in/aashishpanchal-dev/',
+  rana: 'https://www.linkedin.com/in/rana-dolui-89357728a/',
+}
+export const QUICKSTART = 'docker compose -f compose.dev.yml up --build'

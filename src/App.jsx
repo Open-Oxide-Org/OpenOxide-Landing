@@ -1,0 +1,45 @@
+import { useEffect } from 'react'
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import Navbar from './components/Navbar.jsx'
+import CursorFX from './components/CursorFX.jsx'
+import Footer from './components/Footer.jsx'
+import Overview from './pages/Overview.jsx'
+import About from './pages/About.jsx'
+// Pricing hidden for now — re-enable by restoring the import and route below.
+// import Pricing from './pages/Pricing.jsx'
+import Contact from './pages/Contact.jsx'
+import useSmoothScroll, { scrollToTop } from './hooks/useSmoothScroll.js'
+
+gsap.registerPlugin(ScrollTrigger)
+
+export default function App() {
+  const { pathname } = useLocation()
+  useSmoothScroll()
+  useEffect(() => {
+    scrollToTop()
+    const t = setTimeout(() => ScrollTrigger.refresh(), 100)
+    return () => clearTimeout(t)
+  }, [pathname])
+
+  return (
+    <>
+      <div className="ambient" aria-hidden="true" />
+      <div className="progress" aria-hidden="true"><i /></div>
+      <Navbar />
+      <main key={pathname}>
+        <Routes>
+          <Route path="/" element={<Overview />} />
+          <Route path="/about" element={<About />} />
+          {/* <Route path="/pricing" element={<Pricing />} /> */}
+          <Route path="/pricing" element={<Navigate to="/" replace />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="*" element={<Overview />} />
+        </Routes>
+      </main>
+      <Footer />
+      <CursorFX />
+    </>
+  )
+}

@@ -1,0 +1,34 @@
+import { Link } from 'react-router-dom'
+import { DISCORD_URL } from '../constants.js'
+import Logo from './Logo.jsx'
+
+export default function Footer() {
+  return (
+    <footer className="footer" data-snap>
+      <div className="container footer__grid">
+        <div>
+          <div className="brand"><Logo /><span>OpenOxide</span></div>
+          <p className="muted small" style={{ maxWidth: 320, marginTop: 12 }}>
+            A self-hosted PaaS for any language or framework, with an engine built in Rust. Beta v0.01 — young, honest, and moving fast.
+          </p>
+        </div>
+        <div className="footer__col">
+          <h4>Product</h4>
+          <Link to="/">Overview</Link>
+          {/* <Link to="/pricing">Pricing</Link> — hidden for now */}
+          <Link to="/about">About</Link>
+        </div>
+        <div className="footer__col">
+          <h4>Community</h4>
+          <a href={DISCORD_URL} target="_blank" rel="noreferrer" className="accent-discord">Discord ↗</a>
+          <span className="muted">GitHub — soon</span>
+          <Link to="/contact">Contact</Link>
+        </div>
+      </div>
+      <div className="container footer__bar mono small muted">
+        <span>© {new Date().getFullYear()} OpenOxide · Beta v0.01</span>
+        <span>engine built with Rust · Axum · Tokio · wasmi</span>
+      </div>
+    </footer>
+  )
+}
