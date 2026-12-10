@@ -4,16 +4,19 @@ import { useLocation } from 'react-router-dom'
 const ORIGIN = 'https://openoxide.in'
 const PAGES = {
   '/': {
-    title: 'OpenOxide — Self-Hosted PaaS for Any Stack, Engine Built in Rust · Beta v0.01',
-    description: 'OpenOxide is a self-hosted PaaS control panel and Coolify / Dokploy alternative. Deploy any language or framework with Docker Compose, Swarm and typed builders, powered by a Rust (Axum + Tokio) engine and a static WASM agent. Beta v0.01.',
+    title: 'OpenOxide: Self-Hosted PaaS & Deployment Platform — Coolify / Dokploy Alternative',
+    description: 'Self-hosted infrastructure and deployment platform: a Rust-powered self-hosted PaaS and Coolify / Dokploy alternative. Deploy any stack with Docker Compose & Swarm. Beta v0.01.',
+    keywords: 'self-hosted infrastructure and deployment platform, self-hosted PaaS, self-hosted deployment platform, Coolify alternative, Dokploy alternative, Docker Compose, Docker Swarm, Rust PaaS, Axum, WASM agent',
   },
   '/about': {
-    title: 'About OpenOxide — The Team and the Rust Engine Behind the Self-Hosted PaaS',
-    description: 'Why we built OpenOxide: a self-hosted PaaS with a typed Rust engine (Axum + Tokio), a static musl + wasmi agent, honest Beta v0.01 scope, and the team behind it.',
+    title: 'About OpenOxide — Rust Engine, Team & Beta Scope of the Self-Hosted PaaS',
+    description: 'Why we built OpenOxide, a self-hosted infrastructure and deployment platform and Coolify / Dokploy alternative: a typed Rust engine (Axum + Tokio), a static WASM agent and an honest Beta v0.01 scope.',
+    keywords: 'about OpenOxide, self-hosted PaaS, self-hosted deployment platform, Coolify / Dokploy alternative, Rust PaaS, Axum, Tokio, wasmi, Docker Compose & Swarm',
   },
   '/contact': {
-    title: 'Contact OpenOxide — Beta Support, Feedback and Discord Community',
-    description: 'Get help with OpenOxide Beta v0.01, send feedback, or join the Discord community. Tell us your stack and we will help you debug faster.',
+    title: 'Contact OpenOxide — Self-Hosted PaaS Beta Support & Discord Community',
+    description: 'Get help with the OpenOxide self-hosted PaaS Beta v0.01, send feedback, or join the Discord. Tell us your stack (Docker Compose, Swarm, Coolify / Dokploy migration) and we will help.',
+    keywords: 'OpenOxide contact, self-hosted PaaS support, Coolify alternative help, Dokploy alternative help, Docker Compose, Swarm, Discord community',
   },
 }
 
@@ -33,6 +36,7 @@ export default function useSeo() {
     document.title = page.title
     setMeta('meta[name="description"]', () => Object.assign(document.createElement('meta'), { name: 'description' }), page.description, 'content')
     setMeta('link[rel="canonical"]', () => Object.assign(document.createElement('link'), { rel: 'canonical' }), canonical, 'href')
+    setMeta('meta[name="keywords"]', () => Object.assign(document.createElement('meta'), { name: 'keywords' }), page.keywords, 'content')
     setMeta('meta[property="og:title"]', () => { const m = document.createElement('meta'); m.setAttribute('property', 'og:title'); return m }, page.title, 'content')
     setMeta('meta[property="og:description"]', () => { const m = document.createElement('meta'); m.setAttribute('property', 'og:description'); return m }, page.description, 'content')
     setMeta('meta[property="og:url"]', () => { const m = document.createElement('meta'); m.setAttribute('property', 'og:url'); return m }, canonical, 'content')

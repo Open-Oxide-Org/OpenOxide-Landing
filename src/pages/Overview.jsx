@@ -6,6 +6,7 @@ import { useGSAP } from '@gsap/react'
 import CopyCommand from '../components/CopyCommand.jsx'
 import DiscordCTA from '../components/DiscordCTA.jsx'
 import SpotlightCard from '../components/SpotlightCard.jsx'
+import FaqSection from '../components/FaqSection.jsx'
 import BenchmarkSection from '../components/BenchmarkSection.jsx'
 import useReveal from '../hooks/useReveal.js'
 import { QUICKSTART, DISCORD_URL } from '../constants.js'
@@ -150,6 +151,8 @@ export default function Overview() {
           ))}
         </div>
       </section>
+
+      <FaqSection />
 
       <section className="container section" id="s-join" data-snap data-label="Community">
         <DiscordCTA title="Deploy any stack. Build it with us." body="Beta v0.01 is young. Join the Discord community to get setup help, report rough edges, and steer what we forge next." />

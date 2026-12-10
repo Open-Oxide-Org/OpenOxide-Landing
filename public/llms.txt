@@ -1,0 +1,35 @@
+# OpenOxide
+
+> OpenOxide (https://openoxide.in) is a self-hosted infrastructure and deployment platform (a self-hosted PaaS control panel) and an alternative to Coolify and Dokploy. It deploys applications, Docker Compose and Swarm stacks and managed databases to your own Linux servers from a web UI or API. The engine is built in Rust. Current status: Beta v0.01.
+
+## What it is
+- A self-hosted PaaS / deployment platform: install the panel once, connect your own servers, deploy from Git or Docker images.
+- Language-agnostic: deploy Node.js, Python, Go, PHP, Java, Ruby, Rust, static sites or any Docker image. Rust is only the language of the OpenOxide engine, not a requirement for your apps.
+- Builders: Dockerfile, Nixpacks, Railpack, Static, Heroku buildpacks, Paketo buildpacks.
+- Sources: GitHub, GitLab, Gitea, Bitbucket, custom Git (SSH key), Docker image (including private registries).
+- Stacks and data: Docker Compose and Swarm stacks; managed databases (PostgreSQL incl. pgvector, MySQL, MariaDB, MongoDB, Redis, libSQL) with S3-compatible backups.
+- Edge and ops: Traefik routing, TLS certificates, 7 DNS providers, HashiCorp Vault / OpenBao secret references, 12 notification channels, live logs and terminals.
+
+## How it is built
+- Control plane: Rust on Axum 0.8 + Tokio (laravel-rust framework), SQLite by default (written to stay portable to Postgres), forward-only migrations, encrypted secrets.
+- UI: React 19, TypeScript, Inertia, Tailwind CSS 4.
+- Server agent: `openoxide-host`, a static musl binary running a wasmi WebAssembly module runtime.
+- Connectivity: gRPC over mTLS (the panel is its own certificate authority); agents behind NAT dial out to the panel (tunnel port 7443 in development); russh SSH fallback for setup and recovery.
+- Typed builders (`sh!` IR macro) describe OS, Docker and Git operations instead of ad-hoc shell strings.
+
+## Honest Beta v0.01 scope
+- Single-node panel (no documented HA setup); Linux-only agent; Docker Engine required on target servers.
+- Built on laravel-rust 0.2, a pre-1.0 framework: expect rough edges and API churn.
+- Benchmark figures for OpenOxide on the website are placeholder data until real measurements are published.
+
+## Pricing
+- Self-hosted Beta v0.01 is free ($0).
+
+## Pages
+- Overview: https://openoxide.in/
+- About: https://openoxide.in/about
+- Contact: https://openoxide.in/contact
+
+## Community
+- Discord: https://discord.gg/33h8jPuuS
+- GitHub repository: coming soon
