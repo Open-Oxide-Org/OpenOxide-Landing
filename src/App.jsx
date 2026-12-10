@@ -10,6 +10,7 @@ import About from './pages/About.jsx'
 // Pricing hidden for now — re-enable by restoring the import and route below.
 // import Pricing from './pages/Pricing.jsx'
 import Contact from './pages/Contact.jsx'
+import useSeo from './hooks/useSeo.js'
 import useSmoothScroll, { scrollToTop } from './hooks/useSmoothScroll.js'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -17,6 +18,7 @@ gsap.registerPlugin(ScrollTrigger)
 export default function App() {
   const { pathname } = useLocation()
   useSmoothScroll()
+  useSeo()
   useEffect(() => {
     scrollToTop()
     const t = setTimeout(() => ScrollTrigger.refresh(), 100)
