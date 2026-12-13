@@ -120,15 +120,16 @@ p + p { margin-top: 14px; }
 .card p { font-size: 0.93rem; }
 
 /* Architecture */
-.arch { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 40px 28px; border: 1px solid var(--line); border-radius: 20px; background: var(--bg-2); overflow-x: auto; }
-.arch__node { flex: 0 0 auto; min-width: 150px; padding: 18px; border: 1px solid var(--line-2); border-radius: 14px; display: grid; gap: 4px; background: rgba(255, 255, 255, 0.02); }
+.arch { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 48px 28px 40px; border: 1px solid var(--line); border-radius: 20px; background: var(--bg-2); overflow-x: auto; }
+.arch__node { flex: 0 0 auto; min-width: 145px; padding: 18px; border: 1px solid var(--line-2); border-radius: 14px; display: grid; gap: 4px; background: rgba(255, 255, 255, 0.02); }
 .arch__node b { font-weight: 600; }
 .arch__node span { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); }
 .arch__node--core { border-color: var(--rust); box-shadow: 0 0 40px -8px rgba(249, 115, 22, 0.5); }
 .arch__node--ui { border-color: rgba(88, 101, 242, 0.6); }
-.arch__link { flex: 1 1 40px; min-width: 40px; position: relative; text-align: center; }
+.arch__link { flex: 1 1 48px; min-width: 48px; position: relative; text-align: center; }
+.arch__link:has(em) { flex: 1.8 1 140px; min-width: 140px; }
 .arch__link i { display: block; height: 2px; background: repeating-linear-gradient(90deg, var(--rust) 0 6px, transparent 6px 12px); background-size: 12px 2px; animation: dash 0.8s linear infinite; }
-.arch__link em { position: absolute; top: -22px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-style: normal; font-family: var(--mono); font-size: 0.66rem; color: var(--rust-2); }
+.arch__link em { position: absolute; top: -24px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-style: normal; font-family: var(--mono); font-size: 0.68rem; color: var(--rust-2); padding: 1px 6px; background: var(--bg-2); border-radius: 4px; }
 @keyframes dash { to { background-position: 12px 0; } }
 
 /* Flow */
@@ -232,7 +233,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--rust); box-shado
   .nav__link { padding: 12px; }
   .nav__discord-mobile { display: inline-flex; justify-content: center; margin-top: 8px; }
   .arch { flex-direction: column; align-items: stretch; overflow-x: visible; }
-  .arch__link { flex: 0 0 44px; min-width: 0; width: 2px; height: 44px; margin: 0 auto; }
+  .arch__link, .arch__link:has(em) { flex: 0 0 44px; min-width: 0; width: 2px; height: 44px; margin: 0 auto; }
   .arch__link i { width: 2px; height: 100%; background: repeating-linear-gradient(180deg, var(--rust) 0 6px, transparent 6px 12px); animation: dashv 0.8s linear infinite; }
   .arch__link em { top: 50%; left: 14px; transform: translateY(-50%); }
   .arch__node { min-width: 0; }
