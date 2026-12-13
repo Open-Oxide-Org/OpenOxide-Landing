@@ -9,7 +9,7 @@ export default function Footer() {
         <div>
           <div className="brand"><Logo /><span>OpenOxide</span></div>
           <p className="muted small" style={{ maxWidth: 320, marginTop: 12 }}>
-            A self-hosted PaaS for any language or framework, with an engine built in Rust. Beta v0.01 — young, honest, and moving fast.
+            A self-hosted PaaS control panel built in Rust. Beta v0.01 — young, honest, and moving fast.
           </p>
         </div>
         <div className="footer__col">

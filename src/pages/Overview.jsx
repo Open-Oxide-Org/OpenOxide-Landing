@@ -24,7 +24,7 @@ const features = [
   { t: 'Typed builders, no shell soup', d: 'crates/os, crates/builder and the sh! IR macro describe every Docker, Git and systemd operation once — then run it locally, over SSH or through the agent.', tag: 'crates/os' },
   { t: 'openoxide-host agent', d: 'A deliberately dumb static musl binary running a wasmi WebAssembly runtime. Behaviour ships as sha256-verified WASM modules with fuel and memory caps.', tag: 'wasmi' },
   { t: 'gRPC over mTLS', d: 'The panel is its own CA (rcgen). Agents behind NAT dial out on port 7443 — no inbound ports — with russh SSH as the fallback executor.', tag: 'mTLS' },
-  { t: 'Any language, six builders', d: 'Node.js, Python, Go, PHP, Java, Ruby, Rust or plain static sites — built with Dockerfile, Nixpacks, Railpack, Static, Heroku or Paketo buildpacks. Sources: GitHub, GitLab, Gitea, Bitbucket, custom Git and Docker images.', tag: 'deploy' },
+  { t: 'Six builders, six Git sources', d: 'Build with Dockerfile, Nixpacks, Railpack, Static, Heroku or Paketo buildpacks from GitHub, GitLab, Gitea, Bitbucket, custom Git and Docker registries.', tag: 'deploy' },
   { t: 'Stacks & managed databases', d: 'Docker Compose and Swarm stacks, plus PostgreSQL (pgvector), MySQL, MariaDB, MongoDB, Redis and libSQL — with S3-compatible backups.', tag: 'data' },
   { t: 'Traefik, TLS & DNS', d: 'Automatic Traefik routing, certificate issue/renew, and 7 DNS providers: Cloudflare, Hostinger, Infomaniak, OVH, Porkbun, Route 53, Spaceship.', tag: 'edge' },
   { t: 'Vault & notifications', d: 'HashiCorp Vault / OpenBao references resolved at deploy time, and 12 notification channels from Slack and Discord to ntfy and SMS.', tag: 'ops' },
@@ -33,7 +33,7 @@ const features = [
 
 const flow = [
   ['01', 'Connect', 'Install the panel, add a server. It bootstraps the OpenOxide agent (a Rust binary) over SSH and issues an mTLS cert.'],
-  ['02', 'Build', 'Pick a Git source and a builder — any language or framework. The engine plans it as a typed build spec.'],
+  ['02', 'Build', 'Pick a Git source and a builder. The engine plans it as a typed build spec.'],
   ['03', 'Ship', 'Container, Compose or Swarm stack goes live behind Traefik with TLS. Failures auto-restore.'],
   ['04', 'Observe', 'Live logs, terminals, HTTP analytics and WASM-powered host metrics — all in one panel.'],
 ]
@@ -69,16 +69,14 @@ export default function Overview() {
       <div ref={hero}>
         <section className="hero" id="s-hero" data-snap data-label="Intro">
           <div className="container hero__content">
-            <div className="kicker h-kicker"><span className="dot" />Beta v0.01 · any stack · engine built in Rust</div>
+            <div className="kicker h-kicker"><span className="dot" />Beta v0.01 · Self-Hosted PaaS · Built in Rust</div>
             <h1 className="display display--xl">
-              <span className="mask"><span className="h-line">Deploy any stack.</span></span>
+              <span className="mask"><span className="h-line">Self-hosted PaaS.</span></span>
               <span className="mask"><span className="h-line grad">Engine built in Rust.</span></span>
             </h1>
             <p className="lead h-sub">
-              OpenOxide is a self-hosted PaaS control panel. Ship Node.js, Python, Go, PHP, Java, Ruby, Rust, static sites,
-              Docker images, Compose and Swarm stacks — any language or framework — through Dockerfile, Nixpacks, Railpack or
-              Heroku / Paketo buildpacks. Only the OpenOxide engine is Rust: an Axum + Tokio control plane, a static musl
-              agent running WebAssembly, and typed builders.
+              OpenOxide is a self-hosted infrastructure and deployment platform for apps, Docker Compose &amp; Swarm stacks,
+              and managed databases — powered by an Axum + Tokio control plane, a static musl WASM agent, and typed Rust builders.
             </p>
             <div className="h-cta">
               <CopyCommand command={QUICKSTART} />
@@ -104,8 +102,8 @@ export default function Overview() {
       <section className="container section" id="s-arch" data-snap data-label="Architecture">
         <div className="section__head" data-reveal>
           <div className="kicker"><span className="dot" />Architecture</div>
-          <h2 className="display display--md">Your apps in any language. An engine built in Rust.</h2>
-          <p className="lead">You deploy any stack. The OpenOxide engine itself — from the Axum handler that accepts a deploy to the wasmi guest that reads your container stats — is one typed Rust codebase.</p>
+          <h2 className="display display--md">Zero-shell control plane. Typed in Rust.</h2>
+          <p className="lead">From the Axum handler that accepts a deploy to the wasmi guest that reads your container stats — the OpenOxide engine is one typed Rust codebase.</p>
         </div>
         <div className="arch" data-reveal>
           <div className="arch__node arch__node--ui"><b>Panel UI</b><span>React 19 · Inertia v3</span></div>
@@ -114,7 +112,7 @@ export default function Overview() {
           <div className="arch__link"><i /><em>gRPC · mTLS · :7443</em></div>
           <div className="arch__node"><b>openoxide-host</b><span>static musl · wasmi</span></div>
           <div className="arch__link"><i /></div>
-          <div className="arch__node"><b>Docker Engine</b><span>your apps · any language</span></div>
+          <div className="arch__node"><b>Docker Engine</b><span>containers · compose · swarm</span></div>
         </div>
       </section>
 
@@ -155,7 +153,7 @@ export default function Overview() {
       <FaqSection />
 
       <section className="container section" id="s-join" data-snap data-label="Community">
-        <DiscordCTA title="Deploy any stack. Build it with us." body="Beta v0.01 is young. Join the Discord community to get setup help, report rough edges, and steer what we forge next." />
+        <DiscordCTA title="Own your infrastructure. Build it with us." body="Beta v0.01 is young. Join the Discord community to get setup help, report rough edges, and steer what we forge next." />
       </section>
     </div>
   )

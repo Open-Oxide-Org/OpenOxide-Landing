@@ -28,9 +28,9 @@ export default function About() {
   const scope = useReveal()
   return (
     <div ref={scope}>
-      <PageHeader kicker="About OpenOxide" title={['Deploy any stack.', 'Engine built in Rust.']}>
+      <PageHeader kicker="About OpenOxide" title={['Self-hosted PaaS.', 'Engine built in Rust.']}>
         We wanted the Dokploy / Coolify experience with a backend we could trust under load — so we built the control panel,
-        the agent and the builders in Rust, and kept the interface in React. What you deploy can be written in any language.
+        the agent and the builders in Rust, and kept the interface in React.
       </PageHeader>
 
       <section className="container section grid grid--2">
@@ -38,7 +38,7 @@ export default function About() {
           <h2 className="display display--sm">Why we built it</h2>
           <p>Self-hosting should not mean babysitting a pile of shell scripts. OpenOxide models servers, builds and deploys as typed code — the engine is Rust: the panel on Axum 0.8 and Tokio, migrations as 62 forward-only Rust schema files, secrets encrypted at rest. The apps you deploy can be Node.js, Python, Go, PHP, Java, Ruby, Rust, static sites or any Docker image.</p>
           <p>On your servers runs <span className="mono hl">openoxide-host</span>, a static musl binary that embeds a wasmi WebAssembly runtime. The panel pushes modules over gRPC with mTLS — directly, through a NAT-friendly dial-out tunnel on port 7443, or via russh SSH when the agent is down.</p>
-          <p>The result: a single typed Rust engine from the deploy button to the container stats stream, running your workloads in any language.</p>
+          <p>The result: a single typed Rust engine from the deploy button to the container stats stream.</p>
         </div>
         <SpotlightCard data-reveal className="code-card">
           <div className="mono small muted">crates/</div>

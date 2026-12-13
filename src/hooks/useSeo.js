@@ -5,7 +5,7 @@ const ORIGIN = 'https://openoxide.in'
 const PAGES = {
   '/': {
     title: 'OpenOxide: Self-Hosted PaaS & Deployment Platform — Coolify / Dokploy Alternative',
-    description: 'Self-hosted infrastructure and deployment platform: a Rust-powered self-hosted PaaS and Coolify / Dokploy alternative. Deploy any stack with Docker Compose & Swarm. Beta v0.01.',
+    description: 'Self-hosted infrastructure and deployment platform: a Rust-powered self-hosted PaaS and Coolify / Dokploy alternative for apps, Docker Compose & Swarm, and databases. Beta v0.01.',
     keywords: 'self-hosted infrastructure and deployment platform, self-hosted PaaS, self-hosted deployment platform, Coolify alternative, Dokploy alternative, Docker Compose, Docker Swarm, Rust PaaS, Axum, WASM agent',
   },
   '/about': {
