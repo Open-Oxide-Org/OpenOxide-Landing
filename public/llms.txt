@@ -32,4 +32,4 @@
 
 ## Community
 - Discord: https://discord.gg/33h8jPuuS
-- GitHub repository: coming soon
+- GitHub repository: https://github.com/Open-Oxide-Org/Project-Open-Oxide

@@ -3,7 +3,7 @@ import PageHeader from '../components/PageHeader.jsx'
 import SpotlightCard from '../components/SpotlightCard.jsx'
 import { DiscordIcon } from '../components/Navbar.jsx'
 import useReveal from '../hooks/useReveal.js'
-import { DISCORD_URL } from '../constants.js'
+import { DISCORD_URL, GITHUB_URL } from '../constants.js'
 
 const KEY = import.meta.env.VITE_WEB3FORMS_KEY
 const EMPTY = { name: '', email: '', topic: 'Beta support', msg: '' }
@@ -109,9 +109,9 @@ export default function Contact() {
             <div className="repo-row">
               <div>
                 <h3>GitHub Repository</h3>
-                <p className="muted small">The OpenOxide repository link is coming soon.</p>
+                <p className="muted small">Inspect the Rust engine, open issues, or follow Beta v0.01 commits.</p>
               </div>
-              <span className="chip mono">Coming soon</span>
+              <a className="btn btn--ghost btn--sm" href={GITHUB_URL} target="_blank" rel="noreferrer">View on GitHub ↗</a>
             </div>
           </SpotlightCard>
         </div>

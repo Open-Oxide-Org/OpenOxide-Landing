@@ -2,7 +2,7 @@ import PageHeader from '../components/PageHeader.jsx'
 import SpotlightCard from '../components/SpotlightCard.jsx'
 import DiscordCTA from '../components/DiscordCTA.jsx'
 import useReveal from '../hooks/useReveal.js'
-import { LINKEDIN } from '../constants.js'
+import { GITHUB_URL, LINKEDIN } from '../constants.js'
 
 const scope_ok = [
   'Single-node panel — SQLite with database-backed queue, cache and sessions',
@@ -91,8 +91,11 @@ wasm_monitor  guest module (wasm32)`}</pre>
           ))}
         </div>
         <div className="repo-note" data-reveal>
-          <span className="chip mono">GitHub Soon</span>
-          <p className="muted small">The OpenOxide GitHub repository link is coming soon.</p>
+          <span className="chip mono">Open Source</span>
+          <p className="muted small">
+            Explore the OpenOxide source code on{' '}
+            <a className="link" href={GITHUB_URL} target="_blank" rel="noreferrer">GitHub ↗</a>.
+          </p>
         </div>
       </section>
 

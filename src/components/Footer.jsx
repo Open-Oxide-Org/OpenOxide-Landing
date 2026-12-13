@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { DISCORD_URL } from '../constants.js'
+import { DISCORD_URL, GITHUB_URL } from '../constants.js'
 import Logo from './Logo.jsx'
 
 export default function Footer() {
@@ -21,7 +21,7 @@ export default function Footer() {
         <div className="footer__col">
           <h4>Community</h4>
           <a href={DISCORD_URL} target="_blank" rel="noreferrer" className="accent-discord">Discord ↗</a>
-          <span className="muted">GitHub — soon</span>
+          <a href={GITHUB_URL} target="_blank" rel="noreferrer">GitHub ↗</a>
           <Link to="/contact">Contact</Link>
         </div>
       </div>

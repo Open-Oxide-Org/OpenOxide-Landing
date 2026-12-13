@@ -9,7 +9,7 @@ import SpotlightCard from '../components/SpotlightCard.jsx'
 import FaqSection from '../components/FaqSection.jsx'
 import BenchmarkSection from '../components/BenchmarkSection.jsx'
 import useReveal from '../hooks/useReveal.js'
-import { QUICKSTART, DISCORD_URL } from '../constants.js'
+import { QUICKSTART, DISCORD_URL, GITHUB_URL } from '../constants.js'
 import { DiscordIcon } from '../components/Navbar.jsx'
 
 const stats = [
@@ -85,7 +85,7 @@ export default function Overview() {
               <div className="row">
                 <a className="btn btn--discord" href={DISCORD_URL} target="_blank" rel="noreferrer"><DiscordIcon /> Join our Discord Community</a>
                 <Link className="btn btn--ghost" to="/about">How it's built</Link>
-                <span className="btn btn--ghost btn--disabled" title="Repository link coming soon">GitHub Soon</span>
+                <a className="btn btn--ghost" href={GITHUB_URL} target="_blank" rel="noreferrer">GitHub ↗</a>
               </div>
             </div>
           </div>
