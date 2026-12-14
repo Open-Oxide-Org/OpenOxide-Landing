@@ -10,7 +10,7 @@ export const FAQ = [
   },
   {
     "q": "How does OpenOxide compare to Coolify and Dokploy?",
-    "a": "OpenOxide does the same job as Coolify and Dokploy: a self-hosted deployment platform for your own servers. The difference is the engine: a Rust control plane on Axum and Tokio with SQLite, a static musl host agent that runs WebAssembly modules, and typed builders instead of shell strings. Coolify is built on PHP/Laravel and Dokploy on Next.js with Postgres and Redis. OpenOxide Beta v0.01 is young: single-node panel, Linux-only agent, Docker Engine required, and its published benchmark numbers are placeholders until real measurements are released."
+    "a": "OpenOxide does the same job as Coolify and Dokploy: a self-hosted deployment platform for your own servers. The difference is the engine: a Rust control plane on Axum and Tokio with SQLite, a static musl host agent that runs WebAssembly modules, and typed builders instead of shell strings. Coolify is built on PHP/Laravel and Dokploy on Next.js with Postgres and Redis. The control plane idles at about 80 MB of RAM (measured on Beta v0.01), compared with roughly 490 MB for Coolify and 831 MB for Dokploy. OpenOxide Beta v0.01 is young: single-node panel, Linux-only agent and Docker Engine required."
   },
   {
     "q": "How does OpenOxide connect to remote servers?",

@@ -5,13 +5,10 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(ScrollTrigger)
 
-export const METRICS = {
-  ram: { label: 'Idle RAM', unit: 'MiB', note: 'Control plane at idle', values: [45, 490, 831], fmt: (v) => `${Math.round(v)} MiB`, ticks: 4 },
-  disk: { label: 'Disk Footprint', unit: 'GB', note: 'Images + data on disk', values: [0.2, 3.0, 5.0], fmt: (v) => `${v.toFixed(1)} GB`, ticks: 4 },
-  cold: { label: 'Cold Start', unit: 'ms', note: 'Control-plane overhead to ready', values: [35, 1800, 2400], fmt: (v) => `${Math.round(v)} ms`, ticks: 4 },
-}
+// Idle RAM of the control plane (lower is better). Order matches PRODUCTS.
+export const METRIC = { label: 'Idle RAM', unit: 'MB', note: 'Control plane at idle', values: [80, 490, 831], fmt: (v) => `${Math.round(v)} MB` }
 export const PRODUCTS = [
-  { name: 'OpenOxide', sub: 'Beta v0.01 · placeholder', color: '#f97316', placeholder: true },
+  { name: 'OpenOxide', sub: 'Beta v0.01', color: '#f97316', highlight: true },
   { name: 'Coolify', sub: 'PHP / Laravel', color: '#8b8b95' },
   { name: 'Dokploy', sub: 'Next.js + Postgres + Redis', color: '#5d5d68' },
 ]
@@ -19,7 +16,7 @@ export const PRODUCTS = [
 const MAX_H = 3.4
 const X = [-2.4, 0, 2.4]
 
-export default function BenchmarkChart({ metric }) {
+export default function BenchmarkChart() {
   const mount = useRef(null)
   const api = useRef({})
   const valRefs = useRef([])
@@ -40,7 +37,7 @@ export default function BenchmarkChart({ metric }) {
       const color = new THREE.Color(p.color)
       const m = new THREE.Mesh(
         new THREE.BoxGeometry(1.3, 1, 1.3),
-        new THREE.MeshStandardMaterial({ color, roughness: 0.4, metalness: 0.2, emissive: color, emissiveIntensity: p.placeholder ? 0.35 : 0.08 })
+        new THREE.MeshStandardMaterial({ color, roughness: 0.4, metalness: 0.2, emissive: color, emissiveIntensity: p.highlight ? 0.35 : 0.08 })
       )
       m.position.x = X[i]
       scene.add(m)
@@ -131,14 +128,13 @@ export default function BenchmarkChart({ metric }) {
     }
   }, [])
 
-  // Metric change / scroll-in: tween heights + displayed values
+  // Scroll-in: tween bar heights and displayed values
   useEffect(() => {
     if (!ready) return
     const { state } = api.current
-    const m = METRICS[metric]
+    const m = METRIC
     const max = Math.max(...m.values) * 1.08
-    const nice = (v) => (m.unit === 'GB' ? v.toFixed(1) : String(Math.round(v)))
-    api.current.cfg = { fmtTick: nice }
+    api.current.cfg = { fmtTick: (v) => String(Math.round(v)) }
     const shown = { v: [...(state.shownV || [0, 0, 0])] }
     const run = () => {
       gsap.killTweensOf(state); gsap.killTweensOf(shown.v)
@@ -157,14 +153,14 @@ export default function BenchmarkChart({ metric }) {
       return () => st.kill()
     }
     run()
-  }, [metric, ready])
+  }, [ready])
 
   return (
-    <div className="bench3d" ref={mount} role="img" aria-label="3D bar chart comparing OpenOxide, Coolify and Dokploy">
+    <div className="bench3d" ref={mount} role="img" aria-label="3D bar chart of idle RAM: OpenOxide 80 MB, Coolify about 490 MB, Dokploy about 831 MB">
       <div className="bench3d__labels" aria-hidden="true">
         {PRODUCTS.map((p, i) => (
-          <div key={p.name} ref={(n) => (valRefs.current[i] = n)} className={`b3-val ${p.placeholder ? 'b3-val--ox' : ''}`}>
-            <span>0</span>{p.placeholder && <em>placeholder</em>}
+          <div key={p.name} ref={(n) => (valRefs.current[i] = n)} className={`b3-val ${p.highlight ? 'b3-val--ox' : ''}`}>
+            <span>0</span>{p.highlight && <em>Beta v0.01</em>}
           </div>
         ))}
         {PRODUCTS.map((p, i) => (

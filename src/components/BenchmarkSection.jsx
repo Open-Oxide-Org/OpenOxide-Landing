@@ -1,18 +1,15 @@
-import { useState } from 'react'
-import BenchmarkChart, { METRICS, PRODUCTS } from './BenchmarkChart.jsx'
+import BenchmarkChart, { METRIC, PRODUCTS } from './BenchmarkChart.jsx'
 import SpotlightCard from './SpotlightCard.jsx'
 
-const keys = Object.keys(METRICS)
 const stack = [
   'Rust · Axum 0.8 + Tokio · SQLite · static musl agent (wasmi)',
   'PHP / Laravel control plane',
   'Next.js + Postgres + Redis',
 ]
+const ram = METRIC.values.map((v, i) => `${i === 0 ? '' : '~'}${METRIC.fmt(v)}`)
 
 export default function BenchmarkSection() {
-  const [metric, setMetric] = useState('ram')
-  const m = METRICS[metric]
-  const best = Math.min(...m.values)
+  const best = Math.min(...METRIC.values)
   return (
     <section className="container section" id="benchmarks" data-snap data-label="Benchmarks">
       <div className="section__head" data-reveal>
@@ -23,28 +20,24 @@ export default function BenchmarkSection() {
 
       <div className="bench" data-reveal>
         <div className="bench__bar">
-          <div className="tabs" role="tablist">
-            {keys.map((k) => (
-              <button key={k} role="tab" aria-selected={metric === k} className={`tab ${metric === k ? 'is-on' : ''}`} onClick={() => setMetric(k)}>{METRICS[k].label}</button>
-            ))}
-          </div>
-          <span className="chip mono bench__warn">OpenOxide: Dummy / Placeholder Beta Data</span>
+          <h3 className="bench__title">{METRIC.label} consumption</h3>
+          <span className="chip mono bench__warn">OpenOxide: Measured · Beta v0.01</span>
         </div>
-        <p className="muted small bench__note">{m.note} · lower is better · unit: {m.unit}</p>
-        <BenchmarkChart metric={metric} />
+        <p className="muted small bench__note">{METRIC.note} · lower is better · unit: {METRIC.unit}</p>
+        <BenchmarkChart />
         <p className="muted small center">Move your pointer over the chart to orbit.</p>
       </div>
 
       <div className="grid grid--3 bench__cards" data-stagger>
         {PRODUCTS.map((p, i) => (
-          <SpotlightCard key={p.name} className={p.placeholder ? 'bcard bcard--ox' : 'bcard'}>
+          <SpotlightCard key={p.name} className={p.highlight ? 'bcard bcard--ox' : 'bcard'}>
             <div className="bcard__top">
               <h3>{p.name}</h3>
-              {p.placeholder && <span className="chip mono">Placeholder</span>}
+              {p.highlight && <span className="chip mono">Beta v0.01</span>}
             </div>
-            <div className="bcard__val" style={{ color: p.placeholder ? 'var(--rust-2)' : undefined }}>{m.fmt(m.values[i])}</div>
+            <div className="bcard__val" style={{ color: p.highlight ? 'var(--rust-2)' : undefined }}>{ram[i]}</div>
             <p className="muted small">{stack[i]}</p>
-            {m.values[i] === best && <span className="bcard__best mono">lowest</span>}
+            {METRIC.values[i] === best && <span className="bcard__best mono">lowest</span>}
           </SpotlightCard>
         ))}
       </div>
@@ -52,15 +45,10 @@ export default function BenchmarkSection() {
       <div className="tablewrap" data-reveal>
         <table className="bt">
           <thead>
-            <tr><th>Metric</th><th className="ox">OpenOxide <small>placeholder</small></th><th>Coolify</th><th>Dokploy</th></tr>
+            <tr><th>Compare</th><th className="ox">OpenOxide <small>Beta v0.01</small></th><th>Coolify</th><th>Dokploy</th></tr>
           </thead>
           <tbody>
-            {keys.map((k) => (
-              <tr key={k}>
-                <td>{METRICS[k].label}</td>
-                {METRICS[k].values.map((v, i) => <td key={i} className={i === 0 ? 'ox' : ''}>{i === 0 ? '~' : '~'}{METRICS[k].fmt(v)}</td>)}
-              </tr>
-            ))}
+            <tr><td>{METRIC.label}</td>{ram.map((v, i) => <td key={i} className={i === 0 ? 'ox' : ''}>{v}</td>)}</tr>
             <tr><td>Runtime</td><td className="ox">Rust · Axum/Tokio</td><td>PHP / Laravel</td><td>Next.js</td></tr>
             <tr><td>Datastore</td><td className="ox">SQLite (Postgres-portable)</td><td>Postgres</td><td>Postgres + Redis</td></tr>
             <tr><td>Server agent</td><td className="ox">static musl + wasmi</td><td>SSH-driven</td><td>Docker / SSH</td></tr>
@@ -68,7 +56,7 @@ export default function BenchmarkSection() {
         </table>
       </div>
       <p className="muted small" style={{ marginTop: 14 }} data-reveal>
-        Coolify and Dokploy figures are approximate idle measurements (Coolify ~460–520 MiB RAM). OpenOxide values are dummy placeholders for Beta v0.01 and will be replaced with real benchmarks.
+        OpenOxide's figure was measured on Beta v0.01. Coolify and Dokploy figures are approximate idle RAM (Coolify ~460–520 MB).
       </p>
     </section>
   )

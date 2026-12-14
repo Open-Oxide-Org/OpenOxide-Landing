@@ -20,7 +20,7 @@
 ## Honest Beta v0.01 scope
 - Single-node panel (no documented HA setup); Linux-only agent; Docker Engine required on target servers.
 - Built on laravel-rust 0.2, a pre-1.0 framework: expect rough edges and API churn.
-- Benchmark figures for OpenOxide on the website are placeholder data until real measurements are published.
+- Idle RAM of the control plane: about 80 MB (measured on Beta v0.01), compared with roughly 490 MB for Coolify and 831 MB for Dokploy.
 
 ## Pricing
 - Self-hosted Beta v0.01 is free ($0).

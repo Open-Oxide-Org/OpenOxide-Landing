@@ -439,3 +439,4 @@ h1, h2, h3, h4, .display, .mask, .mask > span { pointer-events: auto; }
 .faq__item[open] summary i::after { transform: translate(-50%, -50%) rotate(0deg); }
 .faq__item p { padding: 0 22px 20px; margin: 0; font-size: 0.95rem; line-height: 1.7; }
 @media (max-width: 600px) { .faq__item summary { padding: 16px 18px; font-size: 0.98rem; } .faq__item p { padding: 0 18px 18px; } }
+.bench__title { margin: 0; }
