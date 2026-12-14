@@ -6,4 +6,4 @@ export const LINKEDIN = {
   aashish: 'https://www.linkedin.com/in/aashishpanchal-dev/',
   rana: 'https://www.linkedin.com/in/rana-dolui-89357728a/',
 }
-export const QUICKSTART = 'curl -sSL https://raw.githubusercontent.com/ananddub/openoxide/master/install.sh | bash -s -- --binary'
+export const QUICKSTART = 'curl -sSL https://raw.githubusercontent.com/ananddub/openoxide/master/install.sh | bash'
