@@ -6,11 +6,12 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 gsap.registerPlugin(ScrollTrigger)
 
 // Idle RAM of the control plane (lower is better). Order matches PRODUCTS.
+// Coolify 490 is the midpoint of the measured 460–520 MiB; sources are cited under the table.
 export const METRIC = { label: 'Idle RAM', unit: 'MB', note: 'Control plane at idle', values: [80, 490, 831], fmt: (v) => `${Math.round(v)} MB` }
 export const PRODUCTS = [
   { name: 'OpenOxide', sub: 'Beta v0.01', color: '#f97316', highlight: true },
   { name: 'Coolify', sub: 'PHP / Laravel', color: '#8b8b95' },
-  { name: 'Dokploy', sub: 'Next.js + Postgres + Redis', color: '#5d5d68' },
+  { name: 'Dokploy', sub: 'Next.js + Postgres', color: '#5d5d68' },
 ]
 
 const MAX_H = 3.4
@@ -144,7 +145,7 @@ export default function BenchmarkChart() {
       gsap.to(state, { max, duration: 1.2, ease: 'power2.out' })
       gsap.to(shown.v, {
         endArray: m.values, duration: 1.3, ease: 'power3.out',
-        onUpdate: () => { shown.v.forEach((v, i) => { const n = valRefs.current[i]; if (n) n.firstChild.textContent = m.fmt(v) }); state.shownV = shown.v },
+        onUpdate: () => { shown.v.forEach((v, i) => { const n = valRefs.current[i]; if (n) n.firstChild.textContent = `${i ? '~' : ''}${m.fmt(v)}` }); state.shownV = shown.v },
       })
     }
     if (!state.started) {
