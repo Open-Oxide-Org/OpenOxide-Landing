@@ -27,7 +27,7 @@ export default function BenchmarkSection() {
       <div className="bench" data-reveal>
         <div className="bench__bar">
           <h3 className="bench__title">{METRIC.label} consumption</h3>
-          <span className="chip mono bench__warn">OpenOxide: Measured · Beta v0.01</span>
+          <span className="chip mono bench__warn">OpenOxide: Measured · Beta v0.13</span>
         </div>
         <p className="muted small bench__note">{METRIC.note} · lower is better · unit: {METRIC.unit}</p>
         <BenchmarkChart />
@@ -39,7 +39,7 @@ export default function BenchmarkSection() {
           <SpotlightCard key={p.name} className={p.highlight ? 'bcard bcard--ox' : 'bcard'}>
             <div className="bcard__top">
               <h3>{p.name}</h3>
-              {p.highlight && <span className="chip mono">Beta v0.01</span>}
+              {p.highlight && <span className="chip mono">Beta v0.13</span>}
             </div>
             <div className="bcard__val" style={{ color: p.highlight ? 'var(--rust-2)' : undefined }}>{ram[i]}</div>
             <p className="muted small">{stack[i]}</p>
@@ -51,7 +51,7 @@ export default function BenchmarkSection() {
       <div className="tablewrap" data-reveal>
         <table className="bt">
           <thead>
-            <tr><th>Compare</th><th className="ox">OpenOxide <small>Beta v0.01</small></th><th>Coolify</th><th>Dokploy</th></tr>
+            <tr><th>Compare</th><th className="ox">OpenOxide <small>Beta v0.13</small></th><th>Coolify</th><th>Dokploy</th></tr>
           </thead>
           <tbody>
             <tr><td>{METRIC.label} (measured)</td>{ram.map((v, i) => <td key={i} className={i === 0 ? 'ox' : ''}>{v}</td>)}</tr>
@@ -67,7 +67,7 @@ export default function BenchmarkSection() {
           <b>Measured idle container RAM:</b> Coolify 4.4.6 ~460–520 MiB (shown as ~490) and Dokploy 0.30.8 ~831 MiB, from
           {' '}<Ext href={SRC.test}>Waseem Anjum, “Coolify vs Dokploy in 2026: Resource Usage Tested on Identical VMs” (DEV Community)</Ext>:
           docker stats on fresh Ubuntu 24.04 VMs (2 vCPU, 4 GB, emulated), no apps deployed. OpenOxide's 80 MB was measured
-          by our team on Beta v0.01 and was not part of that test. Sources report MiB; we label the figures MB.
+          by our team on Beta v0.13 and was not part of that test. Sources report MiB; we label the figures MB.
         </p>
         <p>
           <b>Official minimum server RAM</b> is a sizing requirement, not idle usage:

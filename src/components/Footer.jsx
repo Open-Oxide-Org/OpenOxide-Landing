@@ -9,7 +9,7 @@ export default function Footer() {
         <div>
           <div className="brand"><Logo /><span>OpenOxide</span></div>
           <p className="muted small" style={{ maxWidth: 320, marginTop: 12 }}>
-            A self-hosted PaaS control panel built in Rust. Beta v0.01 — young, honest, and moving fast.
+            A self-hosted PaaS control panel built in Rust. Beta v0.13 — young, honest, and moving fast.
           </p>
         </div>
         <div className="footer__col">
@@ -26,7 +26,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="container footer__bar mono small muted">
-        <span>© {new Date().getFullYear()} OpenOxide · Beta v0.01</span>
+        <span>© {new Date().getFullYear()} OpenOxide · Beta v0.13</span>
         <span>engine built with Rust · Axum · Tokio · wasmi</span>
       </div>
     </footer>

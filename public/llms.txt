@@ -1,6 +1,6 @@
 # OpenOxide
 
-> OpenOxide (https://openoxide.in) is a self-hosted infrastructure and deployment platform (a self-hosted PaaS control panel) and an alternative to Coolify and Dokploy. It deploys applications, Docker Compose and Swarm stacks and managed databases to your own Linux servers from a web UI or API. The engine is built in Rust. Current status: Beta v0.01.
+> OpenOxide (https://openoxide.in) is a self-hosted infrastructure and deployment platform (a self-hosted PaaS control panel) and an alternative to Coolify and Dokploy. It deploys applications, Docker Compose and Swarm stacks and managed databases to your own Linux servers from a web UI or API. The engine is built in Rust. Current status: Beta v0.13.
 
 ## What it is
 - A self-hosted PaaS / deployment platform: install the panel once, connect your own servers, deploy from Git or Docker images.
@@ -17,14 +17,14 @@
 - Connectivity: gRPC over mTLS (the panel is its own certificate authority); agents behind NAT dial out to the panel (tunnel port 7443 in development); russh SSH fallback for setup and recovery.
 - Typed builders (`sh!` IR macro) describe OS, Docker and Git operations instead of ad-hoc shell strings.
 
-## Honest Beta v0.01 scope
+## Honest Beta v0.13 scope
 - Single-node panel (no documented HA setup); Linux-only agent; Docker Engine required on target servers.
 - Built on laravel-rust 0.2, a pre-1.0 framework: expect rough edges and API churn.
-- Idle RAM of the control plane: about 80 MB (measured by the OpenOxide team on Beta v0.01).
+- Idle RAM of the control plane: about 80 MB (measured by the OpenOxide team on Beta v0.13).
 - For comparison, one independent test (https://dev.to/fabwaseem/coolify-vs-dokploy-in-2026-resource-usage-tested-on-identical-vms-52c3) measured Coolify 4.4.6 at about 460-520 MiB and Dokploy 0.30.8 at about 831 MiB. Both list 2 GB as their minimum server RAM. OpenOxide was not part of that test.
 
 ## Pricing
-- Self-hosted Beta v0.01 is free ($0).
+- Self-hosted Beta v0.13 is free ($0).
 
 ## Pages
 - Overview: https://openoxide.in/

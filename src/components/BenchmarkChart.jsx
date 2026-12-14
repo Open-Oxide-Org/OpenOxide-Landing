@@ -9,7 +9,7 @@ gsap.registerPlugin(ScrollTrigger)
 // Coolify 490 is the midpoint of the measured 460–520 MiB; sources are cited under the table.
 export const METRIC = { label: 'Idle RAM', unit: 'MB', note: 'Control plane at idle', values: [80, 490, 831], fmt: (v) => `${Math.round(v)} MB` }
 export const PRODUCTS = [
-  { name: 'OpenOxide', sub: 'Beta v0.01', color: '#f97316', highlight: true },
+  { name: 'OpenOxide', sub: 'Beta v0.13', color: '#f97316', highlight: true },
   { name: 'Coolify', sub: 'PHP / Laravel', color: '#8b8b95' },
   { name: 'Dokploy', sub: 'Next.js + Postgres', color: '#5d5d68' },
 ]
@@ -161,7 +161,7 @@ export default function BenchmarkChart() {
       <div className="bench3d__labels" aria-hidden="true">
         {PRODUCTS.map((p, i) => (
           <div key={p.name} ref={(n) => (valRefs.current[i] = n)} className={`b3-val ${p.highlight ? 'b3-val--ox' : ''}`}>
-            <span>0</span>{p.highlight && <em>Beta v0.01</em>}
+            <span>0</span>{p.highlight && <em>Beta v0.13</em>}
           </div>
         ))}
         {PRODUCTS.map((p, i) => (
