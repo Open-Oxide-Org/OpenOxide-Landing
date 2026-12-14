@@ -1,5 +1,5 @@
 export const DISCORD_URL = 'https://discord.gg/33h8jPuuS'
-export const GITHUB_URL = 'https://github.com/Open-Oxide-Org/Project-Open-Oxide'
+export const GITHUB_URL = 'https://github.com/ananddub/openoxide'
 export const LINKEDIN = {
   kumar: 'https://www.linkedin.com/in/kumar-baibhav-075a91245/',
   anand: 'https://www.linkedin.com/in/anand-dubey-33a972257/',
