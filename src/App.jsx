@@ -5,6 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Navbar from './components/Navbar.jsx'
 import Footer from './components/Footer.jsx'
 import SideScrollbar from './components/SideScrollbar.jsx'
+import LiveBackground from './components/LiveBackground.jsx'
 import Overview from './pages/Overview.jsx'
 import About from './pages/About.jsx'
 // Pricing hidden for now — re-enable by restoring the import and route below.
@@ -27,7 +28,7 @@ export default function App() {
 
   return (
     <>
-      <div className="ambient" aria-hidden="true" />
+      <LiveBackground />
       <Navbar />
       <main key={pathname}>
         <Routes>
