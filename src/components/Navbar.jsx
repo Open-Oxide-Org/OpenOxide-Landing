@@ -4,10 +4,10 @@ import { DISCORD_URL, DOCS_URL, GITHUB_URL } from '../constants.js'
 import Logo from './Logo.jsx'
 
 const links = [
-  { to: '/', label: 'Overview', Icon: OverviewIcon },
-  { to: '/about', label: 'About', Icon: AboutIcon },
+  { to: '/', label: 'Overview' },
+  { to: '/about', label: 'About' },
   // { to: '/pricing', label: 'Pricing' }, // hidden for now
-  { to: '/contact', label: 'Contact', Icon: ContactIcon },
+  { to: '/contact', label: 'Contact' },
 ]
 
 export default function Navbar() {
@@ -25,7 +25,7 @@ export default function Navbar() {
   const renderActions = (className, onActionClick) => (
     <div className={className}>
       <a
-        className="btn btn--ghost btn--sm btn--icon nav__github"
+        className="nav__social-icon"
         href={GITHUB_URL}
         target="_blank"
         rel="noreferrer"
@@ -33,10 +33,10 @@ export default function Navbar() {
         title="GitHub"
         onClick={onActionClick}
       >
-        <GitHubIcon />
+        <GitHubIcon size={18} />
       </a>
       <a
-        className="btn btn--discord btn--sm btn--icon"
+        className="nav__social-icon"
         href={DISCORD_URL}
         target="_blank"
         rel="noreferrer"
@@ -44,7 +44,7 @@ export default function Navbar() {
         title="Join Discord"
         onClick={onActionClick}
       >
-        <DiscordIcon />
+        <DiscordIcon size={18} />
       </a>
     </div>
   )
@@ -60,14 +60,18 @@ export default function Navbar() {
           </span>
         </Link>
         <nav className={`nav__links ${open ? 'is-open' : ''}`}>
-          {links.map(({ to, label, Icon }) => (
-            <NavLink key={to} to={to} end className="nav__link" onClick={closeMenu}>
-              <Icon />
+          {links.map(({ to, label }) => (
+            <NavLink
+              key={to}
+              to={to}
+              end
+              className={({ isActive }) => `nav__link${isActive ? ' is-active' : ''}`}
+              onClick={closeMenu}
+            >
               <span>{label}</span>
             </NavLink>
           ))}
           <a className="nav__link" href={DOCS_URL} target="_blank" rel="noreferrer" onClick={closeMenu}>
-            <DocsIcon />
             <span>Docs</span>
             <span className="nav__ext" aria-hidden="true">↗</span>
           </a>
@@ -79,45 +83,6 @@ export default function Navbar() {
         </button>
       </div>
     </header>
-  )
-}
-
-function OverviewIcon({ size = 15 }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <rect x="3" y="3" width="7" height="7" rx="1.5" />
-      <rect x="14" y="3" width="7" height="7" rx="1.5" />
-      <rect x="3" y="14" width="7" height="7" rx="1.5" />
-      <rect x="14" y="14" width="7" height="7" rx="1.5" />
-    </svg>
-  )
-}
-
-function AboutIcon({ size = 15 }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <circle cx="12" cy="12" r="9" />
-      <path d="M12 16v-4" />
-      <path d="M12 8h.01" />
-    </svg>
-  )
-}
-
-function ContactIcon({ size = 15 }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <rect x="3" y="5" width="18" height="14" rx="2" />
-      <path d="m3 7 9 6 9-6" />
-    </svg>
-  )
-}
-
-function DocsIcon({ size = 15 }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z" />
-      <path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z" />
-    </svg>
   )
 }
 
