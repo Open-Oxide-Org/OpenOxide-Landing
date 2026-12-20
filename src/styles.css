@@ -1041,18 +1041,25 @@ html.lenis, html.lenis body { height: auto; }
 
 /* FAQ accordion */
 .faq { display: grid; gap: 10px; max-width: 860px; }
-.faq__item { border: 1px solid var(--line); border-radius: 14px; background: var(--bg-2); overflow: hidden; transition: border-color 0.25s, background 0.25s; }
+.faq__item { border: 1px solid var(--line); border-radius: 14px; background: var(--bg-2); overflow: hidden; transition: border-color 0.3s ease, background 0.35s ease, box-shadow 0.35s ease; }
 .faq__item:hover { border-color: rgba(249, 115, 22, 0.35); }
-.faq__item[open] { border-color: rgba(249, 115, 22, 0.5); background: linear-gradient(180deg, rgba(249, 115, 22, 0.05), transparent 60%), var(--bg-2); }
-.faq__item summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 22px; font-weight: 500; font-size: 1.02rem; letter-spacing: -0.01em; }
-.faq__item summary::-webkit-details-marker { display: none; }
-.faq__item summary i { flex: none; width: 22px; height: 22px; position: relative; border-radius: 50%; border: 1px solid var(--line-2); transition: transform 0.3s, border-color 0.3s; }
-.faq__item summary i::before, .faq__item summary i::after { content: ''; position: absolute; left: 50%; top: 50%; width: 10px; height: 1.5px; background: var(--rust-2); transform: translate(-50%, -50%); }
-.faq__item summary i::after { transform: translate(-50%, -50%) rotate(90deg); transition: transform 0.3s; }
-.faq__item[open] summary i { border-color: var(--rust); }
-.faq__item[open] summary i::after { transform: translate(-50%, -50%) rotate(0deg); }
-.faq__item p { padding: 0 22px 20px; margin: 0; font-size: 0.95rem; line-height: 1.7; }
-@media (max-width: 600px) { .faq__item summary { padding: 16px 18px; font-size: 0.98rem; } .faq__item p { padding: 0 18px 18px; } }
+.faq__item.is-open { border-color: rgba(249, 115, 22, 0.5); background: linear-gradient(180deg, rgba(249, 115, 22, 0.06), transparent 65%), var(--bg-2); box-shadow: 0 12px 32px -18px rgba(249, 115, 22, 0.35); }
+.faq__trigger { width: 100%; background: transparent; border: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 22px; font-weight: 500; font-size: 1.02rem; letter-spacing: -0.01em; transition: color 0.2s ease; }
+.faq__trigger:focus-visible { outline: 2px solid rgba(249, 115, 22, 0.75); outline-offset: -2px; border-radius: 14px; }
+.faq__trigger span { transition: color 0.25s ease; }
+.faq__item.is-open .faq__trigger span { color: #fff; }
+.faq__icon { flex: none; width: 24px; height: 24px; position: relative; border-radius: 50%; border: 1px solid var(--line-2); transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, background-color 0.3s ease; }
+.faq__icon::before, .faq__icon::after { content: ''; position: absolute; left: 50%; top: 50%; width: 10px; height: 1.5px; background: var(--rust-2); transform: translate(-50%, -50%); transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease; }
+.faq__icon::after { transform: translate(-50%, -50%) rotate(90deg); }
+.faq__item:hover .faq__icon { border-color: rgba(249, 115, 22, 0.5); }
+.faq__item.is-open .faq__icon { border-color: var(--rust); background: rgba(249, 115, 22, 0.12); transform: rotate(180deg); }
+.faq__item.is-open .faq__icon::after { transform: translate(-50%, -50%) rotate(0deg); opacity: 0; }
+.faq__panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.38s cubic-bezier(0.22, 1, 0.36, 1); }
+.faq__item.is-open .faq__panel { grid-template-rows: 1fr; }
+.faq__inner { overflow: hidden; }
+.faq__inner p { padding: 0 22px 20px; margin: 0; font-size: 0.95rem; line-height: 1.7; opacity: 0; transform: translateY(-6px); transition: opacity 0.3s ease, transform 0.36s cubic-bezier(0.22, 1, 0.36, 1); }
+.faq__item.is-open .faq__inner p { opacity: 1; transform: translateY(0); transition-delay: 0.06s; }
+@media (max-width: 600px) { .faq__trigger { padding: 16px 18px; font-size: 0.98rem; } .faq__inner p { padding: 0 18px 18px; } }
 
 /* ---- Scroll break & Workflow Scrollytelling ---- */
 .scroll-break {
