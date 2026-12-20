@@ -5,7 +5,6 @@ import { useGSAP } from '@gsap/react'
 // HeroScene (Three.js background) is removed for now; src/components/HeroScene.jsx is kept for later.
 import CopyCommand from '../components/CopyCommand.jsx'
 import DiscordCTA from '../components/DiscordCTA.jsx'
-import SpotlightCard from '../components/SpotlightCard.jsx'
 import FaqSection from '../components/FaqSection.jsx'
 import WorkflowScrollytelling from '../components/WorkflowScrollytelling.jsx'
 import BenchmarkSection from '../components/BenchmarkSection.jsx'
@@ -74,15 +73,105 @@ const archPipeline = [
 ]
 
 const features = [
-  { t: 'Axum + Tokio core', d: 'The panel runs on laravel-rust 0.2 over Axum 0.8 and Tokio — SQLite by default, written to stay portable to Postgres. Secrets are encrypted at rest.', tag: 'rust' },
-  { t: 'Typed builders, no shell soup', d: 'crates/os, crates/builder and the sh! IR macro describe every Docker, Git and systemd operation once — then run it locally, over SSH or through the agent.', tag: 'crates/os' },
-  { t: 'openoxide-host agent', d: 'A deliberately dumb static musl binary running a wasmi WebAssembly runtime. Behaviour ships as sha256-verified WASM modules with fuel and memory caps.', tag: 'wasmi' },
-  { t: 'gRPC over mTLS', d: 'The panel is its own CA (rcgen). Agents behind NAT dial out on port 7443 — no inbound ports — with russh SSH as the fallback executor.', tag: 'mTLS' },
-  { t: 'Six builders, six Git sources', d: 'Build with Dockerfile, Nixpacks, Railpack, Static, Heroku or Paketo buildpacks from GitHub, GitLab, Gitea, Bitbucket, custom Git and Docker registries.', tag: 'deploy' },
-  { t: 'Stacks & managed databases', d: 'Docker Compose and Swarm stacks, plus PostgreSQL (pgvector), MySQL, MariaDB, MongoDB, Redis and libSQL — with S3-compatible backups.', tag: 'data' },
-  { t: 'Traefik, TLS & DNS', d: 'Automatic Traefik routing, certificate issue/renew, and 7 DNS providers: Cloudflare, Hostinger, Infomaniak, OVH, Porkbun, Route 53, Spaceship.', tag: 'edge' },
-  { t: 'Vault & notifications', d: 'HashiCorp Vault / OpenBao references resolved at deploy time, and 12 notification channels from Slack and Discord to ntfy and SMS.', tag: 'ops' },
-  { t: 'A UI that shows the system', d: 'React 19 + TypeScript + Inertia v3 + Tailwind CSS 4, with React Flow topology, xterm terminals and live logs over WebSockets.', tag: 'ui' },
+  {
+    t: 'Axum + Tokio core',
+    d: 'The panel runs on laravel-rust 0.2 over Axum 0.8 and Tokio — SQLite by default, written to stay portable to Postgres. Secrets are encrypted at rest.',
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <rect x="6" y="6" width="12" height="12" rx="2" />
+        <rect x="9.5" y="9.5" width="5" height="5" rx="0.75" />
+        <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" />
+      </svg>
+    ),
+  },
+  {
+    t: 'Typed builders, no shell soup',
+    d: 'crates/os, crates/builder and the sh! IR macro describe every Docker, Git and systemd operation once — then run it locally, over SSH or through the agent.',
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="m8 8-5 4 5 4" />
+        <path d="m16 8 5 4-5 4" />
+        <path d="m13.5 5-3 14" />
+      </svg>
+    ),
+  },
+  {
+    t: 'openoxide-host agent',
+    d: 'A deliberately dumb static musl binary running a wasmi WebAssembly runtime. Behaviour ships as sha256-verified WASM modules with fuel and memory caps.',
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M12 3l7 3v5c0 4.8-3 8.8-7 10-4-1.2-7-5.2-7-10V6l7-3Z" />
+        <path d="M9.5 12l1.8 1.8 3.4-3.6" />
+      </svg>
+    ),
+  },
+  {
+    t: 'gRPC over mTLS',
+    d: 'The panel is its own CA (rcgen). Agents behind NAT dial out on port 7443 — no inbound ports — with russh SSH as the fallback executor.',
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <rect x="4" y="11" width="16" height="10" rx="2" />
+        <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+        <circle cx="12" cy="16" r="1" fill="currentColor" stroke="none" />
+      </svg>
+    ),
+  },
+  {
+    t: 'Six builders, six Git sources',
+    d: 'Build with Dockerfile, Nixpacks, Railpack, Static, Heroku or Paketo buildpacks from GitHub, GitLab, Gitea, Bitbucket, custom Git and Docker registries.',
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M12 3 3 7.5 12 12l9-4.5L12 3Z" />
+        <path d="M3 12l9 4.5 9-4.5" />
+        <path d="M3 16.5 12 21l9-4.5" />
+      </svg>
+    ),
+  },
+  {
+    t: 'Stacks & managed databases',
+    d: 'Docker Compose and Swarm stacks, plus PostgreSQL (pgvector), MySQL, MariaDB, MongoDB, Redis and libSQL — with S3-compatible backups.',
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <ellipse cx="12" cy="5.5" rx="7.5" ry="2.5" />
+        <path d="M4.5 5.5v6.5c0 1.38 3.36 2.5 7.5 2.5s7.5-1.12 7.5-2.5V5.5" />
+        <path d="M4.5 12v6.5c0 1.38 3.36 2.5 7.5 2.5s7.5-1.12 7.5-2.5V12" />
+      </svg>
+    ),
+  },
+  {
+    t: 'Traefik, TLS & DNS',
+    d: 'Automatic Traefik routing, certificate issue/renew, and 7 DNS providers: Cloudflare, Hostinger, Infomaniak, OVH, Porkbun, Route 53, Spaceship.',
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M3.6 9h16.8M3.6 15h16.8" />
+        <path d="M12 3a13.5 13.5 0 0 0 0 18 13.5 13.5 0 0 0 0-18Z" />
+      </svg>
+    ),
+  },
+  {
+    t: 'Vault & notifications',
+    d: 'HashiCorp Vault / OpenBao references resolved at deploy time, and 12 notification channels from Slack and Discord to ntfy and SMS.',
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <circle cx="7.5" cy="15.5" r="4" />
+        <path d="M10.5 12.5 19.5 3.5" />
+        <path d="M16 7l2.5 2.5" />
+        <path d="M18.5 4.5 21 7" />
+      </svg>
+    ),
+  },
+  {
+    t: 'A UI that shows the system',
+    d: 'React 19 + TypeScript + Inertia v3 + Tailwind CSS 4, with React Flow topology, xterm terminals and live logs over WebSockets.',
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <rect x="3" y="4" width="18" height="16" rx="2.5" />
+        <path d="M3 9h18" />
+        <path d="M9 9v11" />
+      </svg>
+    ),
+  },
 ]
 
 const flow = [
@@ -224,17 +313,17 @@ export default function Overview() {
       <BenchmarkSection />
 
       <section className="container section" id="s-features" data-snap data-label="Features">
-        <div className="section__head" data-reveal>
-          <div className="kicker"><span className="dot" />What's included</div>
+        <div className="section__head section__head--center" data-reveal>
           <h2 className="display display--md">Everything is backed by code, not a roadmap slide.</h2>
+          <p className="lead">Every layer from the Axum control plane to the WASM host agent ships in the repository today.</p>
         </div>
-        <div className="grid grid--3" data-stagger>
+        <div className="feat-grid" data-stagger>
           {features.map((f) => (
-            <SpotlightCard key={f.t}>
-              <span className="chip mono">{f.tag}</span>
-              <h3>{f.t}</h3>
+            <div className="feat-cell" key={f.t}>
+              <div className="feat-cell__icon">{f.icon}</div>
+              <h3 className="feat-cell__title">{f.t}</h3>
               <p>{f.d}</p>
-            </SpotlightCard>
+            </div>
           ))}
         </div>
       </section>
