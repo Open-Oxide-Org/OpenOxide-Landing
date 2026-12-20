@@ -133,8 +133,8 @@ export default function Overview() {
           immediateRender: false,
           scrollTrigger: {
             trigger: archRef.current,
-            start: 'bottom 55%',
-            end: 'bottom 18%',
+            start: 'bottom 72%',
+            end: 'bottom 40%',
             scrub: 0.2,
             invalidateOnRefresh: true,
           },

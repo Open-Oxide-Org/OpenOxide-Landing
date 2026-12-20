@@ -714,8 +714,8 @@ html.lenis, html.lenis body { height: auto; }
 
 /* ---- Scroll break & Workflow Scrollytelling ---- */
 .scroll-break {
-  height: 28vh;
-  min-height: 220px;
+  height: 38vh;
+  min-height: 300px;
   pointer-events: none;
 }
 .wf-section {
@@ -918,7 +918,7 @@ html.lenis, html.lenis body { height: auto; }
 }
 
 @media (max-width: 959px) {
-  .scroll-break { height: 120px; min-height: 120px; }
+  .scroll-break { height: 140px; min-height: 140px; }
   .wf-section { padding: 20px 0 56px; }
   .wf-stage {
     grid-template-columns: 1fr;

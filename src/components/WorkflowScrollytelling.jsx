@@ -98,9 +98,10 @@ export default function WorkflowScrollytelling() {
       const stage = stageRef.current
       if (!pinEl || !stage) return
 
-      const revealTween = gsap.fromTo(
+      gsap.set(stage, { opacity: 0, y: 24, scale: 0.985 })
+
+      const revealTween = gsap.to(
         stage,
-        { opacity: 0, y: 24, scale: 0.985 },
         {
           opacity: 1,
           y: 0,
@@ -108,8 +109,8 @@ export default function WorkflowScrollytelling() {
           ease: 'none',
           scrollTrigger: {
             trigger: pinEl,
-            start: 'top 90%',
-            end: 'top 104px',
+            start: 'top 40%',
+            end: 'top 14%',
             scrub: 0.2,
             invalidateOnRefresh: true,
           },
@@ -157,9 +158,10 @@ export default function WorkflowScrollytelling() {
       const stage = stageRef.current
       if (!pinEl || !stage) return
 
-      const revealTween = gsap.fromTo(
+      gsap.set(stage, { opacity: 0, y: 24, scale: 0.985 })
+
+      const revealTween = gsap.to(
         stage,
-        { opacity: 0, y: 24, scale: 0.985 },
         {
           opacity: 1,
           y: 0,
@@ -167,8 +169,8 @@ export default function WorkflowScrollytelling() {
           ease: 'none',
           scrollTrigger: {
             trigger: pinEl,
-            start: 'top 92%',
-            end: 'top 55%',
+            start: 'top 65%',
+            end: 'top 38%',
             scrub: 0.2,
             invalidateOnRefresh: true,
           },
