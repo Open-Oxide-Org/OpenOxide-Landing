@@ -24,6 +24,7 @@ export default function useSmoothScroll() {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (reduce) return
     lenis = new Lenis({ lerp: 0.085, smoothWheel: true, wheelMultiplier: 1, anchors: false })
+    window.__lenis = lenis
     lenis.on('scroll', () => {
       ScrollTrigger.update()
     })
@@ -49,6 +50,7 @@ export default function useSmoothScroll() {
       gsap.ticker.remove(tick)
       lenis.destroy()
       lenis = null
+      if (window.__lenis) delete window.__lenis
     }
   }, [])
 }

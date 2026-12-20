@@ -14,13 +14,12 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html {
   scroll-behavior: smooth;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.16) #0a0a0b;
+  scrollbar-width: none;
 }
-::-webkit-scrollbar { width: 5px; height: 5px; }
-::-webkit-scrollbar-track { background: #0a0a0b; }
-::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.15); border-radius: 999px; transition: background-color 0.2s ease; }
-::-webkit-scrollbar-thumb:hover { background: rgba(249, 115, 22, 0.58); }
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
 body { background: var(--bg); color: var(--fg); font-family: var(--font); line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 a { color: inherit; text-decoration: none; }
 ul { list-style: none; }
@@ -1345,5 +1344,332 @@ html.lenis, html.lenis body { height: auto; }
 @media (max-width: 600px) {
   .wf-stage {
     width: calc(100% - 32px);
+  }
+}
+
+/* ---- Custom Animated Side Scrollbar ---- */
+.side-scroll {
+  --ss-accent: #e4e4e7;
+  position: fixed;
+  right: 8px;
+  top: 76px;
+  bottom: 24px;
+  width: 4px;
+  z-index: 48;
+  cursor: pointer;
+  touch-action: none;
+  transition: width 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+}
+.side-scroll::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  left: -12px;
+  right: -8px;
+}
+.side-scroll:hover,
+.side-scroll.is-dragging {
+  width: 6px;
+}
+.side-scroll.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+.side-scroll__track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.045);
+  transition: background-color 0.22s ease;
+}
+.side-scroll:hover .side-scroll__track,
+.side-scroll.is-dragging .side-scroll__track {
+  background: rgba(255, 255, 255, 0.095);
+}
+.side-scroll__thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  border-radius: 999px;
+  cursor: grab;
+  will-change: transform;
+  background: rgba(255, 255, 255, 0.38);
+  transition: background 0.35s ease, box-shadow 0.35s ease;
+}
+.side-scroll.is-dragging .side-scroll__thumb {
+  cursor: grabbing;
+}
+.side-scroll__fx {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+.side-scroll__fx::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  pointer-events: none;
+}
+.side-scroll__pill {
+  position: absolute;
+  right: calc(100% + 10px);
+  top: 50%;
+  transform: translateY(-50%) translateX(6px);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(16, 16, 18, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: rgba(237, 237, 238, 0.92);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.65);
+  transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+}
+.side-scroll__pill-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ss-accent);
+  box-shadow: 0 0 8px var(--ss-accent);
+  flex-shrink: 0;
+}
+.side-scroll:hover .side-scroll__pill,
+.side-scroll.is-dragging .side-scroll__pill {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+/* 1. Intro (s-hero): Crisp silver-white shimmer sweep */
+.side-scroll[data-section='s-hero'] {
+  --ss-accent: #f4f4f5;
+}
+.side-scroll[data-section='s-hero'] .side-scroll__thumb {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(244, 244, 245, 0.68), rgba(255, 255, 255, 0.34));
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+}
+.side-scroll[data-section='s-hero'] .side-scroll__fx::after {
+  top: -45%;
+  height: 45%;
+  background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.96), transparent);
+  animation: ss-silver-sweep 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+@keyframes ss-silver-sweep {
+  0% { top: -45%; opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { top: 105%; opacity: 0; }
+}
+
+/* 2. Architecture (s-arch): Warm rust (#f97316) with traveling vertical mTLS signal pulse */
+.side-scroll[data-section='s-arch'] {
+  --ss-accent: #f97316;
+}
+.side-scroll[data-section='s-arch'] .side-scroll__thumb {
+  background: linear-gradient(180deg, rgba(249, 115, 22, 0.42), rgba(249, 115, 22, 0.72), rgba(249, 115, 22, 0.42));
+  box-shadow: 0 0 12px rgba(249, 115, 22, 0.32);
+}
+.side-scroll[data-section='s-arch'] .side-scroll__pill {
+  border-color: rgba(249, 115, 22, 0.32);
+}
+.side-scroll[data-section='s-arch'] .side-scroll__fx::after {
+  top: -26%;
+  height: 24%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, transparent 0%, #f97316 35%, #fff7ed 55%, #fdba74 80%, transparent 100%);
+  box-shadow: 0 0 10px rgba(249, 115, 22, 0.85);
+  animation: ss-mtls-pulse 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+@keyframes ss-mtls-pulse {
+  0% { top: -26%; opacity: 0; }
+  12% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { top: 104%; opacity: 0; }
+}
+
+/* 3. Workflow (s-workflow): Warm amber (#fb923c) with stepped glow pulse */
+.side-scroll[data-section='s-workflow'] {
+  --ss-accent: #fb923c;
+}
+.side-scroll[data-section='s-workflow'] .side-scroll__thumb {
+  background: linear-gradient(180deg, rgba(251, 146, 60, 0.45), rgba(251, 146, 60, 0.75), rgba(251, 146, 60, 0.45));
+  box-shadow: 0 0 12px rgba(251, 146, 60, 0.28);
+}
+.side-scroll[data-section='s-workflow'] .side-scroll__pill {
+  border-color: rgba(251, 146, 60, 0.34);
+}
+.side-scroll[data-section='s-workflow'] .side-scroll__fx::after {
+  height: 25%;
+  top: 0;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(254, 215, 170, 0.25), rgba(255, 237, 213, 0.95), rgba(251, 146, 60, 0.45));
+  box-shadow: 0 0 10px rgba(251, 146, 60, 0.8);
+  animation: ss-stepped-pulse 2.4s steps(1, end) infinite;
+}
+@keyframes ss-stepped-pulse {
+  0%, 100% { top: 0%; opacity: 0.95; }
+  25% { top: 25%; opacity: 0.85; }
+  50% { top: 50%; opacity: 0.95; }
+  75% { top: 75%; opacity: 0.85; }
+}
+
+/* 4. Benchmarks (benchmarks): Cool emerald-cyan (#34d399) with clean metric-bar pulse */
+.side-scroll[data-section='benchmarks'] {
+  --ss-accent: #34d399;
+}
+.side-scroll[data-section='benchmarks'] .side-scroll__thumb {
+  background: linear-gradient(180deg, rgba(34, 211, 238, 0.48), rgba(52, 211, 153, 0.72));
+  box-shadow: 0 0 12px rgba(52, 211, 153, 0.28);
+}
+.side-scroll[data-section='benchmarks'] .side-scroll__pill {
+  border-color: rgba(52, 211, 153, 0.34);
+}
+.side-scroll[data-section='benchmarks'] .side-scroll__fx::after {
+  inset: 0;
+  border-radius: inherit;
+  transform-origin: bottom center;
+  background: linear-gradient(180deg, rgba(165, 243, 252, 0.9) 0%, rgba(52, 211, 153, 0.85) 45%, rgba(16, 185, 129, 0.35) 100%);
+  animation: ss-metric-bar 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+@keyframes ss-metric-bar {
+  0% { transform: scaleY(0.18); opacity: 0.45; }
+  55% { transform: scaleY(1); opacity: 0.95; }
+  100% { transform: scaleY(0.18); opacity: 0.45; }
+}
+
+/* 5. Features (s-features): Soft violet-indigo (#a78bfa) vertical wave shimmer */
+.side-scroll[data-section='s-features'] {
+  --ss-accent: #a78bfa;
+}
+.side-scroll[data-section='s-features'] .side-scroll__thumb {
+  background: linear-gradient(180deg, rgba(129, 140, 248, 0.45), rgba(167, 139, 250, 0.72), rgba(129, 140, 248, 0.45));
+  box-shadow: 0 0 12px rgba(167, 139, 250, 0.28);
+}
+.side-scroll[data-section='s-features'] .side-scroll__pill {
+  border-color: rgba(167, 139, 250, 0.34);
+}
+.side-scroll[data-section='s-features'] .side-scroll__fx::after {
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(196, 181, 253, 0.78) 22%,
+    rgba(129, 140, 248, 0.25) 48%,
+    rgba(221, 214, 254, 0.85) 74%,
+    transparent 100%
+  );
+  background-size: 100% 220%;
+  animation: ss-violet-wave 2.8s ease-in-out infinite alternate;
+}
+@keyframes ss-violet-wave {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 0% 100%; }
+}
+
+/* 6. Flow (s-flow): Rust-to-emerald gradient with moving spark down the thumb */
+.side-scroll[data-section='s-flow'] {
+  --ss-accent: #34d399;
+}
+.side-scroll[data-section='s-flow'] .side-scroll__thumb {
+  background: linear-gradient(180deg, rgba(249, 115, 22, 0.74) 0%, rgba(251, 146, 60, 0.64) 45%, rgba(52, 211, 153, 0.78) 100%);
+  box-shadow: 0 0 12px rgba(249, 115, 22, 0.22), 0 0 12px rgba(52, 211, 153, 0.22);
+}
+.side-scroll[data-section='s-flow'] .side-scroll__pill {
+  border-color: rgba(52, 211, 153, 0.34);
+}
+.side-scroll[data-section='s-flow'] .side-scroll__fx::after {
+  top: -16px;
+  height: 16px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 50% 60%, #ffffff 0%, #fde68a 45%, rgba(52, 211, 153, 0.85) 85%, transparent 100%);
+  box-shadow: 0 0 10px #ffffff, 0 0 14px rgba(52, 211, 153, 0.75);
+  animation: ss-flow-spark 2s linear infinite;
+}
+@keyframes ss-flow-spark {
+  0% { top: -16px; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { top: calc(100% + 4px); opacity: 0; }
+}
+
+/* 7. FAQ (s-faq): Calm soft-amber/white breathing glow */
+.side-scroll[data-section='s-faq'] {
+  --ss-accent: #fdba74;
+}
+.side-scroll[data-section='s-faq'] .side-scroll__thumb {
+  background: linear-gradient(180deg, rgba(253, 186, 116, 0.5), rgba(255, 255, 255, 0.65), rgba(253, 186, 116, 0.5));
+  animation: ss-faq-breathe 3.6s ease-in-out infinite;
+}
+.side-scroll[data-section='s-faq'] .side-scroll__pill {
+  border-color: rgba(253, 186, 116, 0.32);
+}
+@keyframes ss-faq-breathe {
+  0%, 100% {
+    opacity: 0.72;
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.16);
+  }
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 14px rgba(253, 186, 116, 0.45), 0 0 6px rgba(255, 255, 255, 0.35);
+  }
+}
+
+/* Route fallbacks (/about, /contact) */
+.side-scroll[data-section='about'] {
+  --ss-accent: #f97316;
+}
+.side-scroll[data-section='about'] .side-scroll__thumb {
+  background: linear-gradient(180deg, rgba(249, 115, 22, 0.55), rgba(251, 146, 60, 0.7), rgba(255, 255, 255, 0.42));
+  box-shadow: 0 0 10px rgba(249, 115, 22, 0.25);
+}
+.side-scroll[data-section='about'] .side-scroll__fx::after {
+  top: -40%;
+  height: 40%;
+  background: linear-gradient(180deg, transparent, rgba(253, 186, 116, 0.85), transparent);
+  animation: ss-silver-sweep 3s ease-in-out infinite;
+}
+
+.side-scroll[data-section='contact'] {
+  --ss-accent: #818cf8;
+}
+.side-scroll[data-section='contact'] .side-scroll__thumb {
+  background: linear-gradient(180deg, rgba(88, 101, 242, 0.6), rgba(129, 140, 248, 0.72), rgba(249, 115, 22, 0.5));
+  box-shadow: 0 0 12px rgba(88, 101, 242, 0.3);
+}
+.side-scroll[data-section='contact'] .side-scroll__fx::after {
+  inset: 0;
+  background: linear-gradient(180deg, transparent, rgba(165, 180, 252, 0.65), transparent);
+  background-size: 100% 200%;
+  animation: ss-violet-wave 3.2s ease-in-out infinite alternate;
+}
+
+@media (max-width: 767px) {
+  .side-scroll {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .side-scroll,
+  .side-scroll__track,
+  .side-scroll__thumb,
+  .side-scroll__fx,
+  .side-scroll__fx::after,
+  .side-scroll__pill {
+    animation: none !important;
+    transition: none !important;
   }
 }
