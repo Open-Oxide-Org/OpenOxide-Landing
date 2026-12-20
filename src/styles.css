@@ -884,32 +884,31 @@ html.lenis, html.lenis body { height: auto; }
   width: min(1520px, calc(100vw - 32px));
   margin-inline: auto;
   display: grid;
-  grid-template-columns: 150px minmax(0, 1fr);
-  gap: 20px;
-  align-items: stretch;
+  grid-template-columns: 164px minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
   transform-origin: 50% 15%;
 }
 .wf-rail {
   display: flex;
   flex-direction: column;
+  justify-content: center;
   padding: 0;
   border: none;
   border-radius: 0;
   background: transparent;
   box-shadow: none;
   width: 100%;
-  height: 100%;
 }
 .wf-tabs {
   width: 100%;
   min-width: 0;
-  height: 100%;
-  flex: 1;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 24px 0;
+  justify-content: center;
+  gap: 6px;
+  padding: 4px 0;
+  border-left: 1px solid rgba(255, 255, 255, 0.07);
 }
 .wf-tab {
   position: relative;
@@ -919,24 +918,23 @@ html.lenis, html.lenis body { height: auto; }
   border: none;
   border-radius: 0;
   box-shadow: none;
-  padding: 6px 0 6px 14px;
+  padding: 8px 0 8px 16px;
   cursor: pointer;
-  color: rgba(255, 255, 255, 0.42);
-  transition: color 0.2s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  color: rgba(255, 255, 255, 0.44);
+  transition: color 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .wf-tab::before {
   content: '';
   position: absolute;
-  left: 0;
+  left: -1px;
   top: 50%;
-  width: 5px;
-  height: 5px;
-  border-radius: 999px;
+  width: 2px;
+  height: 16px;
+  border-radius: 2px;
   background: var(--rust-2);
-  box-shadow: 0 0 8px rgba(251, 146, 60, 0.55);
   opacity: 0;
-  transform: translateY(-50%) scale(0.4);
-  transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(-50%) scaleY(0.35);
+  transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .wf-tab:hover {
   color: rgba(255, 255, 255, 0.75);
@@ -952,15 +950,15 @@ html.lenis, html.lenis body { height: auto; }
   background: transparent;
   border: none;
   box-shadow: none;
-  transform: translateX(3px);
+  transform: translateX(2px);
 }
 .wf-tab.is-active::before {
   opacity: 1;
-  transform: translateY(-50%) scale(1);
+  transform: translateY(-50%) scaleY(1);
 }
 .wf-tab__title {
   display: block;
-  font-size: 0.8rem;
+  font-size: 0.84rem;
   font-weight: 500;
   letter-spacing: -0.01em;
   white-space: nowrap;
