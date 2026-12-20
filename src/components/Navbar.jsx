@@ -26,7 +26,7 @@ export default function Navbar() {
         <Link to="/" className="brand" onClick={() => setOpen(false)}>
           <Logo />
           <span>OpenOxide</span>
-          <span className="tag">Beta v0.13</span>
+          <span className="tag">Beta v-0.1.20</span>
         </Link>
         <nav className={`nav__links ${open ? 'is-open' : ''}`}>
           {links.map((l) => (

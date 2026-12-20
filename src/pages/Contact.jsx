@@ -87,7 +87,7 @@ export default function Contact() {
             <div className="dc-card__glow" aria-hidden="true" />
             <div className="dc-card__top">
               <span className="dc-card__icon"><DiscordIcon size={22} /></span>
-              <span className="live mono"><i />Fastest response · Beta v0.13</span>
+              <span className="live mono"><i />Fastest response · Beta v-0.1.20</span>
             </div>
             <h3>Join our Discord Community</h3>
             <p>Get setup help, report rough edges and give feedback straight to the engineers building OpenOxide.</p>
@@ -95,7 +95,7 @@ export default function Contact() {
           </SpotlightCard>
 
           <SpotlightCard>
-            <span className="chip mono">Beta v0.13 support scope</span>
+            <span className="chip mono">Beta v-0.1.20 support scope</span>
             <h3>What helps us debug faster</h3>
             <ul className="tips">
               <li><b>Linux distro</b> and version of the server</li>
@@ -109,7 +109,7 @@ export default function Contact() {
             <div className="repo-row">
               <div>
                 <h3>GitHub Repository</h3>
-                <p className="muted small">Inspect the Rust engine, open issues, or follow Beta v0.13 commits.</p>
+                <p className="muted small">Inspect the Rust engine, open issues, or follow Beta v-0.1.20 commits.</p>
               </div>
               <a className="btn btn--ghost btn--sm" href={GITHUB_URL} target="_blank" rel="noreferrer">View on GitHub ↗</a>
             </div>

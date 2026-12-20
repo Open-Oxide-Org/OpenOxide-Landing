@@ -2,7 +2,7 @@
 export const FAQ = [
   {
     "q": "What is OpenOxide as a self-hosted infrastructure and deployment platform?",
-    "a": "OpenOxide is a self-hosted infrastructure and deployment platform, also described as a self-hosted PaaS. You install the control panel once, connect your own Linux servers, and deploy applications, Docker Compose and Swarm stacks and managed databases from a web UI or API. The engine is built in Rust (Axum + Tokio). OpenOxide is currently in Beta v0.13."
+    "a": "OpenOxide is a self-hosted infrastructure and deployment platform, also described as a self-hosted PaaS. You install the control panel once, connect your own Linux servers, and deploy applications, Docker Compose and Swarm stacks and managed databases from a web UI or API. The engine is built in Rust (Axum + Tokio). OpenOxide is currently in Beta v-0.1.20."
   },
   {
     "q": "What languages and frameworks can I deploy?",
@@ -10,7 +10,7 @@ export const FAQ = [
   },
   {
     "q": "How does OpenOxide compare to Coolify and Dokploy?",
-    "a": "OpenOxide does the same job as Coolify and Dokploy: a self-hosted deployment platform for your own servers. The difference is the engine: a Rust control plane on Axum and Tokio with SQLite, a static musl host agent that runs WebAssembly modules, and typed builders instead of shell strings. Coolify is built on PHP/Laravel and Dokploy on Next.js with Postgres. The OpenOxide control plane idles at about 80 MB of RAM (measured on Beta v0.13). In one independent test published on DEV Community, Coolify 4.4.6 idled at about 460–520 MiB and Dokploy 0.30.8 at about 831 MiB; both projects list 2 GB as their minimum server RAM. OpenOxide Beta v0.13 is young: single-node panel, Linux-only agent and Docker Engine required."
+    "a": "OpenOxide does the same job as Coolify and Dokploy: a self-hosted deployment platform for your own servers. The difference is the engine: a Rust control plane on Axum and Tokio with SQLite, a static musl host agent that runs WebAssembly modules, and typed builders instead of shell strings. Coolify is built on PHP/Laravel and Dokploy on Next.js with Postgres. The OpenOxide control plane idles at about 80 MB of RAM (measured on Beta v-0.1.20). In one independent test published on DEV Community, Coolify 4.4.6 idled at about 460–520 MiB and Dokploy 0.30.8 at about 831 MiB; both projects list 2 GB as their minimum server RAM. OpenOxide Beta v-0.1.20 is young: single-node panel, Linux-only agent and Docker Engine required."
   },
   {
     "q": "How does OpenOxide connect to remote servers?",
@@ -18,6 +18,6 @@ export const FAQ = [
   },
   {
     "q": "Is OpenOxide free?",
-    "a": "Yes. The self-hosted Beta v0.13 is free ($0) to run on your own servers. Priority support and custom modules are being explored; join the Discord community to follow along."
+    "a": "Yes. The self-hosted Beta v-0.1.20 is free ($0) to run on your own servers. Priority support and custom modules are being explored; join the Discord community to follow along."
   }
 ]

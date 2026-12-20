@@ -69,7 +69,7 @@ export default function Overview() {
       <div ref={hero}>
         <section className="hero" id="s-hero" data-snap data-label="Intro">
           <div className="container hero__content">
-            <div className="kicker h-kicker"><span className="dot" />Beta v0.13 · Self-Hosted PaaS · Built in Rust</div>
+            <div className="kicker h-kicker"><span className="dot" />Beta v-0.1.20 · Self-Hosted PaaS · Built in Rust</div>
             <h1 className="display display--xl">
               <span className="mask"><span className="h-line">Self-hosted PaaS.</span></span>
               <span className="mask"><span className="h-line grad">Engine built in Rust.</span></span>
@@ -120,7 +120,7 @@ export default function Overview() {
 
       <section className="container section" id="s-features" data-snap data-label="Features">
         <div className="section__head" data-reveal>
-          <div className="kicker"><span className="dot" />What's in Beta v0.13</div>
+          <div className="kicker"><span className="dot" />What's in Beta v-0.1.20</div>
           <h2 className="display display--md">Everything is backed by code, not a roadmap slide.</h2>
         </div>
         <div className="grid grid--3" data-stagger>
@@ -153,7 +153,7 @@ export default function Overview() {
       <FaqSection />
 
       <section className="container section" id="s-join" data-snap data-label="Community">
-        <DiscordCTA title="Own your infrastructure. Build it with us." body="Beta v0.13 is young. Join the Discord community to get setup help, report rough edges, and steer what we forge next." />
+        <DiscordCTA title="Own your infrastructure. Build it with us." body="Beta v-0.1.20 is young. Join the Discord community to get setup help, report rough edges, and steer what we forge next." />
       </section>
     </div>
   )

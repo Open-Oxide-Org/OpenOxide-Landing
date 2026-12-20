@@ -11,12 +11,12 @@ export default function Pricing() {
   return (
     <div ref={scope}>
       <PageHeader kicker="Pricing" title={['Free to run.', 'Pay only for help.']}>
-        The OpenOxide control panel is free while in Beta v0.13. Need faster answers or custom WASM modules? There are tiers for that.
+        The OpenOxide control panel is free while in Beta v-0.1.20. Need faster answers or custom WASM modules? There are tiers for that.
       </PageHeader>
 
       <section className="container section grid grid--3 pricing" data-stagger>
         <SpotlightCard className="plan plan--hot">
-          <span className="chip mono">Beta v0.13</span>
+          <span className="chip mono">Beta v-0.1.20</span>
           <h3>Self-Hosted Beta</h3>
           <div className="price">$0<small> / forever</small></div>
           <p className="muted">The full panel and openoxide-host agent on your own servers.</p>
@@ -62,7 +62,7 @@ export default function Pricing() {
       </section>
 
       <section className="container section" data-reveal>
-        <p className="muted small center">Beta v0.13 is single-node and Linux-only on the agent side. Paid tiers are in discovery — tell us what you need on Discord.</p>
+        <p className="muted small center">Beta v-0.1.20 is single-node and Linux-only on the agent side. Paid tiers are in discovery — tell us what you need on Discord.</p>
       </section>
 
       <section className="container section">
