@@ -10,7 +10,7 @@ gsap.registerPlugin(ScrollTrigger)
 export const METRIC = { label: 'Idle RAM', unit: 'MB', note: 'Control plane at idle', values: [80, 490, 831], fmt: (v) => `${Math.round(v)} MB` }
 export const PRODUCTS = [
   { name: 'OpenOxide', sub: 'Beta v-0.1.20', color: '#f97316', highlight: true },
-  { name: 'Coolify', sub: 'PHP / Laravel', color: '#8b8b95' },
+  { name: 'Coolify', sub: 'Laravel', color: '#8b8b95' },
   { name: 'Dokploy', sub: 'Next.js + Postgres', color: '#5d5d68' },
 ]
 

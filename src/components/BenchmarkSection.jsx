@@ -2,8 +2,8 @@ import BenchmarkChart, { METRIC, PRODUCTS } from './BenchmarkChart.jsx'
 import SpotlightCard from './SpotlightCard.jsx'
 
 const stack = [
-  'Rust · Axum 0.8 + Tokio · SQLite · static musl agent (wasmi)',
-  'PHP / Laravel control plane',
+  'Laravel-Rust · Axum 0.8 + Tokio · SQLite · static musl agent (wasmi)',
+  'Laravel control plane',
   'Next.js + Postgres',
 ]
 const ram = METRIC.values.map((v, i) => `${i === 0 ? '' : '~'}${METRIC.fmt(v)}`)
@@ -19,9 +19,7 @@ export default function BenchmarkSection() {
   return (
     <section className="container section" id="benchmarks" data-snap data-label="Benchmarks">
       <div className="section__head" data-reveal>
-        <div className="kicker"><span className="dot" />Benchmark &amp; Architecture Comparison</div>
         <h2 className="display display--md">A lighter control plane, by design.</h2>
-        <p className="lead">Rust on Axum + Tokio with SQLite and a static musl agent, against PHP/Laravel (Coolify) and Next.js + Postgres (Dokploy).</p>
       </div>
 
       <div className="bench" data-reveal>
@@ -56,7 +54,7 @@ export default function BenchmarkSection() {
           <tbody>
             <tr><td>{METRIC.label} (measured)</td>{ram.map((v, i) => <td key={i} className={i === 0 ? 'ox' : ''}>{v}</td>)}</tr>
             <tr><td>Official minimum server RAM</td><td className="ox">Not published yet</td><td>2 GB</td><td>2 GB</td></tr>
-            <tr><td>Runtime</td><td className="ox">Rust · Axum/Tokio</td><td>PHP / Laravel</td><td>Next.js</td></tr>
+            <tr><td>Runtime</td><td className="ox">Laravel-Rust · Axum/Tokio</td><td>Laravel</td><td>Next.js</td></tr>
             <tr><td>Datastore</td><td className="ox">SQLite (Postgres-portable)</td><td>Postgres + Redis</td><td>Postgres</td></tr>
             <tr><td>Server agent</td><td className="ox">static musl + wasmi</td><td>SSH-driven</td><td>Docker / SSH</td></tr>
           </tbody>
