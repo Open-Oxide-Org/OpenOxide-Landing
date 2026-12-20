@@ -224,124 +224,110 @@ export default function WorkflowScrollytelling() {
   return (
     <section
       ref={scopeRef}
-      className="container wf-section"
+      className="wf-section"
       id="s-workflow"
       data-snap
       data-label="Workflow"
     >
       <div ref={pinRef} className="wf-pin">
         <div ref={stageRef} className="wf-stage">
-        <aside className="wf-rail" aria-label="Deployment workflow steps">
-          <div className="wf-rail__head">
-            <span className="mono wf-rail__label">Deploy flow</span>
-            <span className="mono wf-rail__count">{step.num} / 0{STEPS.length}</span>
-          </div>
-
-          <div className="wf-rail__wrap">
-            <div className="wf-track" aria-hidden="true">
-              <i ref={progressBarRef} className="wf-track__fill" />
+          <aside className="wf-rail" aria-label="Deployment workflow steps">
+            <div className="wf-rail__head">
+              <span className="mono wf-rail__label">Deploy flow</span>
+              <span className="mono wf-rail__count">{step.num} / 0{STEPS.length}</span>
             </div>
 
-            <div className="wf-tabs" role="tablist" aria-label="Workflow screenshots">
-              {STEPS.map((item, i) => {
-                const isActive = i === active
-                return (
-                  <button
-                    key={item.num}
-                    ref={(el) => { tabRefs.current[i] = el }}
-                    type="button"
-                    role="tab"
-                    id={`wf-tab-${item.num}`}
-                    aria-selected={isActive}
-                    aria-controls={`wf-panel-${item.num}`}
-                    tabIndex={isActive ? 0 : -1}
-                    className={`wf-tab${isActive ? ' is-active' : ''}`}
-                    onClick={() => goToStep(i)}
-                    onKeyDown={(e) => onTabKeyDown(e, i)}
-                  >
-                    <span className="wf-tab__row">
-                      <span className="wf-tab__num mono">{item.num}</span>
-                      <span className="wf-tab__title">{item.title}</span>
-                    </span>
-                    <span className="wf-tab__desc-wrap" aria-hidden={!isActive}>
-                      <span className="wf-tab__desc">{item.desc}</span>
-                    </span>
-                  </button>
-                )
-              })}
-            </div>
-          </div>
-        </aside>
-
-        <div
-          className="wf-frame"
-          role="tabpanel"
-          id={`wf-panel-${step.num}`}
-          aria-labelledby={`wf-tab-${step.num}`}
-        >
-          <div className="wf-chrome">
-            <div className="wf-chrome__left">
-              <span className="wf-step-pill mono">Step {step.num}</span>
-              <span className="wf-chrome__title">{step.title}</span>
-            </div>
-            <div className="wf-chrome__right">
-              <span className="wf-chrome__route mono">{step.route}</span>
-              <span className="chip mono wf-chrome__badge">{step.badge}</span>
-            </div>
-          </div>
-
-          <div className="wf-progress-mobile" aria-hidden="true">
-            <i style={{ transform: `scaleX(${(active + 1) / STEPS.length})` }} />
-          </div>
-
-          <div className="wf-viewport">
-            {STEPS.map((item, i) => (
-              <img
-                key={item.num}
-                src={item.src}
-                alt={`${item.title}: ${item.desc}`}
-                width={2000}
-                height={1310}
-                loading="eager"
-                decoding="async"
-                draggable={false}
-                className={`wf-shot${i === active ? ' is-active' : ''}`}
-              />
-            ))}
-          </div>
-
-          <div className="wf-footer">
-            <p className="wf-footer__desc">{step.desc}</p>
-            <div className="wf-footer__nav">
-              <div className="wf-dots" aria-hidden="true">
-                {STEPS.map((item, i) => (
-                  <span key={item.num} className={i === active ? 'is-active' : ''} />
-                ))}
+            <div className="wf-rail__wrap">
+              <div className="wf-track" aria-hidden="true">
+                <i ref={progressBarRef} className="wf-track__fill" />
               </div>
-              <div className="wf-arrows">
-                <button
-                  type="button"
-                  className="wf-arrow"
-                  onClick={() => goToStep(active - 1)}
-                  disabled={active === 0}
-                  aria-label="Previous workflow step"
-                >
-                  ←
-                </button>
-                <button
-                  type="button"
-                  className="wf-arrow"
-                  onClick={() => goToStep(active + 1)}
-                  disabled={active === STEPS.length - 1}
-                  aria-label="Next workflow step"
-                >
-                  →
-                </button>
+
+              <div className="wf-tabs" role="tablist" aria-label="Workflow screenshots">
+                {STEPS.map((item, i) => {
+                  const isActive = i === active
+                  return (
+                    <button
+                      key={item.num}
+                      ref={(el) => { tabRefs.current[i] = el }}
+                      type="button"
+                      role="tab"
+                      id={`wf-tab-${item.num}`}
+                      aria-selected={isActive}
+                      aria-controls={`wf-panel-${item.num}`}
+                      tabIndex={isActive ? 0 : -1}
+                      className={`wf-tab${isActive ? ' is-active' : ''}`}
+                      onClick={() => goToStep(i)}
+                      onKeyDown={(e) => onTabKeyDown(e, i)}
+                    >
+                      <span className="wf-tab__row">
+                        <span className="wf-tab__num mono">{item.num}</span>
+                        <span className="wf-tab__title">{item.title}</span>
+                      </span>
+                    </button>
+                  )
+                })}
+              </div>
+            </div>
+          </aside>
+
+          <div
+            className="wf-frame"
+            role="tabpanel"
+            id={`wf-panel-${step.num}`}
+            aria-labelledby={`wf-tab-${step.num}`}
+          >
+            <div className="wf-progress-mobile" aria-hidden="true">
+              <i style={{ transform: `scaleX(${(active + 1) / STEPS.length})` }} />
+            </div>
+
+            <div className="wf-viewport">
+              {STEPS.map((item, i) => (
+                <img
+                  key={item.num}
+                  src={item.src}
+                  alt={`${item.title}: ${item.desc}`}
+                  width={2000}
+                  height={1310}
+                  loading="eager"
+                  decoding="async"
+                  draggable={false}
+                  className={`wf-shot${i === active ? ' is-active' : ''}`}
+                />
+              ))}
+            </div>
+
+            <div className="wf-bar">
+              <div className="wf-bar__meta">
+                <span className="wf-bar__route mono">{step.route}</span>
+                <span className="wf-bar__sep" aria-hidden="true">·</span>
+                <span className="wf-bar__desc">{step.desc}</span>
+              </div>
+              <div className="wf-bar__controls">
+                <span className="wf-bar__badge mono">{step.badge}</span>
+                <div className="wf-arrows">
+                  <button
+                    type="button"
+                    className="wf-arrow"
+                    onClick={() => goToStep(active - 1)}
+                    disabled={active === 0}
+                    aria-label="Previous workflow step"
+                  >
+                    ←
+                  </button>
+                  <button
+                    type="button"
+                    className="wf-arrow"
+                    onClick={() => goToStep(active + 1)}
+                    disabled={active === STEPS.length - 1}
+                    aria-label="Next workflow step"
+                  >
+                    →
+                  </button>
+                </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
       </div>
     </section>
   )
