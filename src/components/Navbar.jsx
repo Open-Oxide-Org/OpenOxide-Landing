@@ -52,10 +52,12 @@ export default function Navbar() {
   return (
     <header className={`nav ${scrolled ? 'nav--scrolled' : ''}`}>
       <div className="container nav__inner">
-        <Link to="/" className="brand" onClick={closeMenu}>
-          <Logo />
-          <span>OpenOxide</span>
-          <span className="tag">Beta v-0.1.20</span>
+        <Link to="/" className="brand" aria-label="OpenOxide" onClick={closeMenu}>
+          <Logo size={36} />
+          <span className="nav__version">
+            <span className="nav__version-dot" aria-hidden="true" />
+            v 0.1.20
+          </span>
         </Link>
         <nav className={`nav__links ${open ? 'is-open' : ''}`}>
           {links.map(({ to, label, Icon }) => (

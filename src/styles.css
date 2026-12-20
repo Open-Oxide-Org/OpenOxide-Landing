@@ -60,8 +60,10 @@ p + p { margin-top: 14px; }
 .nav--scrolled { background: rgba(10, 10, 11, 0.75); backdrop-filter: blur(14px); border-color: var(--line); }
 .nav__inner { height: 64px; display: flex; align-items: center; gap: 16px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -0.02em; font-size: 1.05rem; }
-.brand__logo { display: block; flex-shrink: 0; border-radius: 6px; object-fit: cover; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14); }
-.tag { font-family: var(--mono); font-size: 0.65rem; color: var(--rust-2); border: 1px solid rgba(249, 115, 22, 0.35); padding: 2px 7px; border-radius: 999px; font-weight: 500; }
+.brand__logo { display: block; flex-shrink: 0; object-fit: contain; background: transparent; mix-blend-mode: screen; }
+.nav__version { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.02em; color: var(--muted); line-height: 1; white-space: nowrap; }
+.nav__version-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--rust); box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.65); animation: pulse-sm 2.2s infinite; flex-shrink: 0; }
+@keyframes pulse-sm { 70% { box-shadow: 0 0 0 5px rgba(249, 115, 22, 0); } 100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0); } }
 .nav__links { display: flex; align-items: center; gap: 4px; margin-left: auto; }
 .nav__link { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border-radius: 9px; color: var(--muted); font-size: 0.9rem; font-weight: 500; transition: color 0.2s, background 0.2s; }
 .nav__link svg { flex-shrink: 0; opacity: 0.72; transition: opacity 0.2s, color 0.2s, transform 0.2s; }
@@ -268,7 +270,6 @@ input:focus, select:focus, textarea:focus { border-color: var(--rust); box-shado
 @media (max-width: 520px) {
   .footer__grid { grid-template-columns: 1fr; }
   .stats { grid-template-columns: 1fr 1fr; }
-  .tag { display: none; }
   .price { font-size: 2.1rem; }
 }
 
@@ -313,26 +314,6 @@ html.lenis, html.lenis body { height: auto; }
 .bt .ox { color: var(--rust-2); background: rgba(249, 115, 22, 0.05); }
 @media (max-width: 520px) { .bench { padding: 14px; } .b3-val { font-size: 0.78rem; } .b3-name { font-size: 0.72rem; } }
 
-/* Cursor FX: nothing here intercepts input; shown only when JS enables it (fine pointer, motion ok) */
-.cursorfx, .cursorlens { position: fixed; pointer-events: none; display: none; user-select: none; }
-.cursorfx { inset: 0; width: 100vw; height: 100vh; z-index: 9998; }
-.cursorlens { top: 0; left: 0; z-index: 9999; border-radius: 50%; opacity: 0; will-change: transform, width, height;
-  transition: opacity 0.2s, background-color 0.25s, box-shadow 0.25s, border-color 0.25s, backdrop-filter 0.25s; }
-.has-cursorfx .cursorfx, .has-cursorfx .cursorlens { display: block; }
-/* idle: small glowing orange ring */
-.cursorlens[data-mode='idle'] { border: 1.25px solid rgba(251, 146, 60, 0.7); background: transparent; box-shadow: 0 0 10px rgba(249, 115, 22, 0.2); }
-/* over ANY element: optical lens. Near-white specular fill + difference blend inverts the colours beneath;
-   backdrop contrast/saturation/brightness gives the magnified-glass feel; bright ring + warm glow edge it. */
-.cursorlens[data-mode='text'] {
-  border: 0;
-  background: radial-gradient(circle at 32% 28%, #ffffff 0%, #f7f7f7 55%, #e6e6e6 100%);
-  mix-blend-mode: difference;
-  -webkit-backdrop-filter: contrast(1.35) saturate(1.7) brightness(1.1);
-  backdrop-filter: contrast(1.35) saturate(1.7) brightness(1.1);
-  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.95), 0 0 26px 2px rgba(251, 146, 60, 0.55), inset 0 0 14px rgba(255, 255, 255, 0.6);
-}
-@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) { .cursorfx, .cursorlens { display: none !important; } }
-
 /* ---- Benchmark layout fix: clean vertical stack, no overlap, nothing covering controls ---- */
 #benchmarks { display: flow-root; }
 #benchmarks .bench { position: relative; z-index: 1; display: block; }
@@ -348,9 +329,7 @@ html.lenis, html.lenis body { height: auto; }
 .bench + .bench__cards, .bench__cards + .tablewrap { clear: both; }
 @media (max-width: 920px) { .bench__cards { grid-template-columns: 1fr; } }
 /* Fixed FX layers must never take pointer input */
-.cursorfx, .cursorlens, .ambient, .progress, .hero-scene { pointer-events: none !important; }
-/* headings must always be hit-testable so the cursor lens can detect them */
-h1, h2, h3, h4, .display, .mask, .mask > span { pointer-events: auto; }
+.ambient, .progress, .hero-scene { pointer-events: none !important; }
 
 /* Team grid: 4 columns on wide screens, 2x2 on tablet/small desktop, 1 column on mobile */
 .team-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }

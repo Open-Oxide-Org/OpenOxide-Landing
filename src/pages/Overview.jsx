@@ -44,8 +44,7 @@ export default function Overview() {
   useGSAP(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const tl = gsap.timeline({ defaults: { ease: 'power4.out' } })
-    tl.from('.h-kicker', { y: 14, opacity: 0, duration: 0.6 })
-      .from('.h-line', { yPercent: 115, duration: 1.1, stagger: 0.12 }, '-=0.3')
+    tl.from('.h-line', { yPercent: 115, duration: 1.1, stagger: 0.12 })
       .from('.h-sub', { y: 22, opacity: 0, duration: 0.8 }, '-=0.7')
       .from('.h-cta > *', { y: 20, opacity: 0, duration: 0.7, stagger: 0.1 }, '-=0.6')
     gsap.utils.toArray('.count').forEach((el) => {
@@ -68,7 +67,6 @@ export default function Overview() {
       <div ref={hero}>
         <section className="hero" id="s-hero" data-snap data-label="Intro">
           <div className="container hero__content">
-            <div className="kicker h-kicker"><span className="dot" />Beta v-0.1.20 · Self-Hosted PaaS · Built in Rust</div>
             <h1 className="display display--xl">
               <span className="mask"><span className="h-line">Own your cloud.</span></span>
               <span className="mask"><span className="h-line grad">Deploy at Rust speed.</span></span>

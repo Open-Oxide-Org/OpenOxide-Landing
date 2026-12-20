@@ -3,7 +3,6 @@ import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Navbar from './components/Navbar.jsx'
-import CursorFX from './components/CursorFX.jsx'
 import Footer from './components/Footer.jsx'
 import Overview from './pages/Overview.jsx'
 import About from './pages/About.jsx'
@@ -41,7 +40,6 @@ export default function App() {
         </Routes>
       </main>
       <Footer />
-      <CursorFX />
     </>
   )
 }
