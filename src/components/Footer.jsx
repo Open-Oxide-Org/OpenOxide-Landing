@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { DISCORD_URL, GITHUB_URL } from '../constants.js'
+import { DISCORD_URL, DOCS_URL, GITHUB_URL } from '../constants.js'
 import Logo from './Logo.jsx'
 
 export default function Footer() {
@@ -15,6 +15,7 @@ export default function Footer() {
         <div className="footer__col">
           <h4>Product</h4>
           <Link to="/">Overview</Link>
+          <a href={DOCS_URL} target="_blank" rel="noreferrer">Docs ↗</a>
           {/* <Link to="/pricing">Pricing</Link> — hidden for now */}
           <Link to="/about">About</Link>
         </div>

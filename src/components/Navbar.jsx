@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { NavLink, Link } from 'react-router-dom'
-import { DISCORD_URL, GITHUB_URL } from '../constants.js'
+import { DISCORD_URL, DOCS_URL, GITHUB_URL } from '../constants.js'
 import Logo from './Logo.jsx'
 
 const links = [
@@ -34,6 +34,7 @@ export default function Navbar() {
               {l.label}
             </NavLink>
           ))}
+          <a className="nav__link" href={DOCS_URL} target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>Docs ↗</a>
           <a className="nav__link" href={GITHUB_URL} target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>GitHub ↗</a>
           <a className="btn btn--discord btn--sm nav__discord-mobile" href={DISCORD_URL} target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>
             <DiscordIcon /> Join Discord
