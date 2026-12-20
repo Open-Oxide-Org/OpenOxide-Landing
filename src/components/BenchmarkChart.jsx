@@ -7,7 +7,7 @@ gsap.registerPlugin(ScrollTrigger)
 
 // Idle RAM of the control plane (lower is better). Order matches PRODUCTS.
 // Coolify 490 is the midpoint of the measured 460–520 MiB; sources are cited under the table.
-export const METRIC = { label: 'Idle RAM', unit: 'MB', note: 'Control plane at idle', values: [80, 490, 831], fmt: (v) => `${Math.round(v)} MB` }
+export const METRIC = { label: 'Idle RAM', unit: 'MB', note: 'Control plane at idle', values: [50, 490, 831], fmt: (v) => `${Math.round(v)} MB` }
 export const PRODUCTS = [
   { name: 'OpenOxide', sub: 'Beta v-0.1.20', color: '#f97316', highlight: true },
   { name: 'Coolify', sub: 'Laravel', color: '#8b8b95' },
@@ -158,7 +158,7 @@ export default function BenchmarkChart() {
   }, [ready])
 
   return (
-    <div className="bench3d" ref={mount} role="img" aria-label="3D bar chart of idle RAM: OpenOxide 80 MB, Coolify about 490 MB, Dokploy about 831 MB">
+    <div className="bench3d" ref={mount} role="img" aria-label="3D bar chart of idle RAM: OpenOxide 50 MB, Coolify about 490 MB, Dokploy about 831 MB">
       <div className="bench3d__labels" aria-hidden="true">
         {PRODUCTS.map((p, i) => (
           <div key={p.name} ref={(n) => (valRefs.current[i] = n)} className={`b3-val ${p.highlight ? 'b3-val--ox' : ''}`}>
