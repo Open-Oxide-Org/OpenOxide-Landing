@@ -178,15 +178,6 @@ export default function WorkflowScrollytelling() {
       data-snap
       data-label="Workflow"
     >
-      <div className="section__head" data-reveal>
-        <div className="kicker"><span className="dot" />Panel Walkthrough</div>
-        <h2 className="display display--md">From workspace to live HTTPS in seconds.</h2>
-        <p className="lead">
-          Scroll through a real deployment inside the OpenOxide panel — project setup, Railpack build config,
-          live container telemetry, Let&apos;s Encrypt TLS, and the interactive architecture canvas.
-        </p>
-      </div>
-
       <div ref={stageRef} className="wf-stage">
         <aside className="wf-rail" aria-label="Deployment workflow steps">
           <div className="wf-rail__head">
