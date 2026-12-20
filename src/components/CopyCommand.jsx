@@ -1,22 +1,30 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 export default function CopyCommand({ command }) {
   const [copied, setCopied] = useState(false)
+  const timerRef = useRef(null)
+
+  useEffect(() => () => {
+    if (timerRef.current) clearTimeout(timerRef.current)
+  }, [])
+
   const copy = async () => {
     try { await navigator.clipboard.writeText(command) } catch { /* ignore */ }
     setCopied(true)
-    setTimeout(() => setCopied(false), 1600)
+    if (timerRef.current) clearTimeout(timerRef.current)
+    timerRef.current = setTimeout(() => setCopied(false), 1600)
   }
+
   return (
     <div className="cmd">
-      <span className="cmd__prompt">$</span>
+      <span className="cmd__prompt" aria-hidden="true">$</span>
       <code>{command}</code>
       <button
         type="button"
         className={`cmd__btn ${copied ? 'is-copied' : ''}`}
         onClick={copy}
-        aria-label="Copy install command"
-        title="Copy install command"
+        aria-label={copied ? 'Copied install command' : 'Copy install command'}
+        title={copied ? 'Copied!' : 'Copy install command'}
       >
         {copied ? (
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
