@@ -39,21 +39,21 @@ export default function BenchmarkSection() {
 
   return (
     <section className="container section" id="benchmarks" data-snap data-label="Benchmarks">
+      <div className="section__head section__head--center bench__head" data-reveal>
+        <h2 className="display display--md">A lighter control plane, by design.</h2>
+        <div className="bench__highlights">
+          <p className="bench__takeaway">
+            <span className="bench__stat mono">50 MB</span>
+            <span className="muted">idle control plane RAM</span>
+          </p>
+          <p className="bench__ratio muted small">
+            ~10× less idle RAM than Coolify · ~16× less than Dokploy
+          </p>
+        </div>
+      </div>
+
       <div className="bench__grid">
         <div className="bench__left" data-reveal>
-          <div className="bench__head">
-            <h2 className="display display--md">A lighter control plane, by design.</h2>
-            <div className="bench__highlights">
-              <p className="bench__takeaway">
-                <span className="bench__stat mono">50 MB</span>
-                <span className="muted">idle control plane RAM</span>
-              </p>
-              <p className="bench__ratio muted small">
-                ~10× less idle RAM than Coolify · ~16× less than Dokploy
-              </p>
-            </div>
-          </div>
-
           <div className="bench__tablewrap">
             <table className="bench__table">
               <thead>

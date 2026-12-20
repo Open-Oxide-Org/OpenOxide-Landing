@@ -10,7 +10,7 @@ export default function FaqSection() {
 
   return (
     <section className="container section" id="s-faq" data-snap data-label="FAQ">
-      <div className="section__head" data-reveal>
+      <div className="section__head section__head--center" data-reveal>
         <h2 className="display display--md">Frequently asked questions.</h2>
         <p className="lead">Straight answers about OpenOxide, the self-hosted deployment platform.</p>
       </div>
