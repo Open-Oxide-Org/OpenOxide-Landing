@@ -116,14 +116,14 @@ p + p { margin-top: 14px; }
 /* Command */
 .cmd { display: inline-flex; align-items: center; gap: 10px; max-width: 100%; padding: 7px 10px 7px 14px; background: rgba(255, 255, 255, 0.025); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; backdrop-filter: blur(8px); font-family: var(--mono); font-size: 0.8125rem; color: rgba(255, 255, 255, 0.72); transition: border-color 0.2s ease, background-color 0.2s ease; }
 .cmd:hover, .cmd:focus-within { background: rgba(255, 255, 255, 0.04); border-color: rgba(255, 255, 255, 0.14); }
-.cmd__prompt { color: rgba(255, 255, 255, 0.35); user-select: none; flex-shrink: 0; transition: color 0.2s ease; }
-.cmd.is-highlighted .cmd__prompt { color: var(--rust-2); }
+.cmd__prompt { color: rgba(251, 146, 60, 0.72); user-select: none; flex-shrink: 0; transition: color 0.2s ease; }
+.cmd.is-highlighted .cmd__prompt { color: rgba(251, 146, 60, 0.78); }
 .cmd code { flex: 1; white-space: nowrap; overflow-x: auto; scrollbar-width: none; color: rgba(255, 255, 255, 0.72); }
 .cmd code::-webkit-scrollbar { display: none; }
-.cmd__tok--fn { color: #7dd3fc; }
-.cmd__tok--flag { color: #c4b5fd; }
-.cmd__tok--str { color: #86efac; }
-.cmd__tok--op { color: #fb923c; }
+.cmd__tok--fn { color: #f4f4f5; }
+.cmd__tok--flag { color: #a1a1aa; }
+.cmd__tok--str { color: rgba(253, 186, 116, 0.88); }
+.cmd__tok--op { color: #71717a; }
 .cmd__btn { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0; flex-shrink: 0; background: transparent; border: none; border-radius: 0; color: rgba(255, 255, 255, 0.42); cursor: pointer; transition: color 0.2s ease, transform 0.15s ease; }
 .cmd__btn:hover, .cmd__btn:focus-visible { background: transparent; border: none; color: rgba(255, 255, 255, 0.85); }
 .cmd__btn:focus-visible { outline: 1.5px solid rgba(255, 255, 255, 0.45); outline-offset: 2px; border-radius: 4px; }
