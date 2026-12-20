@@ -7,6 +7,7 @@ import CopyCommand from '../components/CopyCommand.jsx'
 import FaqSection from '../components/FaqSection.jsx'
 import WorkflowScrollytelling from '../components/WorkflowScrollytelling.jsx'
 import BenchmarkSection from '../components/BenchmarkSection.jsx'
+import FlowStorytelling from '../components/FlowStorytelling.jsx'
 import useReveal from '../hooks/useReveal.js'
 import { QUICKSTART } from '../constants.js'
 
@@ -173,13 +174,6 @@ const features = [
   },
 ]
 
-const flow = [
-  ['01', 'Connect', 'Install the panel, add a server. It bootstraps the OpenOxide agent (a Rust binary) over SSH and issues an mTLS cert.'],
-  ['02', 'Build', 'Pick a Git source and a builder. The engine plans it as a typed build spec.'],
-  ['03', 'Ship', 'Container, Compose or Swarm stack goes live behind Traefik with TLS. Failures auto-restore.'],
-  ['04', 'Observe', 'Live logs, terminals, HTTP analytics and WASM-powered host metrics — all in one panel.'],
-]
-
 export default function Overview() {
   const scope = useReveal()
   const hero = useRef(null)
@@ -200,10 +194,6 @@ export default function Overview() {
         scrollTrigger: { trigger: el, start: 'top 92%', once: true },
         onUpdate: () => { el.textContent = Math.round(o.v) },
       })
-    })
-    gsap.from('.flow__line', {
-      scaleY: 0, transformOrigin: 'top', ease: 'none',
-      scrollTrigger: { trigger: '.flow', start: 'top 70%', end: 'bottom 70%', scrub: true },
     })
   }, { scope: hero })
 
@@ -327,21 +317,7 @@ export default function Overview() {
         </div>
       </section>
 
-      <section className="container section" id="s-flow" data-snap data-label="Flow">
-        <div className="section__head" data-reveal>
-          <div className="kicker"><span className="dot" />Flow</div>
-          <h2 className="display display--md">From bare Linux box to live app.</h2>
-        </div>
-        <div className="flow">
-          <div className="flow__line" />
-          {flow.map(([n, t, d]) => (
-            <div className="flow__step" key={n} data-reveal>
-              <span className="mono flow__n">{n}</span>
-              <div><h3>{t}</h3><p>{d}</p></div>
-            </div>
-          ))}
-        </div>
-      </section>
+      <FlowStorytelling />
 
       <FaqSection />
     </div>
