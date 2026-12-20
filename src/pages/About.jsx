@@ -29,7 +29,7 @@ export default function About() {
   return (
     <div ref={scope}>
       <PageHeader kicker="About OpenOxide" title={['Self-hosted PaaS.', 'Engine built in Rust.']}>
-        We wanted the Dokploy / Coolify experience with a backend we could trust under load — so we built the control panel,
+        We wanted a fast, modern self-hosted PaaS experience with a backend we could trust under load — so we built the control panel,
         the agent and the builders in Rust, and kept the interface in React.
       </PageHeader>
 

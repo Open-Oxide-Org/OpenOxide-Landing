@@ -4,19 +4,19 @@ import { useLocation } from 'react-router-dom'
 const ORIGIN = 'https://openoxide.in'
 const PAGES = {
   '/': {
-    title: 'OpenOxide: Self-Hosted PaaS & Deployment Platform — Coolify / Dokploy Alternative',
-    description: 'Self-hosted infrastructure and deployment platform: a Rust-powered self-hosted PaaS and Coolify / Dokploy alternative for apps, Docker Compose & Swarm, and databases.',
-    keywords: 'self-hosted infrastructure and deployment platform, self-hosted PaaS, self-hosted deployment platform, Coolify alternative, Dokploy alternative, Docker Compose, Docker Swarm, Rust PaaS, Axum, WASM agent',
+    title: 'OpenOxide: Self-Hosted PaaS & Deployment Platform',
+    description: 'Self-hosted infrastructure and deployment platform: a Rust-powered self-hosted PaaS for apps, Docker Compose & Swarm stacks, and managed databases.',
+    keywords: 'self-hosted infrastructure and deployment platform, self-hosted PaaS, self-hosted deployment platform, Docker Compose, Docker Swarm, Rust PaaS, Axum, WASM agent',
   },
   '/about': {
-    title: 'About OpenOxide — Rust Engine, Team & Beta Scope of the Self-Hosted PaaS',
-    description: 'Why we built OpenOxide, a self-hosted infrastructure and deployment platform and Coolify / Dokploy alternative: a typed Rust engine (Axum + Tokio), a static WASM agent and an honest beta scope.',
-    keywords: 'about OpenOxide, self-hosted PaaS, self-hosted deployment platform, Coolify / Dokploy alternative, Rust PaaS, Axum, Tokio, wasmi, Docker Compose & Swarm',
+    title: 'About OpenOxide — Rust Engine, Team & Scope of the Self-Hosted PaaS',
+    description: 'Why we built OpenOxide, a self-hosted infrastructure and deployment platform: a typed Rust engine (Axum + Tokio), a static WASM agent and a lean control plane.',
+    keywords: 'about OpenOxide, self-hosted PaaS, self-hosted deployment platform, Rust PaaS, Axum, Tokio, wasmi, Docker Compose & Swarm',
   },
   '/contact': {
-    title: 'Contact OpenOxide — Self-Hosted PaaS Beta Support & Discord Community',
-    description: 'Get help with the OpenOxide self-hosted PaaS, send feedback, or join the Discord. Tell us your stack (Docker Compose, Swarm, Coolify / Dokploy migration) and we will help.',
-    keywords: 'OpenOxide contact, self-hosted PaaS support, Coolify alternative help, Dokploy alternative help, Docker Compose, Swarm, Discord community',
+    title: 'Contact OpenOxide — Self-Hosted PaaS Support & Discord Community',
+    description: 'Get help with the OpenOxide self-hosted PaaS, send feedback, or join the Discord. Tell us your stack (Docker Compose, Swarm, apps, databases) and we will help.',
+    keywords: 'OpenOxide contact, self-hosted PaaS support, Docker Compose, Swarm, Discord community',
   },
 }
 

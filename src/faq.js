@@ -9,10 +9,6 @@ export const FAQ = [
     "a": "Any. You can deploy Node.js, Python, Go, PHP, Java, Ruby, Rust, static sites and any Docker image. Builds run through Dockerfile, Nixpacks, Railpack, Static, or Heroku and Paketo buildpacks, from GitHub, GitLab, Gitea, Bitbucket, custom Git or a Docker registry. Rust is only the language of the OpenOxide engine, not a requirement for your apps."
   },
   {
-    "q": "How does OpenOxide compare to Coolify and Dokploy?",
-    "a": "OpenOxide does the same job as Coolify and Dokploy: a self-hosted deployment platform for your own servers. The difference is the engine: a Laravel-Rust control plane on Axum and Tokio with SQLite, a static musl host agent that runs WebAssembly modules, and typed builders instead of shell strings. Coolify is built on Laravel and Dokploy on Next.js with Postgres. The OpenOxide control plane idles at about 50 MB of RAM. In one independent test published on DEV Community, Coolify 4.4.6 idled at about 460–520 MiB and Dokploy 0.30.8 at about 831 MiB; both projects list 2 GB as their minimum server RAM. The current release is young: single-node panel, Linux-only agent and Docker Engine required."
-  },
-  {
     "q": "How does OpenOxide connect to remote servers?",
     "a": "The panel acts as its own certificate authority and issues a per-server mTLS certificate. It talks to the openoxide-host agent over gRPC, either directly or through a NAT-friendly dial-out tunnel where the agent connects out to the panel (port 7443 in development), so no inbound port is needed on the server. SSH via russh is the fallback for setup and recovery."
   },
