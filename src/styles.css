@@ -60,7 +60,7 @@ p + p { margin-top: 14px; }
 .nav--scrolled { background: rgba(10, 10, 11, 0.75); backdrop-filter: blur(14px); border-color: var(--line); }
 .nav__inner { height: 64px; display: flex; align-items: center; gap: 16px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -0.02em; font-size: 1.05rem; }
-.brand__logo { display: block; flex-shrink: 0; object-fit: contain; background: transparent; mix-blend-mode: screen; }
+.brand__logo { display: block; flex-shrink: 0; object-fit: contain; background: transparent; }
 .nav__version { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.02em; color: var(--muted); line-height: 1; white-space: nowrap; }
 .nav__version-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--rust); box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.65); animation: pulse-sm 2.2s infinite; flex-shrink: 0; }
 @keyframes pulse-sm { 70% { box-shadow: 0 0 0 5px rgba(249, 115, 22, 0); } 100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0); } }
