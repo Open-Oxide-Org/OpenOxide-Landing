@@ -77,7 +77,6 @@ export default function WorkflowScrollytelling() {
   const scopeRef = useRef(null)
   const pinRef = useRef(null)
   const stageRef = useRef(null)
-  const progressBarRef = useRef(null)
   const stRef = useRef(null)
   const activeRef = useRef(0)
   const tabRefs = useRef([])
@@ -120,18 +119,10 @@ export default function WorkflowScrollytelling() {
         invalidateOnRefresh: true,
         onUpdate: (self) => {
           const p = self.progress
-          if (progressBarRef.current) {
-            progressBarRef.current.style.transform = `scaleY(${p})`
-          }
           const idx = Math.min(STEPS.length - 1, Math.max(0, Math.floor(p * STEPS.length)))
           if (idx !== activeRef.current) {
             activeRef.current = idx
             setActive(idx)
-          }
-        },
-        onRefresh: (self) => {
-          if (progressBarRef.current) {
-            progressBarRef.current.style.transform = `scaleY(${self.progress})`
           }
         },
       })
@@ -226,41 +217,27 @@ export default function WorkflowScrollytelling() {
       <div ref={pinRef} className="wf-pin">
         <div ref={stageRef} className="wf-stage">
           <aside className="wf-rail" aria-label="Deployment workflow steps">
-            <div className="wf-rail__head">
-              <span className="mono wf-rail__label">DEPLOY FLOW</span>
-              <span className="mono wf-rail__count">{step.num} / 0{STEPS.length}</span>
-            </div>
-
-            <div className="wf-rail__wrap">
-              <div className="wf-track" aria-hidden="true">
-                <i ref={progressBarRef} className="wf-track__fill" />
-              </div>
-
-              <div className="wf-tabs" role="tablist" aria-label="Workflow screenshots">
-                {STEPS.map((item, i) => {
-                  const isActive = i === active
-                  return (
-                    <button
-                      key={item.num}
-                      ref={(el) => { tabRefs.current[i] = el }}
-                      type="button"
-                      role="tab"
-                      id={`wf-tab-${item.num}`}
-                      aria-selected={isActive}
-                      aria-controls={`wf-panel-${item.num}`}
-                      tabIndex={isActive ? 0 : -1}
-                      className={`wf-tab${isActive ? ' is-active' : ''}`}
-                      onClick={() => goToStep(i)}
-                      onKeyDown={(e) => onTabKeyDown(e, i)}
-                    >
-                      <span className="wf-tab__row">
-                        <span className="wf-tab__num mono">{item.num}</span>
-                        <span className="wf-tab__title">{item.title}</span>
-                      </span>
-                    </button>
-                  )
-                })}
-              </div>
+            <div className="wf-tabs" role="tablist" aria-label="Workflow screenshots">
+              {STEPS.map((item, i) => {
+                const isActive = i === active
+                return (
+                  <button
+                    key={item.num}
+                    ref={(el) => { tabRefs.current[i] = el }}
+                    type="button"
+                    role="tab"
+                    id={`wf-tab-${item.num}`}
+                    aria-selected={isActive}
+                    aria-controls={`wf-panel-${item.num}`}
+                    tabIndex={isActive ? 0 : -1}
+                    className={`wf-tab${isActive ? ' is-active' : ''}`}
+                    onClick={() => goToStep(i)}
+                    onKeyDown={(e) => onTabKeyDown(e, i)}
+                  >
+                    <span className="wf-tab__title">{item.title}</span>
+                  </button>
+                )
+              })}
             </div>
           </aside>
 
@@ -270,10 +247,6 @@ export default function WorkflowScrollytelling() {
             id={`wf-panel-${step.num}`}
             aria-labelledby={`wf-tab-${step.num}`}
           >
-            <div className="wf-progress-mobile" aria-hidden="true">
-              <i style={{ transform: `scaleX(${(active + 1) / STEPS.length})` }} />
-            </div>
-
             <div className="wf-viewport">
               {STEPS.map((item, i) => (
                 <img
