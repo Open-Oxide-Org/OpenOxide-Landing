@@ -150,8 +150,8 @@ export default function Overview() {
         <section className="hero" id="s-hero" data-snap data-label="Intro">
           <div className="container hero__content">
             <h1 className="display display--xl">
-              <span className="mask"><span className="h-line">Own your cloud.</span></span>
-              <span className="mask"><span className="h-line grad">Deploy at Rust speed.</span></span>
+              <span className="mask"><span className="h-line">Deploy Fast. Run Lean.</span></span>
+              <span className="mask"><span className="h-line grad">Own Your Cloud.</span></span>
             </h1>
             <p className="lead h-sub">
               Deploy apps, Compose &amp; Swarm stacks, and databases on your own servers — powered by a lightweight Rust control plane.
