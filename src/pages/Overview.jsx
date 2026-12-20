@@ -225,7 +225,7 @@ export default function Overview() {
 
       <section className="container section" id="s-features" data-snap data-label="Features">
         <div className="section__head" data-reveal>
-          <div className="kicker"><span className="dot" />What's in Beta v-0.1.20</div>
+          <div className="kicker"><span className="dot" />What's included</div>
           <h2 className="display display--md">Everything is backed by code, not a roadmap slide.</h2>
         </div>
         <div className="grid grid--3" data-stagger>
@@ -258,7 +258,7 @@ export default function Overview() {
       <FaqSection />
 
       <section className="container section" id="s-join" data-snap data-label="Community">
-        <DiscordCTA title="Own your infrastructure. Build it with us." body="Beta v-0.1.20 is young. Join the Discord community to get setup help, report rough edges, and steer what we forge next." />
+        <DiscordCTA title="Own your infrastructure. Build it with us." body="OpenOxide is young. Join the Discord community to get setup help, report rough edges, and steer what we forge next." />
       </section>
     </div>
   )

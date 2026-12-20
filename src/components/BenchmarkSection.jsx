@@ -46,7 +46,7 @@ export default function BenchmarkSection() {
             <div className="bench__highlights">
               <p className="bench__takeaway">
                 <span className="bench__stat mono">50 MB</span>
-                <span className="muted">measured on Beta v-0.1.20</span>
+                <span className="muted">idle control plane RAM</span>
               </p>
               <p className="bench__ratio muted small">
                 ~10× less idle RAM than Coolify · ~16× less than Dokploy
@@ -98,7 +98,7 @@ export default function BenchmarkSection() {
           <div className="bench">
             <div className="bench__bar">
               <span className="bench__title small muted">{METRIC.label} · lower is better ({METRIC.unit})</span>
-              <span className="chip mono bench__warn">Measured · Beta v-0.1.20</span>
+              <span className="chip mono bench__warn">Measured</span>
             </div>
             <BenchmarkChart selected={selected} onSelect={setSelected} />
           </div>
@@ -110,7 +110,7 @@ export default function BenchmarkSection() {
           <b>Measured idle container RAM:</b> Coolify 4.4.6 ~460–520 MiB (shown as ~490) and Dokploy 0.30.8 ~831 MiB, from
           {' '}<Ext href={SRC.test}>Waseem Anjum, “Coolify vs Dokploy in 2026: Resource Usage Tested on Identical VMs” (DEV Community)</Ext>:
           docker stats on fresh Ubuntu 24.04 VMs (2 vCPU, 4 GB, emulated), no apps deployed. OpenOxide's 50 MB was measured
-          by our team on Beta v-0.1.20 and was not part of that test. Sources report MiB; we label the figures MB.
+          by our team on v0.1.20 and was not part of that test. Sources report MiB; we label the figures MB.
         </p>
         <p>
           <b>Official minimum server RAM</b> is a sizing requirement, not idle usage:
