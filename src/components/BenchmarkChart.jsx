@@ -14,8 +14,8 @@ export const PRODUCTS = [
   { name: 'Dokploy', sub: 'Next.js + Postgres', color: '#5d5d68' },
 ]
 
-const MAX_H = 3.4
-const X = [-2.4, 0, 2.4]
+const MAX_H = 3.6
+const X = [-2.05, 0, 2.05]
 
 export default function BenchmarkChart() {
   const mount = useRef(null)
@@ -32,12 +32,12 @@ export default function BenchmarkChart() {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
     el.appendChild(renderer.domElement)
     const scene = new THREE.Scene()
-    const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100)
-    const cam = { az: 0.35, el: 0.32, dist: 13, lookY: 1.5 }
+    const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100)
+    const cam = { az: 0.34, el: 0.30, dist: 9.6, lookY: 1.55 }
     const bars = PRODUCTS.map((p, i) => {
       const color = new THREE.Color(p.color)
       const m = new THREE.Mesh(
-        new THREE.BoxGeometry(1.3, 1, 1.3),
+        new THREE.BoxGeometry(1.22, 1, 1.22),
         new THREE.MeshStandardMaterial({ color, roughness: 0.4, metalness: 0.2, emissive: color, emissiveIntensity: p.highlight ? 0.35 : 0.08 })
       )
       m.position.x = X[i]
@@ -51,12 +51,12 @@ export default function BenchmarkChart() {
     const rim = new THREE.PointLight(0xf97316, 40, 20); rim.position.set(-4, 3, 3); scene.add(rim)
 
     // floor + gridlines
-    const floor = new THREE.Mesh(new THREE.PlaneGeometry(9, 4), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.03 }))
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(7.2, 3.4), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.03 }))
     floor.rotation.x = -Math.PI / 2; scene.add(floor)
     const gridPts = []
     const T = 4
-    for (let i = 0; i <= T; i++) { const y = (i / T) * MAX_H; gridPts.push(-4.5, y, -2, 4.5, y, -2) }
-    gridPts.push(-4.5, 0, 2, 4.5, 0, 2)
+    for (let i = 0; i <= T; i++) { const y = (i / T) * MAX_H; gridPts.push(-3.6, y, -1.7, 3.6, y, -1.7) }
+    gridPts.push(-3.6, 0, 1.7, 3.6, 0, 1.7)
     const gg = new THREE.BufferGeometry(); gg.setAttribute('position', new THREE.Float32BufferAttribute(gridPts, 3))
     scene.add(new THREE.LineSegments(gg, new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.1 })))
 
@@ -67,16 +67,17 @@ export default function BenchmarkChart() {
       const w = el.clientWidth, h = el.clientHeight
       return [(v3.x * 0.5 + 0.5) * w, (-v3.y * 0.5 + 0.5) * h]
     }
-    const place = (node, x, y, z, dx = 0, dy = 0) => {
+    const place = (node, x, y, z, dx = 0, dy = 0, ax = '-50%', ay = '-50%') => {
       if (!node) return
       const [px, py] = project(x, y, z)
-      node.style.transform = `translate(${px + dx}px, ${py + dy}px) translate(-50%, -50%)`
+      node.style.transform = `translate(${px + dx}px, ${py + dy}px) translate(${ax}, ${ay})`
     }
 
     const resize = () => {
       const w = el.clientWidth, h = el.clientHeight
+      if (!w || !h) return
       renderer.setSize(w, h); camera.aspect = w / h
-      cam.dist = w < 520 ? 17 : w < 820 ? 14.5 : 13
+      cam.dist = Math.max(9.6, 13.6 / Math.max(0.75, w / h))
       camera.updateProjectionMatrix()
     }
     resize()
@@ -87,10 +88,10 @@ export default function BenchmarkChart() {
     const toEl = gsap.quickTo(cam, 'el', { duration: 1.2, ease: 'power3.out' })
     const onMove = (e) => {
       const r = el.getBoundingClientRect()
-      toAz(0.35 + ((e.clientX - r.left) / r.width - 0.5) * 1.1)
-      toEl(0.32 + (0.5 - (e.clientY - r.top) / r.height) * 0.35)
+      toAz(0.34 + ((e.clientX - r.left) / r.width - 0.5) * 0.95)
+      toEl(0.30 + (0.5 - (e.clientY - r.top) / r.height) * 0.32)
     }
-    const onLeave = () => { toAz(0.35); toEl(0.32) }
+    const onLeave = () => { toAz(0.34); toEl(0.30) }
     el.addEventListener('pointermove', onMove)
     el.addEventListener('pointerleave', onLeave)
 
@@ -106,12 +107,12 @@ export default function BenchmarkChart() {
       bars.forEach((b, i) => {
         const h = Math.max(0.001, state.h[i])
         b.scale.y = h; b.position.y = h / 2
-        place(valRefs.current[i], X[i], h + 0.45, 0)
-        place(nameRefs.current[i], X[i], 0, 1.6, 0, 26)
+        place(valRefs.current[i], X[i], h + (PRODUCTS[i].highlight ? 0.52 : 0.42), 0, 0, 0, '-50%', '-100%')
+        place(nameRefs.current[i], X[i], 0, 1.45, 0, 18)
       })
       const cfg = api.current.cfg
       tickRefs.current.forEach((n, i) => {
-        place(n, -4.5, (i / T) * MAX_H, -2, -34, 0)
+        place(n, -3.6, (i / T) * MAX_H, -1.7, -10, 0, '-100%', '-50%')
         if (n && cfg) { const t = cfg.fmtTick(((i / T) * state.max)); if (lastTxt[i] !== t) { n.textContent = t; lastTxt[i] = t } }
       })
       renderer.render(scene, camera)

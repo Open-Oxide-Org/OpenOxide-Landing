@@ -1,65 +1,79 @@
-import BenchmarkChart, { METRIC, PRODUCTS } from './BenchmarkChart.jsx'
-import SpotlightCard from './SpotlightCard.jsx'
+import BenchmarkChart, { METRIC } from './BenchmarkChart.jsx'
 
-const stack = [
-  'Laravel-Rust · Axum 0.8 + Tokio · SQLite · static musl agent (wasmi)',
-  'Laravel control plane',
-  'Next.js + Postgres',
-]
 const ram = METRIC.values.map((v, i) => `${i === 0 ? '' : '~'}${METRIC.fmt(v)}`)
+
 const SRC = {
   test: 'https://dev.to/fabwaseem/coolify-vs-dokploy-in-2026-resource-usage-tested-on-identical-vms-52c3',
   coolify: 'https://coolify.io/docs/get-started/installation',
   dokploy: 'https://docs.dokploy.com/docs/core/installation',
 }
-const Ext = ({ href, children }) => <a className="link" href={href} target="_blank" rel="noreferrer">{children}</a>
+
+const Ext = ({ href, children }) => (
+  <a className="link" href={href} target="_blank" rel="noreferrer">{children}</a>
+)
+
+const ROWS = [
+  ['Idle RAM', ...ram],
+  ['Min Server RAM', 'Not published yet', '2 GB', '2 GB'],
+  ['Runtime', 'Laravel-Rust · Axum/Tokio', 'Laravel', 'Next.js'],
+  ['Datastore', 'SQLite (Postgres-portable)', 'Postgres + Redis', 'Postgres'],
+  ['Agent', 'static musl + wasmi', 'SSH-driven', 'Docker / SSH'],
+]
 
 export default function BenchmarkSection() {
-  const best = Math.min(...METRIC.values)
   return (
     <section className="container section" id="benchmarks" data-snap data-label="Benchmarks">
-      <div className="section__head" data-reveal>
-        <h2 className="display display--md">A lighter control plane, by design.</h2>
-      </div>
-
-      <div className="bench" data-reveal>
-        <div className="bench__bar">
-          <h3 className="bench__title">{METRIC.label} consumption</h3>
-          <span className="chip mono bench__warn">OpenOxide: Measured · Beta v-0.1.20</span>
-        </div>
-        <p className="muted small bench__note">{METRIC.note} · lower is better · unit: {METRIC.unit}</p>
-        <BenchmarkChart />
-        <p className="muted small center">Move your pointer over the chart to orbit.</p>
-      </div>
-
-      <div className="grid grid--3 bench__cards" data-stagger>
-        {PRODUCTS.map((p, i) => (
-          <SpotlightCard key={p.name} className={p.highlight ? 'bcard bcard--ox' : 'bcard'}>
-            <div className="bcard__top">
-              <h3>{p.name}</h3>
-              {p.highlight && <span className="chip mono">Beta v-0.1.20</span>}
+      <div className="bench__grid">
+        <div className="bench__left" data-reveal>
+          <div className="bench__head">
+            <h2 className="display display--md">A lighter control plane, by design.</h2>
+            <div className="bench__highlights">
+              <p className="bench__takeaway">
+                <span className="bench__stat mono">80 MB</span>
+                <span className="muted">measured on Beta v-0.1.20</span>
+              </p>
+              <p className="bench__ratio muted small">
+                6× less idle RAM than Coolify · 10× less than Dokploy
+              </p>
             </div>
-            <div className="bcard__val" style={{ color: p.highlight ? 'var(--rust-2)' : undefined }}>{ram[i]}</div>
-            <p className="muted small">{stack[i]}</p>
-            {METRIC.values[i] === best && <span className="bcard__best mono">lowest</span>}
-          </SpotlightCard>
-        ))}
+          </div>
+
+          <div className="bench__tablewrap">
+            <table className="bench__table">
+              <thead>
+                <tr>
+                  <th>Metric</th>
+                  <th className="ox">OpenOxide <small>Beta v-0.1.20</small></th>
+                  <th>Coolify</th>
+                  <th>Dokploy</th>
+                </tr>
+              </thead>
+              <tbody>
+                {ROWS.map(([label, ...cols]) => (
+                  <tr key={label}>
+                    <td>{label}</td>
+                    {cols.map((val, i) => (
+                      <td key={i} className={i === 0 ? 'ox' : ''}>{val}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div className="bench__right" data-reveal>
+          <div className="bench">
+            <div className="bench__bar">
+              <span className="bench__title small muted">{METRIC.label} · lower is better ({METRIC.unit})</span>
+              <span className="chip mono bench__warn">Measured · Beta v-0.1.20</span>
+            </div>
+            <BenchmarkChart />
+            <p className="bench__hint muted small center">Move your pointer over the chart to orbit.</p>
+          </div>
+        </div>
       </div>
 
-      <div className="tablewrap" data-reveal>
-        <table className="bt">
-          <thead>
-            <tr><th>Compare</th><th className="ox">OpenOxide <small>Beta v-0.1.20</small></th><th>Coolify</th><th>Dokploy</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>{METRIC.label} (measured)</td>{ram.map((v, i) => <td key={i} className={i === 0 ? 'ox' : ''}>{v}</td>)}</tr>
-            <tr><td>Official minimum server RAM</td><td className="ox">Not published yet</td><td>2 GB</td><td>2 GB</td></tr>
-            <tr><td>Runtime</td><td className="ox">Laravel-Rust · Axum/Tokio</td><td>Laravel</td><td>Next.js</td></tr>
-            <tr><td>Datastore</td><td className="ox">SQLite (Postgres-portable)</td><td>Postgres + Redis</td><td>Postgres</td></tr>
-            <tr><td>Server agent</td><td className="ox">static musl + wasmi</td><td>SSH-driven</td><td>Docker / SSH</td></tr>
-          </tbody>
-        </table>
-      </div>
       <div className="bench__sources muted small" data-reveal>
         <p>
           <b>Measured idle container RAM:</b> Coolify 4.4.6 ~460–520 MiB (shown as ~490) and Dokploy 0.30.8 ~831 MiB, from
