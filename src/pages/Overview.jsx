@@ -97,7 +97,7 @@ export default function Overview() {
           <p className="lead">From the Axum handler that accepts a deploy to the wasmi guest that reads your container stats — the OpenOxide engine is one typed Rust codebase.</p>
         </div>
         <div className="arch" data-reveal>
-          <div className="arch__node arch__node--ui"><b>Panel UI</b><span>React 19 · Inertia v3</span></div>
+          <div className="arch__node"><b>Panel UI</b><span>React 19 · Inertia v3</span></div>
           <div className="arch__link"><i /></div>
           <div className="arch__node arch__node--core"><b>Panel · built in Rust</b><span>Axum 0.8 · Tokio · SQLite</span></div>
           <div className="arch__link"><i /><em>gRPC · mTLS · :7443</em></div>
