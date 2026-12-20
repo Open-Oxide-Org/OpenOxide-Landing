@@ -1,6 +1,4 @@
 import PageHeader from '../components/PageHeader.jsx'
-import SpotlightCard from '../components/SpotlightCard.jsx'
-import DiscordCTA from '../components/DiscordCTA.jsx'
 import useReveal from '../hooks/useReveal.js'
 import { GITHUB_URL, LINKEDIN } from '../constants.js'
 
@@ -28,7 +26,7 @@ export default function About() {
   const scope = useReveal()
   return (
     <div ref={scope}>
-      <PageHeader kicker="About OpenOxide" title={['Self-hosted PaaS.', 'Engine built in Rust.']}>
+      <PageHeader centered title={['Built in Rust.', 'Designed to stay lean.']}>
         We wanted a fast, modern self-hosted PaaS experience with a backend we could trust under load — so we built the control panel,
         the agent and the builders in Rust, and kept the interface in React.
       </PageHeader>
@@ -40,8 +38,8 @@ export default function About() {
           <p>On your servers runs <span className="mono hl">openoxide-host</span>, a static musl binary that embeds a wasmi WebAssembly runtime. The panel pushes modules over gRPC with mTLS — directly, through a NAT-friendly dial-out tunnel on port 7443, or via russh SSH when the agent is down.</p>
           <p>The result: a single typed Rust engine from the deploy button to the container stats stream.</p>
         </div>
-        <SpotlightCard data-reveal className="code-card">
-          <div className="mono small muted">crates/</div>
+        <div className="about-code" data-reveal>
+          <div className="about-code__head mono small">crates/</div>
           <pre className="mono">{`os            system ops · ssh · docker · git
 builder       dockerfile · nixpacks · railpack
 platform      backups · traefik · mTLS CA
@@ -50,56 +48,54 @@ agent_grpc    protocol · tunnel handshake
 host_runner   openoxide-host (musl · wasmi)
 sh_macros     sh! → typed command IR
 wasm_monitor  guest module (wasm32)`}</pre>
-        </SpotlightCard>
+        </div>
       </section>
 
       <section className="container section">
-        <div className="section__head" data-reveal><h2 className="display display--md">How we build</h2></div>
-        <div className="grid grid--3" data-stagger>
+        <div className="section__head section__head--center" data-reveal>
+          <h2 className="display display--md">How we build</h2>
+        </div>
+        <div className="feat-grid about-principles" data-stagger>
           {principles.map(([t, d]) => (
-            <SpotlightCard key={t}><h3>{t}</h3><p>{d}</p></SpotlightCard>
+            <div className="feat-cell" key={t}>
+              <h3 className="feat-cell__title">{t}</h3>
+              <p>{d}</p>
+            </div>
           ))}
         </div>
       </section>
 
       <section className="container section">
-        <div className="section__head" data-reveal>
-          <div className="kicker"><span className="dot" />Current scope</div>
+        <div className="section__head section__head--center" data-reveal>
           <h2 className="display display--md">What this beta honestly is.</h2>
           <p className="lead">No hype. Here are the edges you should know about before you install.</p>
         </div>
         <ul className="scope" data-stagger>
-          {scope_ok.map((s) => <li key={s}><span className="mono">→</span>{s}</li>)}
+          {scope_ok.map((s) => <li key={s}><span className="mono">→</span><span>{s}</span></li>)}
         </ul>
       </section>
 
       <section className="container section">
-        <div className="section__head" data-reveal>
-          <div className="kicker"><span className="dot" />Team</div>
+        <div className="section__head section__head--center" data-reveal>
           <h2 className="display display--md">The team behind it.</h2>
         </div>
-        <div className="grid team-grid" data-stagger>
+        <div className="about-team" data-stagger>
           {team.map((m) => (
-            <SpotlightCard key={m.name} className="person">
-              <div className="avatar mono">{m.init}</div>
-              <div>
-                <h3>{m.name}</h3>
-                <p className="muted">{m.role} · OpenOxide</p>
-                <a className="link" href={m.url} target="_blank" rel="noreferrer">LinkedIn ↗</a>
-              </div>
-            </SpotlightCard>
+            <div key={m.name} className="about-member">
+              <div className="about-member__init mono">{m.init}</div>
+              <h3>{m.name}</h3>
+              <p className="muted">{m.role} · OpenOxide</p>
+              <a className="link about-member__link" href={m.url} target="_blank" rel="noreferrer">LinkedIn ↗</a>
+            </div>
           ))}
         </div>
         <div className="repo-note" data-reveal>
-          <span className="chip mono">Open Source</span>
           <p className="muted small">
             Explore the OpenOxide source code on{' '}
             <a className="link" href={GITHUB_URL} target="_blank" rel="noreferrer">GitHub ↗</a>.
           </p>
         </div>
       </section>
-
-      <section className="container section"><DiscordCTA /></section>
     </div>
   )
 }
