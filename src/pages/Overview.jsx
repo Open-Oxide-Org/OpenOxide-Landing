@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { Fragment, useRef } from 'react'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
 // HeroScene (Three.js background) is removed for now; src/components/HeroScene.jsx is kept for later.
@@ -16,6 +16,13 @@ const stats = [
   ['6', 'Git sources'],
   ['6', 'typed builders'],
   ['12', 'notification channels'],
+]
+
+const archPipeline = [
+  { idx: '01', title: 'Panel UI', stack: 'React 19 · Inertia v3' },
+  { idx: '02', title: 'Panel · Rust', stack: 'Axum 0.8 · Tokio · SQLite', core: true, linkLabel: 'gRPC · mTLS · :7443' },
+  { idx: '03', title: 'openoxide-host', stack: 'static musl · wasmi' },
+  { idx: '04', title: 'Docker Engine', stack: 'containers · compose · swarm' },
 ]
 
 const features = [
@@ -91,19 +98,36 @@ export default function Overview() {
       </div>
 
       <section className="container section" id="s-arch" data-snap data-label="Architecture">
-        <div className="section__head" data-reveal>
+        <div className="section__head section__head--center" data-reveal>
           <div className="kicker"><span className="dot" />Architecture</div>
           <h2 className="display display--md">Zero-shell control plane. Typed in Rust.</h2>
           <p className="lead">From the Axum handler that accepts a deploy to the wasmi guest that reads your container stats — the OpenOxide engine is one typed Rust codebase.</p>
         </div>
         <div className="arch" data-reveal>
-          <div className="arch__node"><b>Panel UI</b><span>React 19 · Inertia v3</span></div>
-          <div className="arch__link"><i /></div>
-          <div className="arch__node arch__node--core"><b>Panel · built in Rust</b><span>Axum 0.8 · Tokio · SQLite</span></div>
-          <div className="arch__link"><i /><em>gRPC · mTLS · :7443</em></div>
-          <div className="arch__node"><b>openoxide-host</b><span>static musl · wasmi</span></div>
-          <div className="arch__link"><i /></div>
-          <div className="arch__node"><b>Docker Engine</b><span>containers · compose · swarm</span></div>
+          {archPipeline.map((node, i) => (
+            <Fragment key={node.idx}>
+              <div className={`arch__node${node.core ? ' arch__node--core' : ''}`}>
+                <div className="arch__meta">
+                  <span className="mono arch__idx">{node.idx}</span>
+                  {node.core && <span className="arch__pulse" aria-hidden="true" />}
+                </div>
+                <div className="arch__rule" />
+                <b>{node.title}</b>
+                <span className="arch__stack">{node.stack}</span>
+              </div>
+              {i < archPipeline.length - 1 && (
+                <div
+                  className={`arch__link${node.linkLabel ? ' arch__link--mtls' : ''}`}
+                  aria-hidden={node.linkLabel ? undefined : true}
+                >
+                  <div className="arch__link-meta">
+                    {node.linkLabel && <em>{node.linkLabel}</em>}
+                  </div>
+                  <i />
+                </div>
+              )}
+            </Fragment>
+          ))}
         </div>
       </section>
 
