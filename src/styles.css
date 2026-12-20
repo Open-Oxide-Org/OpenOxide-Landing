@@ -712,13 +712,20 @@ html.lenis, html.lenis body { height: auto; }
 .bench__sources { margin-top: 14px; max-width: 880px; display: grid; gap: 8px; }
 .bench__sources p { margin: 0; font-size: 0.82rem; }
 
-/* ---- Workflow Scrollytelling ---- */
+/* ---- Scroll break & Workflow Scrollytelling ---- */
+.scroll-break {
+  height: 28vh;
+  min-height: 220px;
+  pointer-events: none;
+}
 .wf-section { padding: 32px 0 80px; position: relative; }
+.wf-pin { position: relative; }
 .wf-stage {
   display: grid;
   grid-template-columns: minmax(290px, 340px) minmax(0, 1fr);
   gap: 24px;
   align-items: start;
+  transform-origin: 50% 15%;
 }
 .wf-rail {
   display: grid;
@@ -1005,6 +1012,7 @@ html.lenis, html.lenis body { height: auto; }
 }
 
 @media (max-width: 959px) {
+  .scroll-break { height: 120px; min-height: 120px; }
   .wf-section { padding: 20px 0 56px; }
   .wf-stage {
     grid-template-columns: 1fr;

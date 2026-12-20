@@ -1,5 +1,6 @@
 import { useRef } from 'react'
 import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 // HeroScene (Three.js background) is removed for now; src/components/HeroScene.jsx is kept for later.
 import CopyCommand from '../components/CopyCommand.jsx'
@@ -10,6 +11,8 @@ import WorkflowScrollytelling from '../components/WorkflowScrollytelling.jsx'
 import BenchmarkSection from '../components/BenchmarkSection.jsx'
 import useReveal from '../hooks/useReveal.js'
 import { QUICKSTART } from '../constants.js'
+
+gsap.registerPlugin(ScrollTrigger, useGSAP)
 
 const stats = [
   ['62', 'forward-only engine migrations'],
@@ -92,6 +95,8 @@ const flow = [
 export default function Overview() {
   const scope = useReveal()
   const hero = useRef(null)
+  const archRef = useRef(null)
+  const archExitRef = useRef(null)
 
   useGSAP(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
@@ -113,6 +118,31 @@ export default function Overview() {
       scrollTrigger: { trigger: '.flow', start: 'top 70%', end: 'bottom 70%', scrub: true },
     })
   }, { scope: hero })
+
+  useGSAP(() => {
+    const mm = gsap.matchMedia()
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      if (!archRef.current || !archExitRef.current) return
+      gsap.fromTo(
+        archExitRef.current,
+        { opacity: 1, y: 0 },
+        {
+          opacity: 0,
+          y: -24,
+          ease: 'none',
+          immediateRender: false,
+          scrollTrigger: {
+            trigger: archRef.current,
+            start: 'bottom 55%',
+            end: 'bottom 18%',
+            scrub: 0.2,
+            invalidateOnRefresh: true,
+          },
+        }
+      )
+    })
+    return () => mm.revert()
+  }, { scope: archRef })
 
   return (
     <div ref={scope}>
@@ -142,35 +172,39 @@ export default function Overview() {
         </section>
       </div>
 
-      <section className="container section" id="s-arch" data-snap data-label="Architecture">
-        <div className="section__head section__head--center" data-reveal>
-          <div className="kicker"><span className="dot" />Architecture</div>
-          <h2 className="display display--md">Zero-shell control plane. Typed in Rust.</h2>
-          <p className="lead">From the Axum handler that accepts a deploy to the wasmi guest that reads your container stats — the OpenOxide engine is one typed Rust codebase.</p>
-        </div>
-        <div className="arch" data-reveal>
-          <div className="arch__track" aria-hidden="true" />
-          <div className="arch__mtls">
-            <span className="arch__mtls-label mono">gRPC · mTLS · :7443</span>
-            <div className="arch__mtls-rail" aria-hidden="true">
-              <span className="arch__mtls-dash" />
-              <span className="arch__mtls-pulse" />
-            </div>
+      <section ref={archRef} className="container section" id="s-arch" data-snap data-label="Architecture">
+        <div ref={archExitRef} className="arch-exit">
+          <div className="section__head section__head--center" data-reveal>
+            <div className="kicker"><span className="dot" />Architecture</div>
+            <h2 className="display display--md">Zero-shell control plane. Typed in Rust.</h2>
+            <p className="lead">From the Axum handler that accepts a deploy to the wasmi guest that reads your container stats — the OpenOxide engine is one typed Rust codebase.</p>
           </div>
-          {archPipeline.map((node, i) => (
-            <div
-              key={node.id}
-              className={`arch__node arch__node--${i + 1}${node.core ? ' arch__node--core' : ''}`}
-            >
-              <div className="arch__icon">{node.icon}</div>
-              <div className="arch__text">
-                <b>{node.title}</b>
-                <span className="arch__stack">{node.stack}</span>
+          <div className="arch" data-reveal>
+            <div className="arch__track" aria-hidden="true" />
+            <div className="arch__mtls">
+              <span className="arch__mtls-label mono">gRPC · mTLS · :7443</span>
+              <div className="arch__mtls-rail" aria-hidden="true">
+                <span className="arch__mtls-dash" />
+                <span className="arch__mtls-pulse" />
               </div>
             </div>
-          ))}
+            {archPipeline.map((node, i) => (
+              <div
+                key={node.id}
+                className={`arch__node arch__node--${i + 1}${node.core ? ' arch__node--core' : ''}`}
+              >
+                <div className="arch__icon">{node.icon}</div>
+                <div className="arch__text">
+                  <b>{node.title}</b>
+                  <span className="arch__stack">{node.stack}</span>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
+
+      <div className="scroll-break" aria-hidden="true" />
 
       <WorkflowScrollytelling />
 

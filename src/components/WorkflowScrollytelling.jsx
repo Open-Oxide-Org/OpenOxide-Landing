@@ -83,6 +83,7 @@ const STEPS = [
 
 export default function WorkflowScrollytelling() {
   const scopeRef = useRef(null)
+  const pinRef = useRef(null)
   const stageRef = useRef(null)
   const progressBarRef = useRef(null)
   const stRef = useRef(null)
@@ -93,11 +94,30 @@ export default function WorkflowScrollytelling() {
   useGSAP(() => {
     const mm = gsap.matchMedia()
     mm.add('(min-width: 960px) and (prefers-reduced-motion: no-preference)', () => {
+      const pinEl = pinRef.current
       const stage = stageRef.current
-      if (!stage) return
+      if (!pinEl || !stage) return
+
+      const revealTween = gsap.fromTo(
+        stage,
+        { opacity: 0, y: 24, scale: 0.985 },
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: pinEl,
+            start: 'top 90%',
+            end: 'top 104px',
+            scrub: 0.2,
+            invalidateOnRefresh: true,
+          },
+        }
+      )
 
       const st = ScrollTrigger.create({
-        trigger: stage,
+        trigger: pinEl,
         start: 'top 84px',
         end: () => `+=${Math.max(window.innerHeight * 3.0, 2400)}`,
         pin: true,
@@ -127,6 +147,37 @@ export default function WorkflowScrollytelling() {
       return () => {
         stRef.current = null
         st.kill()
+        revealTween.scrollTrigger?.kill()
+        revealTween.kill()
+      }
+    })
+
+    mm.add('(max-width: 959px) and (prefers-reduced-motion: no-preference)', () => {
+      const pinEl = pinRef.current
+      const stage = stageRef.current
+      if (!pinEl || !stage) return
+
+      const revealTween = gsap.fromTo(
+        stage,
+        { opacity: 0, y: 24, scale: 0.985 },
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: pinEl,
+            start: 'top 92%',
+            end: 'top 55%',
+            scrub: 0.2,
+            invalidateOnRefresh: true,
+          },
+        }
+      )
+
+      return () => {
+        revealTween.scrollTrigger?.kill()
+        revealTween.kill()
       }
     })
 
@@ -178,7 +229,8 @@ export default function WorkflowScrollytelling() {
       data-snap
       data-label="Workflow"
     >
-      <div ref={stageRef} className="wf-stage">
+      <div ref={pinRef} className="wf-pin">
+        <div ref={stageRef} className="wf-stage">
         <aside className="wf-rail" aria-label="Deployment workflow steps">
           <div className="wf-rail__head">
             <span className="mono wf-rail__label">Deploy flow</span>
@@ -289,6 +341,7 @@ export default function WorkflowScrollytelling() {
             </div>
           </div>
         </div>
+      </div>
       </div>
     </section>
   )
