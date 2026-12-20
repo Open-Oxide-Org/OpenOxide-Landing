@@ -72,9 +72,7 @@ p + p { margin-top: 14px; }
 .nav__link:hover::after,
 .nav__link:focus-visible::after { transform: scaleX(1); }
 .nav__links a.is-active,
-.nav__links a.active { color: #fff; background: transparent; }
-.nav__links a.is-active::after,
-.nav__links a.active::after { transform: scaleX(1); background: rgba(255, 255, 255, 0.85); }
+.nav__links a.active { color: #fff; font-weight: 700; background: transparent; }
 .nav__ext { font-size: 0.78rem; opacity: 0.55; transition: opacity 0.2s, transform 0.2s; }
 .nav__link:hover .nav__ext,
 .nav__link:focus-visible .nav__ext { opacity: 1; transform: translate(1px, -1px); }
