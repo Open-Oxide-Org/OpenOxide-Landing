@@ -726,30 +726,46 @@ html.lenis, html.lenis body { height: auto; }
 .bench__table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
 .bench__table th, .bench__table td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: middle; }
 .bench__table th:first-child, .bench__table td:first-child { padding-left: 0; color: var(--muted); font-weight: 500; white-space: nowrap; }
-.bench__table th:last-child, .bench__table td:last-child { padding-right: 0; }
 .bench__table thead th { font-family: var(--mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 500; border-top: 1px solid var(--line); padding-top: 11px; padding-bottom: 11px; }
 .bench__table thead th small { display: block; color: var(--rust-2); text-transform: none; letter-spacing: 0; font-size: 0.66rem; font-weight: 500; margin-top: 2px; }
 .bench__table .ox { color: var(--rust-2); background: rgba(249, 115, 22, 0.06); font-weight: 500; }
+.bench__table .bench__col { cursor: pointer; transition: background-color 0.22s ease, color 0.22s ease, opacity 0.22s ease, box-shadow 0.22s ease; }
+.bench__table thead th.bench__col { padding: 0; }
+.bench__colbtn { display: block; width: 100%; height: 100%; padding: 11px 12px; background: transparent; border: 0; text-align: left; cursor: pointer; text-transform: inherit; letter-spacing: inherit; color: inherit; font: inherit; }
+.bench__colbtn:focus-visible { outline: 2px solid var(--rust); outline-offset: -2px; }
+.bench__table .bench__col:hover { background: rgba(255, 255, 255, 0.035); }
+.bench__table .bench__col.ox:hover { background: rgba(249, 115, 22, 0.11); }
+.bench__table .bench__col.is-selected { background: rgba(255, 255, 255, 0.08); color: var(--fg); }
+.bench__table thead th.bench__col.is-selected { box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.72); }
+.bench__table .bench__col.ox.is-selected { background: rgba(249, 115, 22, 0.15); color: var(--rust-2); }
+.bench__table thead th.bench__col.ox.is-selected { box-shadow: inset 0 2px 0 var(--rust); }
+.bench__table .bench__col.is-dimmed { opacity: 0.44; }
+.bench__table .bench__col.is-dimmed:hover { opacity: 0.78; }
 .bench__right { min-width: 0; }
 .bench { border: 1px solid var(--line); border-radius: 18px; background: var(--bg-2); padding: 14px 16px 12px; position: relative; z-index: 1; }
 .bench__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; position: relative; z-index: 3; }
 .bench__title { margin: 0; }
 .bench__warn { margin: 0; }
-.bench3d { position: relative; z-index: 1; width: 100%; height: clamp(330px, 34vw, 370px); margin: 4px 0 2px; overflow: hidden; cursor: grab; touch-action: pan-y; }
+.bench3d { position: relative; z-index: 1; width: 100%; height: clamp(330px, 34vw, 370px); margin: 4px 0 2px; overflow: hidden; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
 .bench3d canvas { display: block; width: 100%; height: 100%; }
 .bench3d__labels { position: absolute; inset: 0; pointer-events: none !important; }
 .bench3d__labels * { pointer-events: none !important; }
 .bench3d__labels > div { position: absolute; left: 0; top: 0; will-change: transform; white-space: nowrap; }
-.b3-val { font-family: var(--mono); font-weight: 600; font-size: 0.92rem; text-align: center; line-height: 1.2; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.b3-val { font-family: var(--mono); font-weight: 600; font-size: 0.92rem; text-align: center; line-height: 1.2; display: flex; flex-direction: column; align-items: center; gap: 2px; transition: opacity 0.22s ease, color 0.22s ease; }
 .b3-val em { display: block; font-style: normal; font-size: 0.62rem; line-height: 1.2; color: var(--rust-2); font-weight: 500; }
 .b3-val--ox { color: var(--rust-2); }
-.b3-name { font-size: 0.82rem; font-weight: 500; }
+.b3-val.is-hovered, .b3-val.is-selected { color: var(--fg); }
+.b3-val--ox.is-hovered, .b3-val--ox.is-selected { color: var(--rust-2); }
+.b3-val.is-dimmed { opacity: 0.42; }
+.b3-name { font-size: 0.82rem; font-weight: 500; transition: opacity 0.22s ease, color 0.22s ease; }
+.b3-name.is-hovered, .b3-name.is-selected { color: var(--fg); }
+.b3-name.is-dimmed { opacity: 0.42; }
 .b3-tick { font-family: var(--mono); font-size: 0.68rem; color: var(--muted); text-align: right; }
 .bench__hint { margin: 0; font-size: 0.78rem; opacity: 0.75; }
 .bench__sources { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); max-width: 960px; display: grid; gap: 6px; }
 .bench__sources p { margin: 0; font-size: 0.8rem; line-height: 1.55; }
 @media (max-width: 960px) { .bench__grid { grid-template-columns: 1fr; gap: 24px; } .bench3d { height: 340px; } }
-@media (max-width: 520px) { .bench { padding: 12px; } .bench3d { height: 300px; } .b3-val { font-size: 0.78rem; } .b3-name { font-size: 0.72rem; } .bench__table { font-size: 0.78rem; min-width: 460px; } .bench__table th, .bench__table td { padding: 9px 10px; } }
+@media (max-width: 520px) { .bench { padding: 12px; } .bench3d { height: 300px; } .b3-val { font-size: 0.78rem; } .b3-name { font-size: 0.72rem; } .bench__table { font-size: 0.78rem; min-width: 460px; } .bench__table th, .bench__table td, .bench__colbtn { padding: 9px 10px; } }
 /* Fixed FX layers must never take pointer input */
 .ambient, .progress, .hero-scene { pointer-events: none !important; }
 

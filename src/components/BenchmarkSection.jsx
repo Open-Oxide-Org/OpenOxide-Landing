@@ -1,4 +1,5 @@
-import BenchmarkChart, { METRIC } from './BenchmarkChart.jsx'
+import { useState } from 'react'
+import BenchmarkChart, { METRIC, PRODUCTS } from './BenchmarkChart.jsx'
 
 const ram = METRIC.values.map((v, i) => `${i === 0 ? '' : '~'}${METRIC.fmt(v)}`)
 
@@ -21,6 +22,21 @@ const ROWS = [
 ]
 
 export default function BenchmarkSection() {
+  const [selected, setSelected] = useState(null)
+  const toggleSelect = (name) => setSelected((cur) => (cur === name ? null : name))
+
+  const colClass = (i) => {
+    const p = PRODUCTS[i]
+    const isSel = selected === p.name
+    const isDim = selected != null && !isSel
+    return [
+      'bench__col',
+      p.highlight ? 'ox' : '',
+      isSel ? 'is-selected' : '',
+      isDim ? 'is-dimmed' : '',
+    ].filter(Boolean).join(' ')
+  }
+
   return (
     <section className="container section" id="benchmarks" data-snap data-label="Benchmarks">
       <div className="bench__grid">
@@ -43,9 +59,19 @@ export default function BenchmarkSection() {
               <thead>
                 <tr>
                   <th>Metric</th>
-                  <th className="ox">OpenOxide <small>Beta v-0.1.20</small></th>
-                  <th>Coolify</th>
-                  <th>Dokploy</th>
+                  {PRODUCTS.map((p, i) => (
+                    <th key={p.name} className={colClass(i)}>
+                      <button
+                        type="button"
+                        className="bench__colbtn"
+                        aria-pressed={selected === p.name}
+                        onClick={() => toggleSelect(p.name)}
+                      >
+                        {p.name}
+                        {p.highlight && <small>{p.sub}</small>}
+                      </button>
+                    </th>
+                  ))}
                 </tr>
               </thead>
               <tbody>
@@ -53,7 +79,13 @@ export default function BenchmarkSection() {
                   <tr key={label}>
                     <td>{label}</td>
                     {cols.map((val, i) => (
-                      <td key={i} className={i === 0 ? 'ox' : ''}>{val}</td>
+                      <td
+                        key={i}
+                        className={colClass(i)}
+                        onClick={() => toggleSelect(PRODUCTS[i].name)}
+                      >
+                        {val}
+                      </td>
                     ))}
                   </tr>
                 ))}
@@ -68,7 +100,7 @@ export default function BenchmarkSection() {
               <span className="bench__title small muted">{METRIC.label} · lower is better ({METRIC.unit})</span>
               <span className="chip mono bench__warn">Measured · Beta v-0.1.20</span>
             </div>
-            <BenchmarkChart />
+            <BenchmarkChart selected={selected} onSelect={setSelected} />
           </div>
         </div>
       </div>
