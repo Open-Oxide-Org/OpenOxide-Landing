@@ -1,8 +1,33 @@
 import { useEffect, useRef, useState } from 'react'
 
-export default function CopyCommand({ command }) {
+function formatDisplayCommand(command) {
+  if (!command || command.length <= 48) return command
+
+  return command.replace(/https?:\/\/\S+/g, (url) => {
+    if (url.length <= 36) return url
+    try {
+      const { hostname, pathname } = new URL(url)
+      const parts = pathname.split('/').filter(Boolean)
+      if (hostname === 'raw.githubusercontent.com' && parts.length >= 4) {
+        return `…/${parts[1]}/${parts[parts.length - 1]}`
+      }
+      if (parts.length >= 2) {
+        return `…/${parts.slice(-2).join('/')}`
+      }
+      if (parts.length === 1) {
+        return `…/${parts[0]}`
+      }
+      return hostname
+    } catch {
+      return url
+    }
+  })
+}
+
+export default function CopyCommand({ command, displayText }) {
   const [copied, setCopied] = useState(false)
   const timerRef = useRef(null)
+  const shown = displayText ?? formatDisplayCommand(command)
 
   useEffect(() => () => {
     if (timerRef.current) clearTimeout(timerRef.current)
@@ -18,7 +43,7 @@ export default function CopyCommand({ command }) {
   return (
     <div className="cmd">
       <span className="cmd__prompt" aria-hidden="true">$</span>
-      <code>{command}</code>
+      <code title={command}>{shown}</code>
       <button
         type="button"
         className={`cmd__btn ${copied ? 'is-copied' : ''}`}
@@ -27,11 +52,11 @@ export default function CopyCommand({ command }) {
         title={copied ? 'Copied!' : 'Copy install command'}
       >
         {copied ? (
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <polyline points="20 6 9 17 4 12" />
           </svg>
         ) : (
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
             <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
           </svg>
