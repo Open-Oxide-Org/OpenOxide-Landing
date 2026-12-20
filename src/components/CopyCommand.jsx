@@ -55,7 +55,6 @@ function renderHighlighted(text) {
 
 export default function CopyCommand({ command, displayText }) {
   const [copied, setCopied] = useState(false)
-  const [highlighted, setHighlighted] = useState(false)
   const timerRef = useRef(null)
   const shown = displayText ?? formatDisplayCommand(command)
 
@@ -71,20 +70,9 @@ export default function CopyCommand({ command, displayText }) {
   }
 
   return (
-    <div className={`cmd ${highlighted ? 'is-highlighted' : ''}`}>
+    <div className="cmd is-highlighted">
       <span className="cmd__prompt" aria-hidden="true">$</span>
-      <code title={command}>{highlighted ? renderHighlighted(shown) : shown}</code>
-      <button
-        type="button"
-        role="switch"
-        aria-checked={highlighted}
-        className={`cmd__toggle ${highlighted ? 'is-on' : ''}`}
-        onClick={() => setHighlighted((prev) => !prev)}
-        aria-label="Toggle syntax highlighting"
-        title={highlighted ? 'Syntax highlighting: On' : 'Syntax highlighting: Off'}
-      >
-        <span className="cmd__toggle-thumb" aria-hidden="true" />
-      </button>
+      <code title={command}>{renderHighlighted(shown)}</code>
       <button
         type="button"
         className={`cmd__btn ${copied ? 'is-copied' : ''}`}
