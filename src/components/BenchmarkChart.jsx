@@ -162,7 +162,7 @@ export default function BenchmarkChart() {
       <div className="bench3d__labels" aria-hidden="true">
         {PRODUCTS.map((p, i) => (
           <div key={p.name} ref={(n) => (valRefs.current[i] = n)} className={`b3-val ${p.highlight ? 'b3-val--ox' : ''}`}>
-            <span>0</span>{p.highlight && <em>Beta v-0.1.20</em>}
+            <span>0</span>
           </div>
         ))}
         {PRODUCTS.map((p, i) => (

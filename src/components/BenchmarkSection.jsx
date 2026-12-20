@@ -69,7 +69,6 @@ export default function BenchmarkSection() {
               <span className="chip mono bench__warn">Measured · Beta v-0.1.20</span>
             </div>
             <BenchmarkChart />
-            <p className="bench__hint muted small center">Move your pointer over the chart to orbit.</p>
           </div>
         </div>
       </div>
