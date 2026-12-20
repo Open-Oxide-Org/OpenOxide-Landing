@@ -1,4 +1,4 @@
-import { Fragment, useRef } from 'react'
+import { useRef } from 'react'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
 // HeroScene (Three.js background) is removed for now; src/components/HeroScene.jsx is kept for later.
@@ -19,10 +19,55 @@ const stats = [
 ]
 
 const archPipeline = [
-  { idx: '01', title: 'Panel UI', stack: 'React 19 · Inertia v3' },
-  { idx: '02', title: 'Panel · Rust', stack: 'Axum 0.8 · Tokio · SQLite', core: true, linkLabel: 'gRPC · mTLS · :7443' },
-  { idx: '03', title: 'openoxide-host', stack: 'static musl · wasmi' },
-  { idx: '04', title: 'Docker Engine', stack: 'containers · compose · swarm' },
+  {
+    id: 'ui',
+    title: 'Panel UI',
+    stack: 'React 19 · Inertia',
+    icon: (
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <rect x="3" y="4" width="18" height="16" rx="2.5" />
+        <path d="M3 9h18" />
+        <circle cx="6.5" cy="6.5" r="0.65" fill="currentColor" stroke="none" />
+        <circle cx="9.2" cy="6.5" r="0.65" fill="currentColor" stroke="none" />
+      </svg>
+    ),
+  },
+  {
+    id: 'rust',
+    title: 'Panel · Rust',
+    stack: 'Axum · Tokio · SQLite',
+    core: true,
+    icon: (
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <rect x="6" y="6" width="12" height="12" rx="2" />
+        <rect x="9.5" y="9.5" width="5" height="5" rx="0.75" />
+        <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" />
+      </svg>
+    ),
+  },
+  {
+    id: 'agent',
+    title: 'openoxide-host',
+    stack: 'musl · wasmi',
+    icon: (
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M12 3l7 3v5c0 4.8-3 8.8-7 10-4-1.2-7-5.2-7-10V6l7-3Z" />
+        <path d="M9.5 12l1.8 1.8 3.4-3.6" />
+      </svg>
+    ),
+  },
+  {
+    id: 'docker',
+    title: 'Docker Engine',
+    stack: 'Compose · Swarm',
+    icon: (
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M12 3 3 7.5 12 12l9-4.5L12 3Z" />
+        <path d="M3 12l9 4.5 9-4.5" />
+        <path d="M3 16.5 12 21l9-4.5" />
+      </svg>
+    ),
+  },
 ]
 
 const features = [
@@ -104,29 +149,25 @@ export default function Overview() {
           <p className="lead">From the Axum handler that accepts a deploy to the wasmi guest that reads your container stats — the OpenOxide engine is one typed Rust codebase.</p>
         </div>
         <div className="arch" data-reveal>
+          <div className="arch__track" aria-hidden="true" />
+          <div className="arch__mtls">
+            <span className="arch__mtls-label mono">gRPC · mTLS · :7443</span>
+            <div className="arch__mtls-rail" aria-hidden="true">
+              <span className="arch__mtls-dash" />
+              <span className="arch__mtls-pulse" />
+            </div>
+          </div>
           {archPipeline.map((node, i) => (
-            <Fragment key={node.idx}>
-              <div className={`arch__node${node.core ? ' arch__node--core' : ''}`}>
-                <div className="arch__meta">
-                  <span className="mono arch__idx">{node.idx}</span>
-                  {node.core && <span className="arch__pulse" aria-hidden="true" />}
-                </div>
-                <div className="arch__rule" />
+            <div
+              key={node.id}
+              className={`arch__node arch__node--${i + 1}${node.core ? ' arch__node--core' : ''}`}
+            >
+              <div className="arch__icon">{node.icon}</div>
+              <div className="arch__text">
                 <b>{node.title}</b>
                 <span className="arch__stack">{node.stack}</span>
               </div>
-              {i < archPipeline.length - 1 && (
-                <div
-                  className={`arch__link${node.linkLabel ? ' arch__link--mtls' : ''}`}
-                  aria-hidden={node.linkLabel ? undefined : true}
-                >
-                  <div className="arch__link-meta">
-                    {node.linkLabel && <em>{node.linkLabel}</em>}
-                  </div>
-                  <i />
-                </div>
-              )}
-            </Fragment>
+            </div>
           ))}
         </div>
       </section>
