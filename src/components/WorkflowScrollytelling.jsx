@@ -295,37 +295,6 @@ export default function WorkflowScrollytelling() {
                 />
               ))}
             </div>
-
-            <div className="wf-bar">
-              <div className="wf-bar__meta">
-                <span className="wf-bar__route mono">{step.route}</span>
-                <span className="wf-bar__sep" aria-hidden="true">·</span>
-                <span className="wf-bar__desc">{step.desc}</span>
-              </div>
-              <div className="wf-bar__controls">
-                <span className="wf-bar__badge mono">{step.badge}</span>
-                <div className="wf-arrows">
-                  <button
-                    type="button"
-                    className="wf-arrow"
-                    onClick={() => goToStep(active - 1)}
-                    disabled={active === 0}
-                    aria-label="Previous workflow step"
-                  >
-                    ←
-                  </button>
-                  <button
-                    type="button"
-                    className="wf-arrow"
-                    onClick={() => goToStep(active + 1)}
-                    disabled={active === STEPS.length - 1}
-                    aria-label="Next workflow step"
-                  >
-                    →
-                  </button>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
       </div>
