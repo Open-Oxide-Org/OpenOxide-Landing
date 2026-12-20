@@ -7,6 +7,7 @@ import CopyCommand from '../components/CopyCommand.jsx'
 import DiscordCTA from '../components/DiscordCTA.jsx'
 import SpotlightCard from '../components/SpotlightCard.jsx'
 import FaqSection from '../components/FaqSection.jsx'
+import WorkflowScrollytelling from '../components/WorkflowScrollytelling.jsx'
 import BenchmarkSection from '../components/BenchmarkSection.jsx'
 import useReveal from '../hooks/useReveal.js'
 import { QUICKSTART, DISCORD_URL, GITHUB_URL } from '../constants.js'
@@ -115,6 +116,8 @@ export default function Overview() {
           <div className="arch__node"><b>Docker Engine</b><span>containers · compose · swarm</span></div>
         </div>
       </section>
+
+      <WorkflowScrollytelling />
 
       <BenchmarkSection />
 
