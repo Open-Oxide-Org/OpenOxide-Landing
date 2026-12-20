@@ -4,7 +4,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 // HeroScene (Three.js background) is removed for now; src/components/HeroScene.jsx is kept for later.
 import CopyCommand from '../components/CopyCommand.jsx'
-import DiscordCTA from '../components/DiscordCTA.jsx'
 import FaqSection from '../components/FaqSection.jsx'
 import WorkflowScrollytelling from '../components/WorkflowScrollytelling.jsx'
 import BenchmarkSection from '../components/BenchmarkSection.jsx'
@@ -345,10 +344,6 @@ export default function Overview() {
       </section>
 
       <FaqSection />
-
-      <section className="container section" id="s-join" data-snap data-label="Community">
-        <DiscordCTA title="Own your infrastructure. Build it with us." body="OpenOxide is young. Join the Discord community to get setup help, report rough edges, and steer what we forge next." />
-      </section>
     </div>
   )
 }
