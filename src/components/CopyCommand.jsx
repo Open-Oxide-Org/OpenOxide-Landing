@@ -24,8 +24,38 @@ function formatDisplayCommand(command) {
   })
 }
 
+function renderHighlighted(text) {
+  const parts = text.split(/(\s+)/)
+  let expectCmd = true
+
+  return parts.map((part, idx) => {
+    if (/^\s+$/.test(part)) return part
+
+    if (part === '|' || part === '&&' || part === ';') {
+      expectCmd = true
+      return <span key={idx} className="cmd__tok--op">{part}</span>
+    }
+
+    if (expectCmd) {
+      expectCmd = false
+      return <span key={idx} className="cmd__tok--fn">{part}</span>
+    }
+
+    if (part.startsWith('-')) {
+      return <span key={idx} className="cmd__tok--flag">{part}</span>
+    }
+
+    if (part.startsWith('http') || part.startsWith('…/') || part.includes('/')) {
+      return <span key={idx} className="cmd__tok--str">{part}</span>
+    }
+
+    return <span key={idx}>{part}</span>
+  })
+}
+
 export default function CopyCommand({ command, displayText }) {
   const [copied, setCopied] = useState(false)
+  const [highlighted, setHighlighted] = useState(false)
   const timerRef = useRef(null)
   const shown = displayText ?? formatDisplayCommand(command)
 
@@ -41,9 +71,20 @@ export default function CopyCommand({ command, displayText }) {
   }
 
   return (
-    <div className="cmd">
+    <div className={`cmd ${highlighted ? 'is-highlighted' : ''}`}>
       <span className="cmd__prompt" aria-hidden="true">$</span>
-      <code title={command}>{shown}</code>
+      <code title={command}>{highlighted ? renderHighlighted(shown) : shown}</code>
+      <button
+        type="button"
+        role="switch"
+        aria-checked={highlighted}
+        className={`cmd__toggle ${highlighted ? 'is-on' : ''}`}
+        onClick={() => setHighlighted((prev) => !prev)}
+        aria-label="Toggle syntax highlighting"
+        title={highlighted ? 'Syntax highlighting: On' : 'Syntax highlighting: Off'}
+      >
+        <span className="cmd__toggle-thumb" aria-hidden="true" />
+      </button>
       <button
         type="button"
         className={`cmd__btn ${copied ? 'is-copied' : ''}`}
