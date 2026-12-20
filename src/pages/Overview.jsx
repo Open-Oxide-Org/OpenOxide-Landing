@@ -1,5 +1,4 @@
 import { useRef } from 'react'
-import { Link } from 'react-router-dom'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
 // HeroScene (Three.js background) is removed for now; src/components/HeroScene.jsx is kept for later.
@@ -10,8 +9,7 @@ import FaqSection from '../components/FaqSection.jsx'
 import WorkflowScrollytelling from '../components/WorkflowScrollytelling.jsx'
 import BenchmarkSection from '../components/BenchmarkSection.jsx'
 import useReveal from '../hooks/useReveal.js'
-import { QUICKSTART, DISCORD_URL, GITHUB_URL } from '../constants.js'
-import { DiscordIcon } from '../components/Navbar.jsx'
+import { QUICKSTART } from '../constants.js'
 
 const stats = [
   ['62', 'forward-only engine migrations'],
@@ -80,20 +78,6 @@ export default function Overview() {
             </p>
             <div className="h-cta">
               <CopyCommand command={QUICKSTART} />
-              <div className="row">
-                <a
-                  className="btn btn--discord btn--icon"
-                  href={DISCORD_URL}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="Join Discord"
-                  title="Join Discord"
-                >
-                  <DiscordIcon size={18} />
-                </a>
-                <Link className="btn btn--ghost" to="/about">How it's built</Link>
-                <a className="btn btn--ghost" href={GITHUB_URL} target="_blank" rel="noreferrer">GitHub ↗</a>
-              </div>
             </div>
           </div>
         </section>
