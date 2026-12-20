@@ -1,9 +1,7 @@
 import { useState } from 'react'
 import PageHeader from '../components/PageHeader.jsx'
-import SpotlightCard from '../components/SpotlightCard.jsx'
-import { DiscordIcon } from '../components/Navbar.jsx'
 import useReveal from '../hooks/useReveal.js'
-import { DISCORD_URL, GITHUB_URL } from '../constants.js'
+import { GITHUB_URL } from '../constants.js'
 
 const KEY = import.meta.env.VITE_WEB3FORMS_KEY
 const EMPTY = { name: '', email: '', topic: 'Beta support', msg: '' }
@@ -41,12 +39,12 @@ export default function Contact() {
 
   return (
     <div ref={scope}>
-      <PageHeader kicker="Contact" title={['Talk to the', 'people building it.']}>
-        The fastest route is our Discord. Prefer a note? Use the form and we'll get back to you.
+      <PageHeader centered title={['Talk to the', 'people building it.']}>
+        Have a question about deploying or running OpenOxide? Send us a note and we'll get back to you.
       </PageHeader>
 
       <section className="container section contact-grid">
-        <SpotlightCard data-reveal className="form-card">
+        <div data-reveal className="contact-form">
           <div className="form-head">
             <h3>Send us a message</h3>
             <p className="muted small">Tell us what you are deploying. We read every note.</p>
@@ -69,33 +67,21 @@ export default function Contact() {
             <div className="banners" aria-live="polite">
               {keyMissing && (
                 <div className="banner banner--warn" role="status">
-                  <b>Contact form not configured.</b> Add <code>VITE_WEB3FORMS_KEY</code> to your <code>.env</code> file (see <code>.env.example</code>), or reach us on <a href={DISCORD_URL} target="_blank" rel="noreferrer">Discord</a> in the meantime.
+                  <b>Contact form not configured.</b> Add <code>VITE_WEB3FORMS_KEY</code> to your <code>.env</code> file (see <code>.env.example</code>).
                 </div>
               )}
               {status === 'success' && (
-                <div className="banner banner--ok" role="status"><b>Message sent.</b> Thanks for reaching out; we'll reply soon. For a faster answer, ping us on Discord.</div>
+                <div className="banner banner--ok" role="status"><b>Message sent.</b> Thanks for reaching out — we'll get back to you soon.</div>
               )}
               {status === 'error' && (
                 <div className="banner banner--err" role="alert"><b>Couldn't send.</b> {error}</div>
               )}
             </div>
           </form>
-        </SpotlightCard>
+        </div>
 
-        <div className="stack contact-stack" data-stagger>
-          <SpotlightCard className="dc-card">
-            <div className="dc-card__glow" aria-hidden="true" />
-            <div className="dc-card__top">
-              <span className="dc-card__icon"><DiscordIcon size={22} /></span>
-              <span className="live mono"><i />Fastest response</span>
-            </div>
-            <h3>Join our Discord Community</h3>
-            <p>Get setup help, report rough edges and give feedback straight to the engineers building OpenOxide.</p>
-            <a className="btn btn--discord" href={DISCORD_URL} target="_blank" rel="noreferrer"><DiscordIcon /> Join the Discord →</a>
-          </SpotlightCard>
-
-          <SpotlightCard>
-            <span className="chip mono">Support scope</span>
+        <aside className="contact-aside" data-stagger>
+          <div className="contact-block">
             <h3>What helps us debug faster</h3>
             <ul className="tips">
               <li><b>Linux distro</b> and version of the server</li>
@@ -103,18 +89,18 @@ export default function Contact() {
               <li><b>Panel and agent logs</b> around the failure</li>
               <li><b>Stack type</b>: language, builder and Compose or Swarm</li>
             </ul>
-          </SpotlightCard>
+          </div>
 
-          <SpotlightCard>
+          <div className="contact-block">
             <div className="repo-row">
               <div>
                 <h3>GitHub Repository</h3>
                 <p className="muted small">Inspect the Rust engine, open issues, or follow recent commits.</p>
               </div>
-              <a className="btn btn--ghost btn--sm" href={GITHUB_URL} target="_blank" rel="noreferrer">View on GitHub ↗</a>
+              <a className="link" href={GITHUB_URL} target="_blank" rel="noreferrer">View on GitHub ↗</a>
             </div>
-          </SpotlightCard>
-        </div>
+          </div>
+        </aside>
       </section>
     </div>
   )
