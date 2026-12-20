@@ -175,7 +175,6 @@ export default function Overview() {
       <section ref={archRef} className="container section" id="s-arch" data-snap data-label="Architecture">
         <div ref={archExitRef} className="arch-exit">
           <div className="section__head section__head--center" data-reveal>
-            <div className="kicker"><span className="dot" />Architecture</div>
             <h2 className="display display--md">Zero-shell control plane. Typed in Rust.</h2>
             <p className="lead">From the Axum handler that accepts a deploy to the wasmi guest that reads your container stats — the OpenOxide engine is one typed Rust codebase.</p>
           </div>
@@ -198,6 +197,20 @@ export default function Overview() {
                   <b>{node.title}</b>
                   <span className="arch__stack">{node.stack}</span>
                 </div>
+                {i === 0 && (
+                  <div className="arch__seg arch__seg--12" aria-hidden="true">
+                    <div className="arch__seg-rail">
+                      <span className="arch__seg-pulse" />
+                    </div>
+                  </div>
+                )}
+                {i === 2 && (
+                  <div className="arch__seg arch__seg--34" aria-hidden="true">
+                    <div className="arch__seg-rail">
+                      <span className="arch__seg-pulse" />
+                    </div>
+                  </div>
+                )}
               </div>
             ))}
           </div>
