@@ -15,9 +15,9 @@ const Ext = ({ href, children }) => (
 const ROWS = [
   ['Idle RAM', ...ram],
   ['Min Server RAM', 'Not published yet', '2 GB', '2 GB'],
-  ['Runtime', 'Laravel-Rust · Axum/Tokio', 'Laravel', 'Next.js'],
-  ['Datastore', 'SQLite (Postgres-portable)', 'Postgres + Redis', 'Postgres'],
-  ['Agent', 'static musl + wasmi', 'SSH-driven', 'Docker / SSH'],
+  ['Runtime', 'Laravel-Rust · Axum/Tokio', 'Laravel · Livewire', 'Next.js · TypeScript'],
+  ['Datastore', 'SQLite (Postgres-portable)', 'Postgres + Redis', 'Postgres + Redis'],
+  ['Agent', 'static musl + wasmi', 'Sentinel + SSH', 'Docker Swarm / SSH'],
 ]
 
 export default function BenchmarkSection() {
