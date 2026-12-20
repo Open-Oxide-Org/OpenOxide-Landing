@@ -72,17 +72,25 @@ export default function Overview() {
           <div className="container hero__content">
             <div className="kicker h-kicker"><span className="dot" />Beta v-0.1.20 · Self-Hosted PaaS · Built in Rust</div>
             <h1 className="display display--xl">
-              <span className="mask"><span className="h-line">Self-hosted PaaS.</span></span>
-              <span className="mask"><span className="h-line grad">Engine built in Rust.</span></span>
+              <span className="mask"><span className="h-line">Own your cloud.</span></span>
+              <span className="mask"><span className="h-line grad">Deploy at Rust speed.</span></span>
             </h1>
             <p className="lead h-sub">
-              OpenOxide is a self-hosted infrastructure and deployment platform for apps, Docker Compose &amp; Swarm stacks,
-              and managed databases — powered by an Axum + Tokio control plane, a static musl WASM agent, and typed Rust builders.
+              Deploy apps, Compose &amp; Swarm stacks, and databases on your own servers — powered by a lightweight Rust control plane.
             </p>
             <div className="h-cta">
               <CopyCommand command={QUICKSTART} />
               <div className="row">
-                <a className="btn btn--discord" href={DISCORD_URL} target="_blank" rel="noreferrer"><DiscordIcon /> Join our Discord Community</a>
+                <a
+                  className="btn btn--discord btn--icon"
+                  href={DISCORD_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Join Discord"
+                  title="Join Discord"
+                >
+                  <DiscordIcon size={18} />
+                </a>
                 <Link className="btn btn--ghost" to="/about">How it's built</Link>
                 <a className="btn btn--ghost" href={GITHUB_URL} target="_blank" rel="noreferrer">GitHub ↗</a>
               </div>

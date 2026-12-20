@@ -36,12 +36,27 @@ export default function Navbar() {
           ))}
           <a className="nav__link" href={DOCS_URL} target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>Docs ↗</a>
           <a className="nav__link" href={GITHUB_URL} target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>GitHub ↗</a>
-          <a className="btn btn--discord btn--sm nav__discord-mobile" href={DISCORD_URL} target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>
-            <DiscordIcon /> Join Discord
+          <a
+            className="btn btn--discord btn--sm btn--icon nav__discord-mobile"
+            href={DISCORD_URL}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Join Discord"
+            title="Join Discord"
+            onClick={() => setOpen(false)}
+          >
+            <DiscordIcon />
           </a>
         </nav>
-        <a className="btn btn--discord btn--sm nav__discord" href={DISCORD_URL} target="_blank" rel="noreferrer">
-          <DiscordIcon /> Join Discord
+        <a
+          className="btn btn--discord btn--sm btn--icon nav__discord"
+          href={DISCORD_URL}
+          target="_blank"
+          rel="noreferrer"
+          aria-label="Join Discord"
+          title="Join Discord"
+        >
+          <DiscordIcon />
         </a>
         <button className="nav__burger" aria-label="Toggle menu" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
           <span /><span />
