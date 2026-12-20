@@ -895,7 +895,7 @@ html.lenis, html.lenis body { height: auto; }
 .wf-viewport {
   position: relative;
   width: 100%;
-  aspect-ratio: 2000 / 1310;
+  aspect-ratio: 1852 / 1054;
   background: #070709;
   overflow: hidden;
 }
