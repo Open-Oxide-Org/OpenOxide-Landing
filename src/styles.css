@@ -56,8 +56,8 @@ p + p { margin-top: 14px; }
 .link:hover { text-decoration: underline; }
 
 /* Nav */
-.nav { position: fixed; top: 0; inset-inline: 0; z-index: 50; transition: background 0.3s, backdrop-filter 0.3s; border-bottom: none; }
-.nav--scrolled { background: rgba(10, 10, 11, 0.72); backdrop-filter: blur(14px); border-bottom: none; }
+.nav { position: fixed; top: 0; inset-inline: 0; z-index: 50; background: transparent; border-bottom: none; }
+.nav--scrolled { background: transparent; backdrop-filter: none; border-bottom: none; }
 .nav__inner { height: 64px; display: flex; align-items: center; gap: 16px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -0.02em; font-size: 1.05rem; }
 .brand__logo { display: block; flex-shrink: 0; object-fit: contain; background: transparent; }
