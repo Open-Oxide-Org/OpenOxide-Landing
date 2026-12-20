@@ -23,20 +23,20 @@ export default function useReveal() {
         scrollTrigger: { trigger: group, start: 'top 85%', once: true },
       })
     })
-    // Section choreography: each section tilts/scales in with a soft clip reveal,
-    // while its heading drifts with a little parallax depth.
+    // Section choreography: smooth rise & scale reveal without 3D perspective flare
+    // that would overflow horizontal viewport bounds on tall mobile/tablet sections.
     gsap.utils.toArray('.section').forEach((sec) => {
       gsap.fromTo(sec,
-        { opacity: 0.15, y: 70, scale: 0.955, rotateX: 7, transformPerspective: 1100, transformOrigin: '50% 0%', clipPath: 'inset(5% 2% 0% 2% round 28px)' },
+        { opacity: 0.15, y: 48, scale: 0.98, transformOrigin: '50% 0%', clipPath: 'inset(4% 0% 0% 0% round 20px)' },
         {
-          opacity: 1, y: 0, scale: 1, rotateX: 0, clipPath: 'inset(0% 0% 0% 0% round 0px)',
-          duration: 1.25, ease: 'expo.out', clearProps: 'transform,clipPath,opacity',
-          scrollTrigger: { trigger: sec, start: 'top 88%', once: true },
+          opacity: 1, y: 0, scale: 1, clipPath: 'inset(0% 0% 0% 0% round 0px)',
+          duration: 1.15, ease: 'expo.out', clearProps: 'transform,clipPath,opacity',
+          scrollTrigger: { trigger: sec, start: 'top 90%', once: true },
         })
       const head = sec.querySelector('.section__head')
       if (head) {
-        gsap.fromTo(head, { yPercent: 10 }, {
-          yPercent: -10, ease: 'none',
+        gsap.fromTo(head, { yPercent: 8 }, {
+          yPercent: -8, ease: 'none',
           scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: true },
         })
       }

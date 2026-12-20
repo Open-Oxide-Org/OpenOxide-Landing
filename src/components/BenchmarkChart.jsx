@@ -108,8 +108,19 @@ export default function BenchmarkChart({ selected: controlledSelected, onSelect 
     const resize = () => {
       const w = el.clientWidth, h = el.clientHeight
       if (!w || !h) return
-      renderer.setSize(w, h); camera.aspect = w / h
-      cam.dist = Math.max(9.6, 13.6 / Math.max(0.75, w / h))
+      const aspect = w / h
+      renderer.setSize(w, h)
+      camera.aspect = aspect
+      if (aspect < 1.05) {
+        cam.dist = Math.max(13.8, 14.8 / Math.max(0.68, aspect))
+        cam.lookY = 0.85
+      } else if (aspect < 1.35) {
+        cam.dist = Math.max(11.0, 13.6 / aspect)
+        cam.lookY = 1.25
+      } else {
+        cam.dist = 9.6
+        cam.lookY = 1.55
+      }
       camera.updateProjectionMatrix()
     }
     resize()
@@ -299,12 +310,14 @@ export default function BenchmarkChart({ selected: controlledSelected, onSelect 
         b.scale.set(s, h, s)
         b.position.y = h / 2
 
+        const isNarrow = el.clientWidth < 400
         place(valRefs.current[i], X[i], h + (PRODUCTS[i].highlight ? 0.52 : 0.42), 0, 0, 0, '-50%', '-100%')
-        place(nameRefs.current[i], X[i], 0, 1.45, 0, 18)
+        place(nameRefs.current[i], X[i], 0, 1.45, 0, isNarrow ? 12 : 18)
       })
       const cfg = api.current.cfg
+      const tickDx = el.clientWidth < 400 ? -6 : -10
       tickRefs.current.forEach((n, i) => {
-        place(n, -3.6, (i / T) * MAX_H, -1.7, -10, 0, '-100%', '-50%')
+        place(n, -3.6, (i / T) * MAX_H, -1.7, tickDx, 0, '-100%', '-50%')
         if (n && cfg) { const t = cfg.fmtTick(((i / T) * state.max)); if (lastTxt[i] !== t) { n.textContent = t; lastTxt[i] = t } }
       })
       renderer.render(scene, camera)
