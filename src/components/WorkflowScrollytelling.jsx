@@ -9,8 +9,7 @@ gsap.registerPlugin(ScrollTrigger, useGSAP)
 const STEPS = [
   {
     num: '01',
-    title: 'Projects workspace',
-    short: 'Projects',
+    title: 'Projects',
     desc: 'Group applications, compose stacks, and managed databases under one workspace.',
     badge: 'Workspace',
     route: '/projects',
@@ -18,8 +17,7 @@ const STEPS = [
   },
   {
     num: '02',
-    title: 'Production environment',
-    short: 'Environment',
+    title: 'Environment',
     desc: 'Inspect environment services, port mappings, and host status at a glance.',
     badge: 'production',
     route: '/projects/1',
@@ -28,7 +26,6 @@ const STEPS = [
   {
     num: '03',
     title: 'Service control',
-    short: 'Service menu',
     desc: 'Open the General view to configure Source & Provider, restart, or launch a terminal.',
     badge: 'General',
     route: '/services/1',
@@ -36,8 +33,7 @@ const STEPS = [
   },
   {
     num: '04',
-    title: 'Git & Railpack builder',
-    short: 'Source & Builder',
+    title: 'Git & Railpack',
     desc: 'Connect a Git repo and branch, choose the Railpack builder, and set container port 80.',
     badge: 'Railpack · :80',
     route: '/services/1 · Source',
@@ -45,8 +41,7 @@ const STEPS = [
   },
   {
     num: '05',
-    title: 'Deploy webhook ready',
-    short: 'Webhook',
+    title: 'Deploy webhook',
     desc: 'Source attached with an auto-generated push webhook URL for GitHub, GitLab, Gitea, or Bitbucket.',
     badge: 'Push to deploy',
     route: '/services/1 · Webhook',
@@ -54,8 +49,7 @@ const STEPS = [
   },
   {
     num: '06',
-    title: 'Running & live telemetry',
-    short: 'Live metrics',
+    title: 'Live telemetry',
     desc: 'Service goes RUNNING with 1x replica, 11.5 MB RAM, 0.0% CPU, and expandable build logs.',
     badge: 'RUNNING · 11.5 MB',
     route: '/services/1 · Live',
@@ -63,8 +57,7 @@ const STEPS = [
   },
   {
     num: '07',
-    title: "Domain & Let's Encrypt TLS",
-    short: 'Domain & TLS',
+    title: 'Domain & TLS',
     desc: "Attach an sslip.io or custom domain with automatic HTTPS redirect and Let's Encrypt certs.",
     badge: 'HTTPS / TLS',
     route: '/services/1?tab=Domains',
@@ -72,8 +65,7 @@ const STEPS = [
   },
   {
     num: '08',
-    title: 'Live architecture canvas',
-    short: 'Architecture',
+    title: 'Architecture',
     desc: 'Interactive topology maps your running service directly to its live HTTPS domain node.',
     badge: 'Live canvas',
     route: '/services/1?tab=Architecture',
@@ -235,7 +227,7 @@ export default function WorkflowScrollytelling() {
         <div ref={stageRef} className="wf-stage">
           <aside className="wf-rail" aria-label="Deployment workflow steps">
             <div className="wf-rail__head">
-              <span className="mono wf-rail__label">Deploy flow</span>
+              <span className="mono wf-rail__label">DEPLOY FLOW</span>
               <span className="mono wf-rail__count">{step.num} / 0{STEPS.length}</span>
             </div>
 
@@ -288,8 +280,8 @@ export default function WorkflowScrollytelling() {
                   key={item.num}
                   src={item.src}
                   alt={`${item.title}: ${item.desc}`}
-                  width={2000}
-                  height={1310}
+                  width={1852}
+                  height={1054}
                   loading="eager"
                   decoding="async"
                   draggable={false}
