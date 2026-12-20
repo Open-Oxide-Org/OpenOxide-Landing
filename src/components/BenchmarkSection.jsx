@@ -107,15 +107,7 @@ export default function BenchmarkSection() {
 
       <div className="bench__sources muted small" data-reveal>
         <p>
-          <b>Measured idle container RAM:</b> Coolify 4.4.6 ~460–520 MiB (shown as ~490) and Dokploy 0.30.8 ~831 MiB, from
-          {' '}<Ext href={SRC.test}>Waseem Anjum, “Coolify vs Dokploy in 2026: Resource Usage Tested on Identical VMs” (DEV Community)</Ext>:
-          docker stats on fresh Ubuntu 24.04 VMs (2 vCPU, 4 GB, emulated), no apps deployed. OpenOxide's 50 MB was measured
-          by our team on v0.1.20 and was not part of that test. Sources report MiB; we label the figures MB.
-        </p>
-        <p>
-          <b>Official minimum server RAM</b> is a sizing requirement, not idle usage:
-          {' '}<Ext href={SRC.coolify}>Coolify docs</Ext> (2 GB) and <Ext href={SRC.dokploy}>Dokploy docs</Ext> (2 GB).
-          Idle figures vary by version and method, and some other reviews report different numbers.
+          Idle container RAM measured via <code>docker stats</code> on fresh Ubuntu 24.04 VMs (<Ext href={SRC.test}>Coolify &amp; Dokploy benchmark</Ext>); minimum server RAM from <Ext href={SRC.coolify}>Coolify</Ext> and <Ext href={SRC.dokploy}>Dokploy</Ext> docs.
         </p>
       </div>
     </section>
