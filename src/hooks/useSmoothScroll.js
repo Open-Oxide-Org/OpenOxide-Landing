@@ -24,10 +24,8 @@ export default function useSmoothScroll() {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (reduce) return
     lenis = new Lenis({ lerp: 0.085, smoothWheel: true, wheelMultiplier: 1, anchors: false })
-    const bar = document.querySelector('.progress i')
-    lenis.on('scroll', (l) => {
+    lenis.on('scroll', () => {
       ScrollTrigger.update()
-      if (bar) bar.style.transform = `scaleX(${l.limit ? l.scroll / l.limit : 0})`
     })
     const tick = (time) => lenis && lenis.raf(time * 1000)
     gsap.ticker.add(tick)

@@ -27,7 +27,6 @@ export default function App() {
   return (
     <>
       <div className="ambient" aria-hidden="true" />
-      <div className="progress" aria-hidden="true"><i /></div>
       <Navbar />
       <main key={pathname}>
         <Routes>

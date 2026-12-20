@@ -256,7 +256,8 @@ export default function WorkflowScrollytelling() {
                   width={1852}
                   height={1054}
                   loading="eager"
-                  decoding="async"
+                  decoding="sync"
+                  fetchPriority="high"
                   draggable={false}
                   className={`wf-shot${i === active ? ' is-active' : ''}`}
                 />
