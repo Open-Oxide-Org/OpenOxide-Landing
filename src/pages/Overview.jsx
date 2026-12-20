@@ -75,7 +75,7 @@ const archPipeline = [
 const features = [
   {
     t: 'Axum + Tokio core',
-    d: 'The panel runs on laravel-rust 0.2 over Axum 0.8 and Tokio — SQLite by default, written to stay portable to Postgres. Secrets are encrypted at rest.',
+    d: 'The panel runs on laravel-rust 0.4 over Axum 0.8 and Tokio — SQLite by default, written to stay portable to Postgres. Secrets are encrypted at rest.',
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <rect x="6" y="6" width="12" height="12" rx="2" />
@@ -117,8 +117,8 @@ const features = [
     ),
   },
   {
-    t: 'Six builders, six Git sources',
-    d: 'Build with Dockerfile, Nixpacks, Railpack, Static, Heroku or Paketo buildpacks from GitHub, GitLab, Gitea, Bitbucket, custom Git and Docker registries.',
+    t: 'Six builders, multiple sources',
+    d: 'Build with Dockerfile, Nixpacks, Railpack, Static, Heroku or Paketo buildpacks from GitHub, GitLab, Gitea, Bitbucket, custom Git, Docker registries, or Drop archives.',
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d="M12 3 3 7.5 12 12l9-4.5L12 3Z" />

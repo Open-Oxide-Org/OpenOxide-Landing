@@ -15,7 +15,7 @@ const scope_ok = [
 const principles = [
   ['Typed over stringly', 'Every OS, Docker, Git and build operation inside the engine is a typed Rust builder — whatever language your app uses. If a method is missing, we report it — we do not paste in a shell string.'],
   ['Dumb agent, smart modules', 'The openoxide-host binary only offers primitives. Behaviour lives in sha256-verified wasmi modules with fuel and memory limits.'],
-  ['Honest scope', 'The current release is built on laravel-rust 0.2, a pre-1.0 framework. Expect rough edges and API churn — we would rather tell you now.'],
+  ['Honest scope', 'The current release is built on laravel-rust 0.4, a pre-1.0 framework. Expect rough edges and API churn — we would rather tell you now.'],
 ]
 const team = [
   { name: 'Kumar Baibhav', role: 'Co-creator', url: LINKEDIN.kumar, init: 'KB' },
