@@ -66,10 +66,11 @@ export default function FlowStorytelling() {
             trigger: stage,
             pin: true,
             pinSpacing: true,
+            refreshPriority: 1,
             anticipatePin: 1,
             scrub: 0.25,
             start: isMobile ? 'center center' : 'top 22%',
-            end: isMobile ? '+=1200' : '+=1400',
+            end: () => (isMobile ? '+=1200' : '+=1400'),
             invalidateOnRefresh: true,
             onUpdate: (self) => {
               const time = self.progress * TOTAL_DURATION
@@ -92,7 +93,7 @@ export default function FlowStorytelling() {
 
         return () => {
           stRef.current = null
-          tl.scrollTrigger?.kill()
+          tl.scrollTrigger?.kill(true)
           tl.kill()
         }
       }

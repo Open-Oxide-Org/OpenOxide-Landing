@@ -130,6 +130,8 @@ export default function WorkflowScrollytelling() {
           end: () => `+=${isMobile ? Math.max(window.innerHeight * 2.6, 2000) : Math.max(window.innerHeight * 3.0, 2400)}`,
           pin: true,
           pinSpacing: true,
+          pinReparent: false,
+          refreshPriority: 2,
           anticipatePin: 1,
           scrub: 0.2,
           invalidateOnRefresh: true,
@@ -146,8 +148,8 @@ export default function WorkflowScrollytelling() {
         stRef.current = st
         return () => {
           stRef.current = null
-          st.kill()
-          revealTween.scrollTrigger?.kill()
+          st.kill(true)
+          revealTween.scrollTrigger?.kill(true)
           revealTween.kill()
         }
       }

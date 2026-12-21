@@ -1,6 +1,7 @@
 export const DISCORD_URL = 'https://discord.gg/33h8jPuuS'
 export const GITHUB_URL = 'https://github.com/ananddub/openoxide'
 export const LINKEDIN_URL = 'https://www.linkedin.com/company/143131160/'
+export const BUY_ME_A_COFFEE_URL = 'https://www.buymeacoffee.com/openoxide'
 export const DOCS_URL = import.meta.env.VITE_DOCS_URL || 'https://docs.openoxide.in'
 export const LINKEDIN = {
   kumar: 'https://www.linkedin.com/in/kumar-baibhav-075a91245/',

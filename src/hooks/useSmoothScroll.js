@@ -20,6 +20,43 @@ export function scrollToEl(el, duration = 1.5) {
 // trackpad input moves the page immediately. Touch keeps native scroll; reduced-motion
 // users get native scroll too.
 export default function useSmoothScroll() {
+  // Debounced resize handling (runs even for reduced-motion users): once the window size
+  // settles, let Lenis re-measure and force ScrollTrigger to recompute every pin/spacer so
+  // sections below a pinned block never keep stale offsets.
+  useEffect(() => {
+    let timer = 0
+    let lastW = window.innerWidth
+    let lastH = window.innerHeight
+    const settle = () => {
+      timer = 0
+      lastW = window.innerWidth
+      lastH = window.innerHeight
+      if (lenis) lenis.resize()
+      ScrollTrigger.refresh()
+      if (lenis) lenis.resize()
+    }
+    const onResize = () => {
+      if (window.innerWidth === lastW && window.innerHeight === lastH) return
+      clearTimeout(timer)
+      timer = setTimeout(settle, 250)
+    }
+    window.addEventListener('resize', onResize)
+    window.addEventListener('orientationchange', onResize)
+    const vv = window.visualViewport
+    vv && vv.addEventListener('resize', onResize)
+    // Late layout shifts (webfonts, eager images) also move downstream sections.
+    const onLoad = () => { clearTimeout(timer); timer = setTimeout(settle, 120) }
+    window.addEventListener('load', onLoad)
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(onLoad).catch(() => {})
+    return () => {
+      clearTimeout(timer)
+      window.removeEventListener('resize', onResize)
+      window.removeEventListener('orientationchange', onResize)
+      vv && vv.removeEventListener('resize', onResize)
+      window.removeEventListener('load', onLoad)
+    }
+  }, [])
+
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (reduce) return
