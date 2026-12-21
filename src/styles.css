@@ -289,8 +289,25 @@ p + p { margin-top: 14px; }
   flex-direction: column;
   align-items: flex-start;
   min-width: 0;
+  overflow: hidden;
   border-right: 1px solid rgba(255, 255, 255, 0.06);
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  transition: background-color 0.32s ease;
+}
+.feat-cell::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.22) 38%, rgba(251, 146, 60, 0.28) 58%, transparent 100%);
+  transform: scaleX(0.45);
+  transform-origin: center;
+  transition: opacity 0.38s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .feat-cell::after {
   content: '';
@@ -299,8 +316,17 @@ p + p { margin-top: 14px; }
   pointer-events: none;
   z-index: 0;
   opacity: 0;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.035) 0%, rgba(249, 115, 22, 0.025) 45%, transparent 100%);
-  transition: opacity 0.28s ease;
+  background:
+    radial-gradient(380px circle at 22% 0%, rgba(255, 255, 255, 0.05), transparent 65%),
+    radial-gradient(280px circle at 50% 0%, rgba(249, 115, 22, 0.045), transparent 72%);
+  transition: opacity 0.38s ease;
+}
+.feat-cell:hover {
+  background-color: rgba(255, 255, 255, 0.015);
+}
+.feat-cell:hover::before {
+  opacity: 1;
+  transform: scaleX(1);
 }
 .feat-cell:hover::after {
   opacity: 1;
@@ -320,11 +346,13 @@ p + p { margin-top: 14px; }
   align-items: center;
   justify-content: center;
   margin-bottom: 18px;
-  color: rgba(255, 255, 255, 0.5);
-  transition: color 0.25s ease;
+  color: rgba(255, 255, 255, 0.48);
+  transition: color 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
 }
 .feat-cell:hover .feat-cell__icon {
-  color: rgba(255, 255, 255, 0.94);
+  color: #f4f4f5;
+  transform: translateY(-2px) scale(1.06);
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.18));
 }
 .feat-cell__title {
   position: relative;
@@ -332,39 +360,21 @@ p + p { margin-top: 14px; }
   font-weight: 600;
   letter-spacing: -0.015em;
   line-height: 1.35;
-  color: rgba(255, 255, 255, 0.9);
+  color: rgba(255, 255, 255, 0.88);
   margin-bottom: 10px;
-  transition: color 0.25s ease;
-}
-.feat-cell__title::before {
-  content: '';
-  position: absolute;
-  left: calc(var(--cell-px) * -1);
-  top: 50%;
-  width: 2.5px;
-  height: 14px;
-  border-radius: 0 2px 2px 0;
-  background: rgba(255, 255, 255, 0.16);
-  transform: translateY(-50%);
-  transition: background-color 0.25s ease, height 0.25s cubic-bezier(0.22, 1, 0.36, 1), width 0.25s ease, box-shadow 0.25s ease;
+  transition: color 0.28s ease;
 }
 .feat-cell:hover .feat-cell__title {
   color: #fff;
 }
-.feat-cell:hover .feat-cell__title::before {
-  width: 3px;
-  height: 20px;
-  background: var(--rust-2);
-  box-shadow: 0 0 12px rgba(251, 146, 60, 0.35);
-}
 .feat-cell p {
   font-size: 0.9rem;
   line-height: 1.62;
-  color: rgba(255, 255, 255, 0.56);
-  transition: color 0.25s ease;
+  color: rgba(255, 255, 255, 0.54);
+  transition: color 0.3s ease;
 }
 .feat-cell:hover p {
-  color: rgba(255, 255, 255, 0.76);
+  color: rgba(255, 255, 255, 0.78);
 }
 @media (max-width: 960px) {
   .feat-grid {
