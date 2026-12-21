@@ -82,9 +82,7 @@ export default function BenchmarkChart({ selected: controlledSelected, onSelect 
     const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(4, 8, 6); scene.add(key)
     const rim = new THREE.PointLight(0xf97316, 40, 20); rim.position.set(-4, 3, 3); scene.add(rim)
 
-    // floor + gridlines
-    const floor = new THREE.Mesh(new THREE.PlaneGeometry(7.2, 3.4), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.03 }))
-    floor.rotation.x = -Math.PI / 2; scene.add(floor)
+    // gridlines (no opaque floor slab so bars float cleanly over the live background)
     const gridPts = []
     const T = 4
     for (let i = 0; i <= T; i++) { const y = (i / T) * MAX_H; gridPts.push(-3.6, y, -1.7, 3.6, y, -1.7) }

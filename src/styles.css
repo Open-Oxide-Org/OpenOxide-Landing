@@ -1134,7 +1134,7 @@ html.lenis, html.lenis body { height: auto; }
 .bench__table .bench__col.is-dimmed { opacity: 0.44; }
 .bench__table .bench__col.is-dimmed:hover { opacity: 0.78; }
 .bench__right { min-width: 0; }
-.bench { border: 1px solid var(--line); border-radius: 18px; background: var(--bg-2); padding: 14px 16px 12px; position: relative; z-index: 1; }
+.bench { border: none; border-radius: 0; background: transparent; padding: 0; position: relative; z-index: 1; }
 .bench__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; position: relative; z-index: 3; }
 .bench__title { margin: 0; }
 .bench__warn { margin: 0; }
