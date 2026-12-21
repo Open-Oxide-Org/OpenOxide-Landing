@@ -46,52 +46,59 @@ export default function FlowStorytelling() {
   useGSAP(() => {
     const mm = gsap.matchMedia()
 
-    mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
-      const stage = stageRef.current
-      const fill = fillRef.current
-      const spark = sparkRef.current
-      if (!stage || !fill || !spark) return
+    mm.add(
+      {
+        isDesktop: '(min-width: 768px) and (prefers-reduced-motion: no-preference)',
+        isMobile: '(max-width: 767px) and (prefers-reduced-motion: no-preference)',
+      },
+      (context) => {
+        const { isMobile } = context.conditions
+        const stage = stageRef.current
+        const fill = fillRef.current
+        const spark = sparkRef.current
+        if (!stage || !fill || !spark) return
 
-      gsap.set(fill, { scaleX: 0, transformOrigin: 'left center' })
-      gsap.set(spark, { left: '0%', opacity: 0 })
+        gsap.set(fill, { scaleX: 0, transformOrigin: 'left center' })
+        gsap.set(spark, { left: '0%', opacity: 0 })
 
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: stage,
-          pin: true,
-          pinSpacing: true,
-          anticipatePin: 1,
-          scrub: 0.25,
-          start: 'top 22%',
-          end: '+=1400',
-          invalidateOnRefresh: true,
-          onUpdate: (self) => {
-            const time = self.progress * TOTAL_DURATION
-            const idx = Math.min(STEPS.length - 1, Math.max(0, Math.floor(time + 0.08)))
-            if (idx !== activeRef.current) {
-              activeRef.current = idx
-              setActive(idx)
-            }
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: stage,
+            pin: true,
+            pinSpacing: true,
+            anticipatePin: 1,
+            scrub: 0.25,
+            start: isMobile ? 'center center' : 'top 22%',
+            end: isMobile ? '+=1200' : '+=1400',
+            invalidateOnRefresh: true,
+            onUpdate: (self) => {
+              const time = self.progress * TOTAL_DURATION
+              const idx = Math.min(STEPS.length - 1, Math.max(0, Math.floor(time + 0.08)))
+              if (idx !== activeRef.current) {
+                activeRef.current = idx
+                setActive(idx)
+              }
+            },
           },
-        },
-      })
+        })
 
-      tl.to(fill, { scaleX: 1, duration: SEG_COUNT, ease: 'none' }, 0)
-        .to(spark, { opacity: 1, duration: 0.12, ease: 'none' }, 0)
-        .to(spark, { left: '100%', duration: SEG_COUNT, ease: 'none' }, 0)
-        .to(spark, { opacity: 0, duration: 0.25, ease: 'none' }, SEG_COUNT - 0.15)
-        .to({}, { duration: HOLD_DURATION }, SEG_COUNT)
+        tl.to(fill, { scaleX: 1, duration: SEG_COUNT, ease: 'none' }, 0)
+          .to(spark, { opacity: 1, duration: 0.12, ease: 'none' }, 0)
+          .to(spark, { left: '100%', duration: SEG_COUNT, ease: 'none' }, 0)
+          .to(spark, { opacity: 0, duration: 0.25, ease: 'none' }, SEG_COUNT - 0.15)
+          .to({}, { duration: HOLD_DURATION }, SEG_COUNT)
 
-      stRef.current = tl.scrollTrigger
+        stRef.current = tl.scrollTrigger
 
-      return () => {
-        stRef.current = null
-        tl.scrollTrigger?.kill()
-        tl.kill()
+        return () => {
+          stRef.current = null
+          tl.scrollTrigger?.kill()
+          tl.kill()
+        }
       }
-    })
+    )
 
-    mm.add('(max-width: 767px), (prefers-reduced-motion: reduce)', () => {
+    mm.add('(prefers-reduced-motion: reduce)', () => {
       const fill = fillRef.current
       const spark = sparkRef.current
       if (!fill || !spark) return
