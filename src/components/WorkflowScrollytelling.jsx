@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
@@ -79,92 +79,79 @@ export default function WorkflowScrollytelling() {
   const stageRef = useRef(null)
   const stRef = useRef(null)
   const activeRef = useRef(0)
+  const tabsRef = useRef(null)
   const tabRefs = useRef([])
   const [active, setActive] = useState(0)
 
+  useEffect(() => {
+    if (window.innerWidth >= 960) return
+    const list = tabsRef.current
+    const btn = tabRefs.current[active]
+    if (!list || !btn) return
+    const targetLeft = btn.offsetLeft - (list.clientWidth - btn.offsetWidth) / 2
+    list.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' })
+  }, [active])
+
   useGSAP(() => {
     const mm = gsap.matchMedia()
-    mm.add('(min-width: 960px) and (prefers-reduced-motion: no-preference)', () => {
-      const pinEl = pinRef.current
-      const stage = stageRef.current
-      if (!pinEl || !stage) return
+    mm.add(
+      {
+        isDesktop: '(min-width: 960px) and (prefers-reduced-motion: no-preference)',
+        isMobile: '(max-width: 959px) and (prefers-reduced-motion: no-preference)',
+      },
+      (context) => {
+        const { isMobile } = context.conditions
+        const pinEl = pinRef.current
+        const stage = stageRef.current
+        if (!pinEl || !stage) return
 
-      gsap.set(stage, { opacity: 0, y: 24, scale: 0.985 })
+        gsap.set(stage, { opacity: 0, y: 24, scale: 0.985 })
 
-      const revealTween = gsap.to(
-        stage,
-        {
-          opacity: 1,
-          y: 0,
-          scale: 1,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: pinEl,
-            start: 'top 40%',
-            end: 'top 14%',
-            scrub: 0.2,
-            invalidateOnRefresh: true,
-          },
-        }
-      )
-
-      const st = ScrollTrigger.create({
-        trigger: pinEl,
-        start: 'top 84px',
-        end: () => `+=${Math.max(window.innerHeight * 3.0, 2400)}`,
-        pin: true,
-        pinSpacing: true,
-        anticipatePin: 1,
-        scrub: 0.2,
-        invalidateOnRefresh: true,
-        onUpdate: (self) => {
-          const p = self.progress
-          const idx = Math.min(STEPS.length - 1, Math.max(0, Math.floor(p * STEPS.length)))
-          if (idx !== activeRef.current) {
-            activeRef.current = idx
-            setActive(idx)
+        const revealTween = gsap.to(
+          stage,
+          {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: pinEl,
+              start: isMobile ? 'top 80%' : 'top 40%',
+              end: isMobile ? 'top 45%' : 'top 14%',
+              scrub: 0.2,
+              invalidateOnRefresh: true,
+            },
           }
-        },
-      })
+        )
 
-      stRef.current = st
-      return () => {
-        stRef.current = null
-        st.kill()
-        revealTween.scrollTrigger?.kill()
-        revealTween.kill()
-      }
-    })
-
-    mm.add('(max-width: 959px) and (prefers-reduced-motion: no-preference)', () => {
-      const pinEl = pinRef.current
-      const stage = stageRef.current
-      if (!pinEl || !stage) return
-
-      gsap.set(stage, { opacity: 0, y: 24, scale: 0.985 })
-
-      const revealTween = gsap.to(
-        stage,
-        {
-          opacity: 1,
-          y: 0,
-          scale: 1,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: pinEl,
-            start: 'top 65%',
-            end: 'top 38%',
-            scrub: 0.2,
-            invalidateOnRefresh: true,
+        const st = ScrollTrigger.create({
+          trigger: pinEl,
+          start: isMobile ? 'center center' : 'top 84px',
+          end: () => `+=${isMobile ? Math.max(window.innerHeight * 2.6, 2000) : Math.max(window.innerHeight * 3.0, 2400)}`,
+          pin: true,
+          pinSpacing: true,
+          anticipatePin: 1,
+          scrub: 0.2,
+          invalidateOnRefresh: true,
+          onUpdate: (self) => {
+            const p = self.progress
+            const idx = Math.min(STEPS.length - 1, Math.max(0, Math.floor(p * STEPS.length)))
+            if (idx !== activeRef.current) {
+              activeRef.current = idx
+              setActive(idx)
+            }
           },
-        }
-      )
+        })
 
-      return () => {
-        revealTween.scrollTrigger?.kill()
-        revealTween.kill()
+        stRef.current = st
+        return () => {
+          stRef.current = null
+          st.kill()
+          revealTween.scrollTrigger?.kill()
+          revealTween.kill()
+        }
       }
-    })
+    )
 
     return () => mm.revert()
   }, { scope: scopeRef })
@@ -217,7 +204,7 @@ export default function WorkflowScrollytelling() {
       <div ref={pinRef} className="wf-pin">
         <div ref={stageRef} className="wf-stage">
           <aside className="wf-rail" aria-label="Deployment workflow steps">
-            <div className="wf-tabs" role="tablist" aria-label="Workflow screenshots">
+            <div ref={tabsRef} className="wf-tabs" role="tablist" aria-label="Workflow screenshots">
               {STEPS.map((item, i) => {
                 const isActive = i === active
                 return (
