@@ -13,13 +13,6 @@ import { QUICKSTART } from '../constants.js'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
 
-const stats = [
-  ['62', 'forward-only engine migrations'],
-  ['6', 'Git sources'],
-  ['6', 'typed builders'],
-  ['12', 'notification channels'],
-]
-
 const archPipeline = [
   {
     id: 'ui',
@@ -186,15 +179,6 @@ export default function Overview() {
     tl.from('.h-line', { yPercent: 115, duration: 1.1, stagger: 0.12 })
       .from('.h-sub', { y: 22, opacity: 0, duration: 0.8 }, '-=0.7')
       .from('.h-cta > *', { y: 20, opacity: 0, duration: 0.7, stagger: 0.1 }, '-=0.6')
-    gsap.utils.toArray('.count').forEach((el) => {
-      const end = Number(el.dataset.n)
-      const o = { v: 0 }
-      gsap.to(o, {
-        v: end, duration: 1.6, ease: 'power2.out',
-        scrollTrigger: { trigger: el, start: 'top 92%', once: true },
-        onUpdate: () => { el.textContent = Math.round(o.v) },
-      })
-    })
   }, { scope: hero })
 
   useGSAP(() => {
@@ -238,15 +222,6 @@ export default function Overview() {
               <CopyCommand command={QUICKSTART} />
             </div>
           </div>
-        </section>
-
-        <section className="container stats" data-stagger data-snap>
-          {stats.map(([n, l]) => (
-            <div className="stat" key={l}>
-              <div className="stat__n"><span className="count" data-n={n}>0</span></div>
-              <div className="stat__l">{l}</div>
-            </div>
-          ))}
         </section>
       </div>
 
