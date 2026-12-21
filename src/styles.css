@@ -121,8 +121,6 @@ p + p { margin-top: 14px; }
 .brand { display: inline-flex; align-items: center; gap: 11px; font-weight: 600; letter-spacing: -0.02em; font-size: 1.05rem; flex-shrink: 0; min-width: 0; }
 .brand__logo { display: block; flex-shrink: 0; object-fit: contain; background: transparent; transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.28s ease; }
 .brand:hover .brand__logo { transform: scale(1.06); filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.22)); }
-.nav__brand-sep { width: 1px; height: 15px; background: rgba(255, 255, 255, 0.15); transform: rotate(16deg); flex-shrink: 0; transition: background-color 0.25s ease; }
-.brand:hover .nav__brand-sep { background: rgba(255, 255, 255, 0.28); }
 .nav__version { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 0.7rem; font-weight: 500; font-variant-numeric: tabular-nums; letter-spacing: 0.04em; color: rgba(237, 237, 238, 0.56); line-height: 1; white-space: nowrap; transition: color 0.25s ease; }
 .brand:hover .nav__version { color: rgba(237, 237, 238, 0.88); }
 .nav__version-dot { width: 4.5px; height: 4.5px; border-radius: 50%; background: var(--rust); box-shadow: 0 0 8px rgba(249, 115, 22, 0.55); animation: pulse-sm 2.8s ease-in-out infinite; flex-shrink: 0; }

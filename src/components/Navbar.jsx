@@ -54,7 +54,6 @@ export default function Navbar() {
       <div className="container nav__inner">
         <Link to="/" className="brand" aria-label="OpenOxide" onClick={closeMenu}>
           <Logo size={28} />
-          <span className="nav__brand-sep" aria-hidden="true" />
           <span className="nav__version">
             <span className="nav__version-dot" aria-hidden="true" />
             <span>v0.1.20</span>
