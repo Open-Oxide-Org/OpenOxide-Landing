@@ -15,6 +15,7 @@ export const PRODUCTS = [
 ]
 
 const MAX_H = 3.6
+const AXIS_MAX = 1000
 const X = [-2.05, 0, 2.05]
 const DEFAULT_THETA = 0.34
 const DEFAULT_PHI = 0.30
@@ -22,6 +23,23 @@ const MIN_PHI = 0.08
 const MAX_PHI = 1.18
 const DRAG_SENS = 0.0085
 const CLICK_SLOP = 5
+
+const makeRadialGlowTexture = (rgbaInner, rgbaMid) => {
+  const size = 128
+  const canvas = document.createElement('canvas')
+  canvas.width = size
+  canvas.height = size
+  const ctx = canvas.getContext('2d')
+  const g = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2)
+  g.addColorStop(0, rgbaInner)
+  g.addColorStop(0.45, rgbaMid)
+  g.addColorStop(1, 'rgba(0,0,0,0)')
+  ctx.fillStyle = g
+  ctx.fillRect(0, 0, size, size)
+  const tex = new THREE.CanvasTexture(canvas)
+  tex.needsUpdate = true
+  return tex
+}
 
 export default function BenchmarkChart({ selected: controlledSelected, onSelect }) {
   const [uncontrolledSelected, setUncontrolledSelected] = useState(null)
@@ -57,13 +75,13 @@ export default function BenchmarkChart({ selected: controlledSelected, onSelect 
     const orbit = { theta: DEFAULT_THETA, phi: DEFAULT_PHI, vTheta: 0, vPhi: 0 }
     const bars = PRODUCTS.map((p, i) => {
       const color = new THREE.Color(p.color)
-      const baseEmissive = p.highlight ? 0.35 : 0.08
+      const baseEmissive = p.highlight ? 0.38 : 0.08
       const m = new THREE.Mesh(
         new THREE.BoxGeometry(1.22, 1, 1.22),
         new THREE.MeshStandardMaterial({
           color,
-          roughness: 0.4,
-          metalness: 0.2,
+          roughness: p.highlight ? 0.34 : 0.44,
+          metalness: p.highlight ? 0.22 : 0.18,
           emissive: color,
           emissiveIntensity: baseEmissive,
           transparent: true,
@@ -71,24 +89,102 @@ export default function BenchmarkChart({ selected: controlledSelected, onSelect 
         })
       )
       m.position.x = X[i]
-      const edgeMat = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.25 })
+      const edgeMat = new THREE.LineBasicMaterial({
+        color: p.highlight ? 0xffc08a : 0xffffff,
+        transparent: true,
+        opacity: p.highlight ? 0.48 : 0.22,
+      })
       const edges = new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry), edgeMat)
-      m.userData = { index: i, name: p.name, baseEmissive, edgeMat }
+      m.userData = { index: i, name: p.name, baseEmissive, edgeMat, baseEdgeOp: p.highlight ? 0.48 : 0.22 }
       m.add(edges)
       scene.add(m)
       return m
     })
-    scene.add(new THREE.AmbientLight(0xffffff, 0.7))
-    const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(4, 8, 6); scene.add(key)
-    const rim = new THREE.PointLight(0xf97316, 40, 20); rim.position.set(-4, 3, 3); scene.add(rim)
 
-    // gridlines (no opaque floor slab so bars float cleanly over the live background)
+    // Soft grounded base plates + subtle radial glow/shadow under each bar
+    const glowTextures = []
+    const basePads = PRODUCTS.map((p, i) => {
+      const frame = new THREE.LineSegments(
+        new THREE.EdgesGeometry(new THREE.PlaneGeometry(1.36, 1.36)),
+        new THREE.LineBasicMaterial({
+          color: p.highlight ? 0xf97316 : 0xffffff,
+          transparent: true,
+          opacity: p.highlight ? 0.38 : 0.1,
+        })
+      )
+      frame.rotation.x = -Math.PI / 2
+      frame.position.set(X[i], 0.002, 0)
+      scene.add(frame)
+
+      const tex = p.highlight
+        ? makeRadialGlowTexture('rgba(249,115,22,0.42)', 'rgba(249,115,22,0.12)')
+        : makeRadialGlowTexture('rgba(255,255,255,0.08)', 'rgba(255,255,255,0.02)')
+      glowTextures.push(tex)
+      const glowMat = new THREE.MeshBasicMaterial({
+        map: tex,
+        transparent: true,
+        depthWrite: false,
+        opacity: p.highlight ? 0.85 : 0.55,
+      })
+      const glow = new THREE.Mesh(new THREE.PlaneGeometry(p.highlight ? 3.2 : 2.35, p.highlight ? 3.2 : 2.35), glowMat)
+      glow.rotation.x = -Math.PI / 2
+      glow.position.set(X[i], 0.001, 0)
+      scene.add(glow)
+      return { frame, glow, glowMat, baseFrameOp: p.highlight ? 0.38 : 0.1, baseGlowOp: p.highlight ? 0.85 : 0.55 }
+    })
+
+    scene.add(new THREE.AmbientLight(0xffffff, 0.72))
+    const key = new THREE.DirectionalLight(0xffffff, 1.75); key.position.set(4.5, 8.5, 6); scene.add(key)
+    const fill = new THREE.DirectionalLight(0x9ea8c4, 0.55); fill.position.set(-5, 4, -4); scene.add(fill)
+    const rim = new THREE.PointLight(0xf97316, 36, 20); rim.position.set(-4, 3, 3); scene.add(rim)
+
+    // Back wall gridlines + side frame rails
     const gridPts = []
     const T = 4
-    for (let i = 0; i <= T; i++) { const y = (i / T) * MAX_H; gridPts.push(-3.6, y, -1.7, 3.6, y, -1.7) }
-    gridPts.push(-3.6, 0, 1.7, 3.6, 0, 1.7)
+    const xMin = -3.6, xMax = 3.6, zBack = -1.7, zFront = 1.7
+    for (let i = 0; i <= T; i++) {
+      const y = (i / T) * MAX_H
+      gridPts.push(xMin, y, zBack, xMax, y, zBack)
+    }
+    gridPts.push(xMin, 0, zBack, xMin, MAX_H, zBack)
+    gridPts.push(xMax, 0, zBack, xMax, MAX_H, zBack)
     const gg = new THREE.BufferGeometry(); gg.setAttribute('position', new THREE.Float32BufferAttribute(gridPts, 3))
     scene.add(new THREE.LineSegments(gg, new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.1 })))
+
+    // Subtle wireframe floor grid to anchor bars in 3D space
+    const floorPts = []
+    const zSteps = 4
+    for (let i = 0; i <= zSteps; i++) {
+      const z = zBack + (i / zSteps) * (zFront - zBack)
+      floorPts.push(xMin, 0, z, xMax, 0, z)
+    }
+    const xCols = 6
+    for (let i = 0; i <= xCols; i++) {
+      const x = xMin + (i / xCols) * (xMax - xMin)
+      floorPts.push(x, 0, zBack, x, 0, zFront)
+    }
+    const fg = new THREE.BufferGeometry(); fg.setAttribute('position', new THREE.Float32BufferAttribute(floorPts, 3))
+    scene.add(new THREE.LineSegments(fg, new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.055 })))
+
+    // Crisp dashed baseline reference line for OpenOxide (50 MB)
+    const refY = (METRIC.values[0] / AXIS_MAX) * MAX_H
+    const refGeo = new THREE.BufferGeometry().setFromPoints([
+      new THREE.Vector3(xMin, refY, zBack + 0.01),
+      new THREE.Vector3(xMax, refY, zBack + 0.01),
+    ])
+    const refLine = new THREE.Line(
+      refGeo,
+      new THREE.LineDashedMaterial({ color: 0xf97316, transparent: true, opacity: 0.5, dashSize: 0.18, gapSize: 0.14 })
+    )
+    refLine.computeLineDistances()
+    scene.add(refLine)
+
+    // Subtle axis floor baseline front edge
+    const frontGeo = new THREE.BufferGeometry().setFromPoints([
+      new THREE.Vector3(xMin, 0, zFront),
+      new THREE.Vector3(xMax, 0, zFront),
+    ])
+    scene.add(new THREE.Line(frontGeo, new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.14 })))
 
     const state = { h: [0, 0, 0], max: 1, prog: 0 }
     const v3 = new THREE.Vector3()
@@ -289,6 +385,7 @@ export default function BenchmarkChart({ selected: controlledSelected, onSelect 
         const isSel = i === selIdx
         const isHov = i === hovIdx
         const baseEm = b.userData.baseEmissive
+        const baseEdge = b.userData.baseEdgeOp
 
         const targetOpacity = hasSel && !isSel ? (isHov ? 0.65 : 0.42) : 1
         const targetEmissive = isSel
@@ -298,7 +395,7 @@ export default function BenchmarkChart({ selected: controlledSelected, onSelect 
             : isHov
               ? (PRODUCTS[i].highlight ? 0.56 : 0.30)
               : baseEm
-        const targetEdgeOp = isSel ? 0.85 : hasSel ? (isHov ? 0.35 : 0.12) : isHov ? 0.58 : 0.25
+        const targetEdgeOp = isSel ? 0.9 : hasSel ? (isHov ? 0.38 : 0.12) : isHov ? 0.65 : baseEdge
         const targetScaleXZ = isSel ? 1.05 : isHov ? 1.025 : 1
 
         b.material.opacity += (targetOpacity - b.material.opacity) * damp
@@ -308,8 +405,14 @@ export default function BenchmarkChart({ selected: controlledSelected, onSelect 
         b.scale.set(s, h, s)
         b.position.y = h / 2
 
+        const pad = basePads[i]
+        const targetFrameOp = hasSel && !isSel ? (isHov ? 0.25 : 0.05) : isSel ? 0.72 : isHov ? 0.5 : pad.baseFrameOp
+        const targetGlowOp = hasSel && !isSel ? (isHov ? 0.5 : 0.18) : isSel ? 1 : isHov ? 0.95 : pad.baseGlowOp
+        pad.frame.material.opacity += (targetFrameOp - pad.frame.material.opacity) * damp
+        pad.glowMat.opacity += (targetGlowOp - pad.glowMat.opacity) * damp
+
         const isNarrow = el.clientWidth < 400
-        place(valRefs.current[i], X[i], h + (PRODUCTS[i].highlight ? 0.52 : 0.42), 0, 0, 0, '-50%', '-100%')
+        place(valRefs.current[i], X[i], h + (PRODUCTS[i].highlight ? 0.42 : 0.38), 0, 0, 0, '-50%', '-100%')
         place(nameRefs.current[i], X[i], 0, 1.45, 0, isNarrow ? 12 : 18)
       })
       const cfg = api.current.cfg
@@ -334,6 +437,7 @@ export default function BenchmarkChart({ selected: controlledSelected, onSelect 
       window.removeEventListener('pointerup', endDrag)
       window.removeEventListener('pointercancel', endDrag)
       gsap.killTweensOf(cam); gsap.killTweensOf(state)
+      glowTextures.forEach((t) => t.dispose())
       scene.traverse((o) => { o.geometry?.dispose(); o.material?.dispose() })
       renderer.dispose(); el.removeChild(renderer.domElement)
     }
@@ -344,8 +448,8 @@ export default function BenchmarkChart({ selected: controlledSelected, onSelect 
     if (!ready) return
     const { state } = api.current
     const m = METRIC
-    const max = Math.max(...m.values) * 1.08
-    api.current.cfg = { fmtTick: (v) => String(Math.round(v)) }
+    const max = AXIS_MAX
+    api.current.cfg = { fmtTick: (v) => Math.round(v).toLocaleString('en-US') }
     const shown = { v: [...(state.shownV || [0, 0, 0])] }
     const run = () => {
       gsap.killTweensOf(state); gsap.killTweensOf(shown.v)
@@ -377,6 +481,7 @@ export default function BenchmarkChart({ selected: controlledSelected, onSelect 
         {PRODUCTS.map((p, i) => {
           const isSel = selected === p.name
           const isDim = selected != null && !isSel
+          const ratio = i === 0 ? 'baseline' : `~${(METRIC.values[i] / METRIC.values[0]).toFixed(1)}×`
           return (
             <div
               key={p.name}
@@ -384,6 +489,7 @@ export default function BenchmarkChart({ selected: controlledSelected, onSelect 
               className={`b3-val ${p.highlight ? 'b3-val--ox' : ''} ${isSel ? 'is-selected' : ''} ${isDim ? 'is-dimmed' : ''}`}
             >
               <span>0</span>
+              <em className={p.highlight ? 'b3-ratio--ox' : 'b3-ratio'}>{ratio}</em>
             </div>
           )
         })}
@@ -394,8 +500,9 @@ export default function BenchmarkChart({ selected: controlledSelected, onSelect 
             <div
               key={p.name + 'n'}
               ref={(n) => (nameRefs.current[i] = n)}
-              className={`b3-name ${isSel ? 'is-selected' : ''} ${isDim ? 'is-dimmed' : ''}`}
+              className={`b3-name ${p.highlight ? 'b3-name--ox' : ''} ${isSel ? 'is-selected' : ''} ${isDim ? 'is-dimmed' : ''}`}
             >
+              <span className="b3-dot" style={{ backgroundColor: p.color }} aria-hidden="true" />
               {p.name}
             </div>
           )

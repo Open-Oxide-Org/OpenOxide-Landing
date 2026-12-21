@@ -101,6 +101,9 @@ export default function BenchmarkSection() {
               <span className="chip mono bench__warn">Measured</span>
             </div>
             <BenchmarkChart selected={selected} onSelect={setSelected} />
+            <div className="bench__foot">
+              <span className="bench__hint muted">Drag to orbit · Click bar to compare · Double-click to reset</span>
+            </div>
           </div>
         </div>
       </div>
