@@ -53,10 +53,11 @@ export default function Navbar() {
     <header className={`nav ${scrolled ? 'nav--scrolled' : ''}`}>
       <div className="container nav__inner">
         <Link to="/" className="brand" aria-label="OpenOxide" onClick={closeMenu}>
-          <Logo size={36} />
+          <Logo size={28} />
+          <span className="nav__brand-sep" aria-hidden="true" />
           <span className="nav__version">
             <span className="nav__version-dot" aria-hidden="true" />
-            v 0.1.20
+            <span>v0.1.20</span>
           </span>
         </Link>
         <nav className={`nav__links ${open ? 'is-open' : ''}`}>
