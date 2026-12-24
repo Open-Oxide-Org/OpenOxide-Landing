@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import gsap from 'gsap'
+import { Analytics } from '@vercel/analytics/react'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Navbar from './components/Navbar.jsx'
 import Footer from './components/Footer.jsx'
@@ -49,6 +50,7 @@ export default function App() {
       </main>
       <Footer />
       <SideScrollbar />
+      <Analytics />
     </>
   )
 }

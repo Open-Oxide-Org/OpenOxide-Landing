@@ -2,7 +2,7 @@
 import { COMPARE_PAGES } from './compare.js'
 import { CONTENT_SEO } from './content.js'
 
-export const ORIGIN = 'https://openoxide.in'
+export const ORIGIN = 'https://www.openoxide.in'
 export const VERSION = '0.1.20'
 export const REPO_URL = 'https://github.com/Open-Oxide-Org/OpenOxide'
 

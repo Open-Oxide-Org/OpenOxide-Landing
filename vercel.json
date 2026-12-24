@@ -2,17 +2,6 @@
   "cleanUrls": true,
   "redirects": [
     {
-      "source": "/:path(.*)",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.openoxide.in"
-        }
-      ],
-      "destination": "https://openoxide.in/:path",
-      "permanent": true
-    },
-    {
       "source": "/pricing",
       "destination": "/",
       "permanent": false

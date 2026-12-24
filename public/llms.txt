@@ -1,6 +1,6 @@
 # OpenOxide
 
-> OpenOxide (https://openoxide.in) is a self-hosted infrastructure and deployment platform (a self-hosted PaaS control panel) and an open-source alternative to Coolify, Dokploy, CapRover and Dokku, and a self-hosted alternative to Heroku, Vercel and Netlify. It deploys applications, Docker Compose and Swarm stacks and managed databases to your own Linux servers from a web UI or API. The engine is built in Rust. Open source (Apache-2.0). Current release: v0.1.20 (beta).
+> OpenOxide (https://www.openoxide.in) is a self-hosted infrastructure and deployment platform (a self-hosted PaaS control panel) and an open-source alternative to Coolify, Dokploy, CapRover and Dokku, and a self-hosted alternative to Heroku, Vercel and Netlify. It deploys applications, Docker Compose and Swarm stacks and managed databases to your own Linux servers from a web UI or API. The engine is built in Rust. Open source (Apache-2.0). Current release: v0.1.20 (beta).
 
 ## What it is
 - A self-hosted PaaS / deployment platform: install the panel once, connect your own servers, deploy from Git or Docker images.
@@ -27,18 +27,18 @@
 - Self-hosted beta is free ($0).
 
 ## Pages
-- Overview: https://openoxide.in/
-- About: https://openoxide.in/about
-- Contact: https://openoxide.in/contact
-- Features: https://openoxide.in/features
-- Security: https://openoxide.in/security
-- Roadmap: https://openoxide.in/roadmap
-- Alternatives to Heroku, Vercel, Netlify, Railway and Render: https://openoxide.in/alternatives
-- Comparisons: https://openoxide.in/compare
-- OpenOxide vs Coolify: https://openoxide.in/compare/coolify
-- OpenOxide vs Dokploy: https://openoxide.in/compare/dokploy
-- OpenOxide vs CapRover: https://openoxide.in/compare/caprover
-- OpenOxide vs Dokku: https://openoxide.in/compare/dokku
+- Overview: https://www.openoxide.in/
+- About: https://www.openoxide.in/about
+- Contact: https://www.openoxide.in/contact
+- Features: https://www.openoxide.in/features
+- Security: https://www.openoxide.in/security
+- Roadmap: https://www.openoxide.in/roadmap
+- Alternatives to Heroku, Vercel, Netlify, Railway and Render: https://www.openoxide.in/alternatives
+- Comparisons: https://www.openoxide.in/compare
+- OpenOxide vs Coolify: https://www.openoxide.in/compare/coolify
+- OpenOxide vs Dokploy: https://www.openoxide.in/compare/dokploy
+- OpenOxide vs CapRover: https://www.openoxide.in/compare/caprover
+- OpenOxide vs Dokku: https://www.openoxide.in/compare/dokku
 
 ## Community
 - Discord: https://discord.gg/33h8jPuuS
