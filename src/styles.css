@@ -1842,3 +1842,7 @@ a.feat-cell .feat-cell__title { font-size: 1.05rem; }
   .compare-grid .feat-cell { border-right: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
   .compare-grid .feat-cell:last-child { border-bottom: 0; }
 }
+.compare-table td { min-width: 180px; }
+.compare-table__group th { padding-top: 22px !important; font-family: var(--mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--rust-2) !important; border-bottom: 1px solid var(--line); }
+.compare-table--matrix { min-width: 980px; }
+.compare-table--matrix td { min-width: 150px; }

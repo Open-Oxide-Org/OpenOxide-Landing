@@ -3,7 +3,8 @@ import PageHeader from '../components/PageHeader.jsx'
 import DiscordCTA from '../components/DiscordCTA.jsx'
 import CopyCommand from '../components/CopyCommand.jsx'
 import useReveal from '../hooks/useReveal.js'
-import { COMPETITORS, rowsFor } from '../compare.js'
+import FaqSection from '../components/FaqSection.jsx'
+import { COMPETITORS, MATRIX, rowsFor } from '../compare.js'
 import { QUICKSTART } from '../constants.js'
 import NotFound from './NotFound.jsx'
 
@@ -24,9 +25,27 @@ export function CompareIndex() {
   return (
     <div ref={scope}>
       <PageHeader centered kicker="Compare" title={['Self-hosted PaaS,', 'compared honestly.']}>
-        OpenOxide next to Coolify, Dokploy, CapRover and Dokku: engine, license, idle RAM, builds and Compose support.
+        OpenOxide next to Coolify, Dokploy, CapRover and Dokku: engine, license, resources, builders, databases and networking, from each project's own docs.
       </PageHeader>
       <section className="container section">
+        <div className="section__head section__head--center" data-reveal>
+          <h2 className="display display--md">At a glance</h2>
+        </div>
+        <div className="bench__tablewrap" data-reveal>
+          <table className="bench__table compare-table compare-table--matrix">
+            <thead><tr><th scope="col">Feature</th><th scope="col" className="ox">OpenOxide</th>{COMPETITORS.map((c) => <th scope="col" key={c.slug}>{c.name}</th>)}</tr></thead>
+            <tbody>
+              {MATRIX.map(([label, ...vals]) => (
+                <tr key={label}><th scope="row">{label}</th>{vals.map((v, i) => <td key={i} className={i === 0 ? 'ox' : undefined}>{v}</td>)}</tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section className="container section">
+        <div className="section__head section__head--center" data-reveal>
+          <h2 className="display display--md">Detailed comparisons</h2>
+        </div>
         <div className="feat-grid compare-grid" data-stagger>
           {COMPETITORS.map((c) => (
             <Link className="feat-cell" key={c.slug} to={`/compare/${c.slug}`}>
@@ -55,16 +74,26 @@ export default function Compare() {
 
       <section className="container section">
         <div className="section__head section__head--center" data-reveal>
-          <h2 className="display display--md">Side by side</h2>
+          <h2 className="display display--md">The short answer</h2>
+          <p className="lead">{c.verdict}</p>
+        </div>
+      </section>
+
+      <section className="container section">
+        <div className="section__head section__head--center" data-reveal>
+          <h2 className="display display--md">OpenOxide vs {c.name}, feature by feature</h2>
         </div>
         <div className="bench__tablewrap" data-reveal>
-          <table className="bench__table">
+          <table className="bench__table compare-table">
             <thead><tr><th scope="col">Feature</th><th scope="col" className="ox">OpenOxide</th><th scope="col">{c.name}</th></tr></thead>
-            <tbody>
-              {rowsFor(c).map(([label, ox, them]) => (
-                <tr key={label}><th scope="row">{label}</th><td className="ox">{ox}</td><td>{them}</td></tr>
-              ))}
-            </tbody>
+            {rowsFor(c).map((g) => (
+              <tbody key={g.name}>
+                <tr className="compare-table__group"><th scope="rowgroup" colSpan={3}>{g.name}</th></tr>
+                {g.rows.map(([label, ox, them]) => (
+                  <tr key={label}><th scope="row">{label}</th><td className="ox">{ox}</td><td>{them}</td></tr>
+                ))}
+              </tbody>
+            ))}
           </table>
         </div>
       </section>
@@ -80,6 +109,8 @@ export default function Compare() {
         </div>
       </section>
 
+      <FaqSection items={c.faq.map(([q, a]) => ({ q, a }))} title={`OpenOxide vs ${c.name}: questions`} lead="Straight answers, including where the other tool is ahead." snap={false} />
+
       <section className="container section">
         <div className="section__head section__head--center" data-reveal>
           <h2 className="display display--md">Try OpenOxide on your own server</h2>
@@ -90,7 +121,8 @@ export default function Compare() {
 
       <section className="container section">
         <p className="muted small" data-reveal style={{ textAlign: 'center' }}>
-          Facts about {c.name} come from its official docs and repository, checked in December 2026. Tell us on Discord if something has changed.
+          Facts about {c.name} come from its official docs, README and license file, checked in December 2026. Rows we could not verify are left out.
+          OpenOxide RAM figures are measured by the OpenOxide team. Tell us on Discord if something has changed.
         </p>
         <Others current={c.slug} />
       </section>

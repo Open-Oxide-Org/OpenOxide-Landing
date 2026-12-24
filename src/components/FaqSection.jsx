@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { FAQ } from '../faq.js'
 
-export default function FaqSection() {
+export default function FaqSection({ items = FAQ, title = 'Frequently asked questions.', lead = 'Straight answers about OpenOxide, the self-hosted deployment platform.', snap = true }) {
   const [openIndex, setOpenIndex] = useState(0)
 
   const toggle = (idx) => {
@@ -9,13 +9,13 @@ export default function FaqSection() {
   }
 
   return (
-    <section className="container section" id="s-faq" data-snap data-label="FAQ">
+    <section className="container section" {...(snap ? { id: 's-faq', 'data-snap': true, 'data-label': 'FAQ' } : {})}>
       <div className="section__head section__head--center" data-reveal>
-        <h2 className="display display--md">Frequently asked questions.</h2>
-        <p className="lead">Straight answers about OpenOxide, the self-hosted deployment platform.</p>
+        <h2 className="display display--md">{title}</h2>
+        <p className="lead">{lead}</p>
       </div>
       <div className="faq" data-stagger>
-        {FAQ.map((item, i) => {
+        {items.map((item, i) => {
           const isOpen = openIndex === i
           const panelId = `faq-panel-${i}`
           return (

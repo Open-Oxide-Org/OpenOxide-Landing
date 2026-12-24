@@ -2,6 +2,7 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { PAGES, ORIGIN, VERSION, REPO_URL, canonicalFor } from './src/seo.js'
 import { FAQ } from './src/faq.js'
+import { COMPARE_FAQ } from './src/compare.js'
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 const ld = (obj) => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</script>`
@@ -36,12 +37,13 @@ const JSONLD = [
   },
 ].map(ld).join('\n    ')
 
-// FAQPage only on the route that shows the FAQ, per Google's structured-data rules.
-const FAQ_LD = ld({
+// FAQPage only on routes that show that FAQ on the page, per Google's structured-data rules.
+const faqLd = (items) => ld({
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: FAQ.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+  mainEntity: items.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
 })
+const pageFaq = (path) => path === '/' ? FAQ : COMPARE_FAQ[path]?.map(([q, a]) => ({ q, a }))
 
 const crumbName = (path) => PAGES[path].title.split(':')[0]
 const breadcrumbs = (path) => {
@@ -74,7 +76,7 @@ const fill = (html, path, p = PAGES[path]) => {
     .replaceAll('__SEO_DESC__', esc(p.description))
     .replaceAll('__SEO_KEYWORDS__', esc(p.keywords))
     .replaceAll('__SEO_URL__', canonicalFor(path))
-    .replace('<!--SEO_FAQ-->', path === '/' ? FAQ_LD : breadcrumbs(path))
+    .replace('<!--SEO_FAQ-->', [pageFaq(path) && faqLd(pageFaq(path)), path !== '/' && breadcrumbs(path)].filter(Boolean).join('\n    '))
     .replace('<!--SEO_NOSCRIPT-->', noscript(path, p))
 }
 
