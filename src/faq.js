@@ -13,6 +13,14 @@ export const FAQ = [
     "a": "The panel acts as its own certificate authority and issues a per-server mTLS certificate. It talks to the openoxide-host agent over gRPC, either directly or through a NAT-friendly dial-out tunnel where the agent connects out to the panel (port 7443 in development), so no inbound port is needed on the server. SSH via russh is the fallback for setup and recovery."
   },
   {
+    "q": "How is OpenOxide different from Coolify, Dokploy, CapRover and Dokku?",
+    "a": "All of them let you self-host your own PaaS. Coolify (PHP/Laravel) and Dokploy (Next.js) are full web panels that list 2 GB as their minimum server RAM. CapRover is built around Docker Swarm, and Dokku is CLI-first and buildpack-based. OpenOxide gives you a full web panel like Coolify and Dokploy, but its engine is written in Rust and stays lean at idle. Servers connect through a mTLS gRPC agent that can dial out from behind NAT, with SSH as a fallback."
+  },
+  {
+    "q": "Is OpenOxide open source?",
+    "a": "Yes. OpenOxide is open source under the Apache License 2.0, and the code is on GitHub at github.com/Open-Oxide-Org/OpenOxide."
+  },
+  {
     "q": "Is OpenOxide free?",
     "a": "Yes. The self-hosted beta is free ($0) to run on your own servers. Priority support and custom modules are being explored; join the Discord community to follow along."
   }

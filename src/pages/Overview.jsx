@@ -211,6 +211,7 @@ export default function Overview() {
       <div ref={hero}>
         <section className="hero" id="s-hero" data-snap data-label="Intro">
           <div className="container hero__content">
+            <div className="kicker"><span className="dot" />Open-source self-hosted PaaS · Coolify &amp; Dokploy alternative</div>
             <h1 className="display display--xl">
               <span className="mask"><span className="h-line">Deploy Fast. Run Lean.</span></span>
               <span className="mask"><span className="h-line grad">Own Your Cloud.</span></span>

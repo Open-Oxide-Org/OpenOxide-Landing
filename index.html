@@ -6,81 +6,29 @@
     <link rel="apple-touch-icon" href="/logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0a0a0b" />
-    <title>OpenOxide: Self-Hosted PaaS &amp; Deployment Platform</title>
-    <meta name="description" content="Self-hosted infrastructure and deployment platform: a Rust-powered self-hosted PaaS for apps, Docker Compose &amp; Swarm stacks, and managed databases." />
-    <meta name="keywords" content="self-hosted infrastructure and deployment platform, self-hosted PaaS, self-hosted deployment platform, Docker Compose, Docker Swarm, Rust PaaS, Axum, Tokio, WASM agent, wasmi, Nixpacks, Railpack, Traefik, OpenOxide" />
+    <title>__SEO_TITLE__</title>
+    <meta name="description" content="__SEO_DESC__" />
+    <meta name="keywords" content="__SEO_KEYWORDS__" />
     <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://openoxide.in/" />
+    <meta name="author" content="OpenOxide" />
+    <link rel="canonical" href="__SEO_URL__" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="OpenOxide" />
-    <meta property="og:title" content="OpenOxide: Self-Hosted PaaS &amp; Deployment Platform" />
-    <meta property="og:description" content="Self-hosted infrastructure and deployment platform: a Rust-powered self-hosted PaaS for apps, Docker Compose &amp; Swarm stacks, and managed databases." />
-    <meta property="og:url" content="https://openoxide.in/" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="__SEO_TITLE__" />
+    <meta property="og:description" content="__SEO_DESC__" />
+    <meta property="og:url" content="__SEO_URL__" />
+    <meta property="og:image" content="https://openoxide.in/logo.png" />
+    <meta property="og:image:alt" content="OpenOxide logo" />
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="OpenOxide: Self-Hosted PaaS &amp; Deployment Platform" />
-    <meta name="twitter:description" content="Self-hosted infrastructure and deployment platform: a Rust-powered self-hosted PaaS for apps, Docker Compose &amp; Swarm stacks, and managed databases." />
-
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "OpenOxide",
-      "url": "https://openoxide.in",
-      "description": "OpenOxide is a self-hosted infrastructure and deployment platform (self-hosted PaaS) for deploying applications, Docker Compose and Swarm stacks, and managed databases. Its engine is built in Rust (Axum + Tokio) with a static WASM host agent.",
-      "applicationCategory": "DeveloperApplication",
-      "operatingSystem": "Linux",
-      "softwareVersion": "0.1.20",
-      "sameAs": [
-        "https://github.com/ananddub/openoxide",
-        "https://discord.gg/33h8jPuuS"
-      ],
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
-    }
-    </script>
+    <meta name="twitter:title" content="__SEO_TITLE__" />
+    <meta name="twitter:description" content="__SEO_DESC__" />
+    <meta name="twitter:image" content="https://openoxide.in/logo.png" />
+    <!--SEO_JSONLD-->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cookie&family=Geist:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-    <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "What is OpenOxide as a self-hosted infrastructure and deployment platform?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "OpenOxide is a self-hosted infrastructure and deployment platform, also described as a self-hosted PaaS. You install the control panel once, connect your own Linux servers, and deploy applications, Docker Compose and Swarm stacks and managed databases from a web UI or API. The engine is built in Rust (Axum + Tokio)."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What languages and frameworks can I deploy?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Any. You can deploy Node.js, Python, Go, PHP, Java, Ruby, Rust, static sites and any Docker image. Builds run through Dockerfile, Nixpacks, Railpack, Static, or Heroku and Paketo buildpacks, from GitHub, GitLab, Gitea, Bitbucket, custom Git or a Docker registry. Rust is only the language of the OpenOxide engine, not a requirement for your apps."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How does OpenOxide connect to remote servers?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "The panel acts as its own certificate authority and issues a per-server mTLS certificate. It talks to the openoxide-host agent over gRPC, either directly or through a NAT-friendly dial-out tunnel where the agent connects out to the panel (port 7443 in development), so no inbound port is needed on the server. SSH via russh is the fallback for setup and recovery."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Is OpenOxide free?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. The self-hosted Beta v0.13 is free ($0) to run on your own servers. Priority support and custom modules are being explored; join the Discord community to follow along."
-      }
-    }
-  ]
-}
-    </script>
   </head>
   <body>
     <div id="root"></div>
