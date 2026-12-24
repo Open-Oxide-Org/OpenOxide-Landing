@@ -879,7 +879,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--rust); box-shado
 
 /* Footer */
 .footer { border-top: 1px solid var(--line); margin-top: 60px; padding-top: 56px; }
-.footer__grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 32px; }
+.footer__grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 32px; }
 .footer__col { display: grid; gap: 8px; align-content: start; font-size: 0.92rem; }
 .footer__col h4 { font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 4px; }
 .footer__col a:hover { color: var(--rust-2); }
@@ -1828,4 +1828,17 @@ html.lenis, html.lenis body { height: auto; }
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* Compare pages: cards are links */
+a.feat-cell { display: block; color: inherit; text-decoration: none; }
+a.feat-cell .feat-cell__title { font-size: 1.05rem; }
+.compare-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.compare-grid .feat-cell:nth-child(3n) { border-right: 1px solid rgba(255, 255, 255, 0.06); }
+.compare-grid .feat-cell:nth-child(2n) { border-right: 0; }
+.compare-grid .feat-cell:nth-last-child(-n + 2) { border-bottom: 0; }
+@media (max-width: 720px) {
+  .compare-grid { grid-template-columns: 1fr; }
+  .compare-grid .feat-cell { border-right: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+  .compare-grid .feat-cell:last-child { border-bottom: 0; }
 }

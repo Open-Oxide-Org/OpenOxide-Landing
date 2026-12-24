@@ -1,17 +1,10 @@
-import { useState } from 'react'
-import BenchmarkChart, { METRIC, PRODUCTS } from './BenchmarkChart.jsx'
+import { lazy, Suspense, useState } from 'react'
+import { METRIC, PRODUCTS } from './benchmarkData.js'
+
+// three.js is ~470 KB; load it only when the chart renders.
+const BenchmarkChart = lazy(() => import('./BenchmarkChart.jsx'))
 
 const ram = METRIC.values.map((v, i) => `${i === 0 ? '' : '~'}${METRIC.fmt(v)}`)
-
-const SRC = {
-  test: 'https://dev.to/fabwaseem/coolify-vs-dokploy-in-2026-resource-usage-tested-on-identical-vms-52c3',
-  coolify: 'https://coolify.io/docs/get-started/installation',
-  dokploy: 'https://docs.dokploy.com/docs/core/installation',
-}
-
-const Ext = ({ href, children }) => (
-  <a className="link" href={href} target="_blank" rel="noreferrer">{children}</a>
-)
 
 const ROWS = [
   ['Idle RAM', ...ram],
@@ -100,7 +93,7 @@ export default function BenchmarkSection() {
               <span className="bench__title small muted">{METRIC.label} · lower is better ({METRIC.unit})</span>
               <span className="chip mono bench__warn">Measured</span>
             </div>
-            <BenchmarkChart selected={selected} onSelect={setSelected} />
+            <Suspense fallback={<div className="bench3d" aria-hidden="true" />}><BenchmarkChart selected={selected} onSelect={setSelected} /></Suspense>
             <div className="bench__foot">
               <span className="bench__hint muted">Drag to orbit · Click bar to compare · Double-click to reset</span>
             </div>
@@ -110,7 +103,7 @@ export default function BenchmarkSection() {
 
       <div className="bench__sources muted small" data-reveal>
         <p>
-          Idle container RAM measured via <code>docker stats</code> on fresh Ubuntu 24.04 VMs (<Ext href={SRC.test}>Coolify &amp; Dokploy benchmark</Ext>); minimum server RAM from <Ext href={SRC.coolify}>Coolify</Ext> and <Ext href={SRC.dokploy}>Dokploy</Ext> docs.
+          Idle container RAM measured via <code>docker stats</code> on fresh Ubuntu 24.04 VMs (independent Coolify &amp; Dokploy benchmark); minimum server RAM from the Coolify and Dokploy docs.
         </p>
       </div>
     </section>

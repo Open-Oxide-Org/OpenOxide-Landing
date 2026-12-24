@@ -40,6 +40,30 @@ const FAQ_LD = ld({
   mainEntity: FAQ.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
 })
 
+const crumbName = (path) => PAGES[path].title.split(':')[0]
+const breadcrumbs = (path) => {
+  const parts = path.split('/').filter(Boolean)
+  const items = [['/', 'Home'], ...parts.map((_, i) => '/' + parts.slice(0, i + 1).join('/')).filter((p) => PAGES[p]).map((p) => [p, crumbName(p)])]
+  return ld({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map(([p, name], i) => ({ '@type': 'ListItem', position: i + 1, name, item: canonicalFor(p) })),
+  })
+}
+
+// Plain-HTML fallback for crawlers that do not run JS (they read <noscript>); browsers with JS never show it.
+const noscript = (path) => {
+  const p = PAGES[path]
+  const links = Object.keys(PAGES).map((k) => `<li><a href="${k}">${esc(PAGES[k].title)}</a></li>`).join('')
+  return `<noscript><h1>${esc(p.title)}</h1><p>${esc(p.description)}</p><nav><ul>${links}</ul></nav></noscript>`
+}
+
+const sitemap = () => `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${Object.keys(PAGES).map((p) => `  <url><loc>${canonicalFor(p)}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>`).join('\n')}
+</urlset>
+`
+
 const fill = (html, path) => {
   const p = PAGES[path]
   return html
@@ -47,7 +71,8 @@ const fill = (html, path) => {
     .replaceAll('__SEO_DESC__', esc(p.description))
     .replaceAll('__SEO_KEYWORDS__', esc(p.keywords))
     .replaceAll('__SEO_URL__', canonicalFor(path))
-    .replace('<!--SEO_FAQ-->', path === '/' ? FAQ_LD : '')
+    .replace('<!--SEO_FAQ-->', path === '/' ? FAQ_LD : breadcrumbs(path))
+    .replace('<!--SEO_NOSCRIPT-->', noscript(path))
 }
 
 // Writes one HTML file per route with its own <head>, so crawlers that skip JS (Bing, social previews) see the right meta.
@@ -67,6 +92,7 @@ function seoPrerender() {
           if (fileName === 'index.html') bundle['index.html'].source = fill(template, path)
           else this.emitFile({ type: 'asset', fileName, source: fill(template, path) })
         }
+        this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: sitemap() })
       },
     },
   }

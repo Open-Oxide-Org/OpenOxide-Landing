@@ -11,6 +11,7 @@ import About from './pages/About.jsx'
 // Pricing hidden for now — re-enable by restoring the import and route below.
 // import Pricing from './pages/Pricing.jsx'
 import Contact from './pages/Contact.jsx'
+import Compare, { CompareIndex } from './pages/Compare.jsx'
 import useSeo from './hooks/useSeo.js'
 import useSmoothScroll, { scrollToTop } from './hooks/useSmoothScroll.js'
 
@@ -37,6 +38,8 @@ export default function App() {
           {/* <Route path="/pricing" element={<Pricing />} /> */}
           <Route path="/pricing" element={<Navigate to="/" replace />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/compare" element={<CompareIndex />} />
+          <Route path="/compare/:slug" element={<Compare />} />
           <Route path="*" element={<Overview />} />
         </Routes>
       </main>

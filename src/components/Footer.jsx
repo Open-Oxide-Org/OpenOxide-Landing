@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { COMPETITORS } from '../compare.js'
 import { BUY_ME_A_COFFEE_URL, DISCORD_URL, DOCS_URL, GITHUB_URL } from '../constants.js'
 import BuyMeACoffeeButton from './BuyMeACoffeeButton.jsx'
 import Logo from './Logo.jsx'
@@ -20,6 +21,11 @@ export default function Footer() {
           <a href={DOCS_URL} target="_blank" rel="noreferrer">Docs ↗</a>
           {/* <Link to="/pricing">Pricing</Link> — hidden for now */}
           <Link to="/about">About</Link>
+        </div>
+        <div className="footer__col">
+          <h4>Compare</h4>
+          {COMPETITORS.map((c) => <Link key={c.slug} to={`/compare/${c.slug}`}>vs {c.name}</Link>)}
+          <Link to="/compare">All comparisons</Link>
         </div>
         <div className="footer__col">
           <h4>Community</h4>
