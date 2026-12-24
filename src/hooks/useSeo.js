@@ -18,10 +18,10 @@ export default function useSeo() {
     const known = key in PAGES
     const page = PAGES[key] || PAGES['/']
     const canonical = canonicalFor(known ? key : '/')
-    document.title = page.title
+    document.title = known ? page.title : 'Page Not Found | OpenOxide'
     meta('description', page.description)
     meta('keywords', page.keywords)
-    // Unknown routes render the overview with HTTP 200; noindex keeps them out of the index as soft-404 duplicates.
+    // Unknown routes show the 404 page; noindex in case one is reached by client-side navigation.
     meta('robots', known ? 'index, follow' : 'noindex, follow')
     setMeta('link[rel="canonical"]', 'link', { rel: 'canonical', href: canonical })
     meta('og:title', page.title, 'property')

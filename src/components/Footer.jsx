@@ -18,6 +18,9 @@ export default function Footer() {
         <div className="footer__col">
           <h4>Product</h4>
           <Link to="/">Overview</Link>
+          <Link to="/features">Features</Link>
+          <Link to="/security">Security</Link>
+          <Link to="/roadmap">Roadmap</Link>
           <a href={DOCS_URL} target="_blank" rel="noreferrer">Docs ↗</a>
           {/* <Link to="/pricing">Pricing</Link> — hidden for now */}
           <Link to="/about">About</Link>
@@ -26,6 +29,7 @@ export default function Footer() {
           <h4>Compare</h4>
           {COMPETITORS.map((c) => <Link key={c.slug} to={`/compare/${c.slug}`}>vs {c.name}</Link>)}
           <Link to="/compare">All comparisons</Link>
+          <Link to="/alternatives">Heroku, Vercel & more</Link>
         </div>
         <div className="footer__col">
           <h4>Community</h4>

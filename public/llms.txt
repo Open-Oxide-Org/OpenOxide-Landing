@@ -20,7 +20,7 @@
 ## Honest beta scope (v0.1.20)
 - Single-node panel (no documented HA setup); Linux-only agent; Docker Engine required on target servers.
 - Built on laravel-rust 0.2, a pre-1.0 framework: expect rough edges and API churn.
-- Idle RAM of the control plane: about 80 MB (measured by the OpenOxide team).
+- Idle RAM of the control plane: about 50 MB (measured by the OpenOxide team). Minimum server RAM: 1 GB.
 - For comparison, one independent test measured Coolify 4.4.6 at about 460-520 MiB and Dokploy 0.30.8 at about 831 MiB. Both list 2 GB as their minimum server RAM. OpenOxide was not part of that test.
 
 ## Pricing
@@ -30,6 +30,10 @@
 - Overview: https://openoxide.in/
 - About: https://openoxide.in/about
 - Contact: https://openoxide.in/contact
+- Features: https://openoxide.in/features
+- Security: https://openoxide.in/security
+- Roadmap: https://openoxide.in/roadmap
+- Alternatives to Heroku, Vercel, Netlify, Railway and Render: https://openoxide.in/alternatives
 - Comparisons: https://openoxide.in/compare
 - OpenOxide vs Coolify: https://openoxide.in/compare/coolify
 - OpenOxide vs Dokploy: https://openoxide.in/compare/dokploy

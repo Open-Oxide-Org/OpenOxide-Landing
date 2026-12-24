@@ -17,6 +17,10 @@ export const FAQ = [
     "a": "All of them let you self-host your own PaaS. Coolify (PHP/Laravel) and Dokploy (Next.js) are full web panels that list 2 GB as their minimum server RAM. CapRover is built around Docker Swarm, and Dokku is CLI-first and buildpack-based. OpenOxide gives you a full web panel like Coolify and Dokploy, but its engine is written in Rust and stays lean at idle. Servers connect through a mTLS gRPC agent that can dial out from behind NAT, with SSH as a fallback."
   },
   {
+    "q": "What are the system requirements for OpenOxide?",
+    "a": "A Linux server with at least 1 GB RAM, Docker Engine and systemd, plus root or sudo for setup. The host agent runs on x86_64 and aarch64. The installer sets up Docker Swarm by default, and can also install with plain Docker Compose or as a binary with systemd. The control panel idles at about 50 MB RAM."
+  },
+  {
     "q": "Is OpenOxide open source?",
     "a": "Yes. OpenOxide is open source under the Apache License 2.0, and the code is on GitHub at github.com/Open-Oxide-Org/OpenOxide."
   },

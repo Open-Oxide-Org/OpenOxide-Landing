@@ -12,6 +12,9 @@ import About from './pages/About.jsx'
 // import Pricing from './pages/Pricing.jsx'
 import Contact from './pages/Contact.jsx'
 import Compare, { CompareIndex } from './pages/Compare.jsx'
+import ContentPage from './pages/ContentPage.jsx'
+import NotFound from './pages/NotFound.jsx'
+import { CONTENT_PAGES } from './content.js'
 import useSeo from './hooks/useSeo.js'
 import useSmoothScroll, { scrollToTop } from './hooks/useSmoothScroll.js'
 
@@ -40,7 +43,8 @@ export default function App() {
           <Route path="/contact" element={<Contact />} />
           <Route path="/compare" element={<CompareIndex />} />
           <Route path="/compare/:slug" element={<Compare />} />
-          <Route path="*" element={<Overview />} />
+          {CONTENT_PAGES.map((p) => <Route key={p.path} path={p.path} element={<ContentPage page={p} />} />)}
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
       <Footer />

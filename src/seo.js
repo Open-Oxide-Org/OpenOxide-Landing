@@ -1,5 +1,6 @@
 // Single source of truth for per-route SEO. Used at runtime (useSeo) and at build time (vite.config.js prerender).
 import { COMPARE_PAGES } from './compare.js'
+import { CONTENT_SEO } from './content.js'
 
 export const ORIGIN = 'https://openoxide.in'
 export const VERSION = '0.1.20'
@@ -21,6 +22,7 @@ export const PAGES = {
     description: 'Get help with the OpenOxide self-hosted PaaS, send feedback or join the Discord. Tell us your stack (Docker Compose, Swarm, apps, databases) and we will help.',
     keywords: 'OpenOxide contact, self-hosted PaaS support, OpenOxide Discord, Docker Compose, Docker Swarm',
   },
+  ...CONTENT_SEO,
   ...COMPARE_PAGES,
 }
 

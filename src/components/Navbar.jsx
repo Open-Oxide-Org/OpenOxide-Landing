@@ -5,6 +5,8 @@ import Logo from './Logo.jsx'
 
 const links = [
   { to: '/', label: 'Overview' },
+  { to: '/features', label: 'Features' },
+  { to: '/compare', label: 'Compare' },
   { to: '/about', label: 'About' },
   // { to: '/pricing', label: 'Pricing' }, // hidden for now
   { to: '/contact', label: 'Contact' },

@@ -26,6 +26,9 @@ const JSONLD = [
     applicationSubCategory: 'Self-hosted PaaS',
     operatingSystem: 'Linux',
     softwareVersion: VERSION,
+    memoryRequirements: '1 GB RAM',
+    featureList: 'Git and Docker image deploys, Dockerfile, Nixpacks, Railpack, Heroku and Paketo buildpacks, Docker Compose and Swarm stacks, managed PostgreSQL, MySQL, MariaDB, MongoDB, Redis and libSQL, S3 backups, Traefik with TLS, 7 DNS providers, mTLS gRPC agent',
+    screenshot: `${ORIGIN}/workflow/06-running-metrics.png`,
     license: 'https://www.apache.org/licenses/LICENSE-2.0',
     codeRepository: REPO_URL,
     downloadUrl: `${REPO_URL}/releases`,
@@ -52,8 +55,7 @@ const breadcrumbs = (path) => {
 }
 
 // Plain-HTML fallback for crawlers that do not run JS (they read <noscript>); browsers with JS never show it.
-const noscript = (path) => {
-  const p = PAGES[path]
+const noscript = (path, p = PAGES[path]) => {
   const links = Object.keys(PAGES).map((k) => `<li><a href="${k}">${esc(PAGES[k].title)}</a></li>`).join('')
   return `<noscript><h1>${esc(p.title)}</h1><p>${esc(p.description)}</p><nav><ul>${links}</ul></nav></noscript>`
 }
@@ -64,15 +66,16 @@ ${Object.keys(PAGES).map((p) => `  <url><loc>${canonicalFor(p)}</loc><lastmod>${
 </urlset>
 `
 
-const fill = (html, path) => {
-  const p = PAGES[path]
+const NOT_FOUND = { title: 'Page Not Found | OpenOxide', description: 'This page does not exist. Go to the OpenOxide overview.', keywords: 'OpenOxide' }
+
+const fill = (html, path, p = PAGES[path]) => {
   return html
     .replaceAll('__SEO_TITLE__', esc(p.title))
     .replaceAll('__SEO_DESC__', esc(p.description))
     .replaceAll('__SEO_KEYWORDS__', esc(p.keywords))
     .replaceAll('__SEO_URL__', canonicalFor(path))
     .replace('<!--SEO_FAQ-->', path === '/' ? FAQ_LD : breadcrumbs(path))
-    .replace('<!--SEO_NOSCRIPT-->', noscript(path))
+    .replace('<!--SEO_NOSCRIPT-->', noscript(path, p))
 }
 
 // Writes one HTML file per route with its own <head>, so crawlers that skip JS (Bing, social previews) see the right meta.
@@ -93,6 +96,9 @@ function seoPrerender() {
           else this.emitFile({ type: 'asset', fileName, source: fill(template, path) })
         }
         this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: sitemap() })
+        // Served by Vercel with a real 404 status for any path that has no prerendered file.
+        const notFound = fill(template, '/404', NOT_FOUND).replace('content="index, follow"', 'content="noindex, follow"')
+        this.emitFile({ type: 'asset', fileName: '404.html', source: notFound })
       },
     },
   }

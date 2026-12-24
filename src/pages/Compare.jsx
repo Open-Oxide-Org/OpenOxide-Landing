@@ -5,7 +5,7 @@ import CopyCommand from '../components/CopyCommand.jsx'
 import useReveal from '../hooks/useReveal.js'
 import { COMPETITORS, rowsFor } from '../compare.js'
 import { QUICKSTART } from '../constants.js'
-import Overview from './Overview.jsx'
+import NotFound from './NotFound.jsx'
 
 function Others({ current }) {
   return (
@@ -46,7 +46,7 @@ export default function Compare() {
   const { slug } = useParams()
   const c = COMPETITORS.find((x) => x.slug === slug)
   const scope = useReveal()
-  if (!c) return <Overview /> // useSeo marks unknown routes noindex
+  if (!c) return <NotFound />
   return (
     <div ref={scope}>
       <PageHeader centered kicker={`OpenOxide vs ${c.name}`} title={[`OpenOxide vs ${c.name}:`, c.tagline + '.']}>
